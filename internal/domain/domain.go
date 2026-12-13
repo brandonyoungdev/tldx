@@ -3,7 +3,9 @@ package domain
 import (
 	"context"
 	"fmt"
+	"os"
 
+	"charm.land/lipgloss/v2"
 	"github.com/brandonyoungdev/tldx/internal/composer"
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/output"
@@ -59,7 +61,7 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 			}
 			outputWriter.Flush()
 			if app.Config.ShowStats && app.Config.OutputFormat == "text" {
-				fmt.Println(output.RenderStatsSummary())
+				lipgloss.Fprintln(os.Stdout, styleService.StatsSummary())
 			}
 			return foundMatch()
 		default:
@@ -98,7 +100,7 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 	outputWriter.Flush()
 
 	if app.Config.ShowStats && app.Config.OutputFormat == "text" {
-		fmt.Println(output.RenderStatsSummary())
+		lipgloss.Fprintln(os.Stdout, styleService.StatsSummary())
 	}
 
 	return foundMatch()

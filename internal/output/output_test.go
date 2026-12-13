@@ -208,6 +208,21 @@ func TestRenderStatsSummary_ContainsStats(t *testing.T) {
 	assert.Contains(t, rendered, "5")
 }
 
+func TestStatsSummary_NoColorStripsANSI(t *testing.T) {
+	output.Stat = output.Stats{Total: 10, Available: 3, NotAvailable: 5, ForSale: 1}
+	defer func() { output.Stat = output.Stats{} }()
+
+	app := config.NewTldxContext()
+	app.Config.NoColor = true
+	plain := output.NewStyleService(app).StatsSummary()
+	assert.NotContains(t, plain, "\x1b[")
+	assert.Contains(t, plain, "searched")
+	assert.Contains(t, plain, "for sale")
+
+	colored := output.NewStyleServiceDirect(config.NewTldxContext(), false).StatsSummary()
+	assert.Contains(t, colored, "\x1b[")
+}
+
 func TestGetOutputWriter_AllFormats(t *testing.T) {
 	formats := []string{"text", "csv", "json-stream", "json-array", "json", "grouped", "grouped-tld", "unknown"}
 	for _, format := range formats {

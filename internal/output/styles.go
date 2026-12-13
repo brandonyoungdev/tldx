@@ -5,10 +5,10 @@ import (
 	"os"
 	"strings"
 
+	"charm.land/lipgloss/v2"
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/forsale"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
-	"github.com/charmbracelet/lipgloss"
 )
 
 type StyleService struct {

@@ -3,7 +3,7 @@ package output
 import (
 	"fmt"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 )
 
 type Stats struct {
@@ -17,8 +17,22 @@ type Stats struct {
 
 var Stat = Stats{}
 
+// RenderStatsSummary renders the stats box in color.
 func RenderStatsSummary() string {
-	baseStyle := lipgloss.NewStyle().Bold(true)
+	return renderStatsSummary(false)
+}
+
+// StatsSummary renders the stats box, without color or bold when the
+// service is in no-color mode.
+func (s *StyleService) StatsSummary() string {
+	return renderStatsSummary(s.IsNoColor())
+}
+
+func renderStatsSummary(noColor bool) string {
+	baseStyle := lipgloss.NewStyle()
+	if !noColor {
+		baseStyle = baseStyle.Bold(true)
+	}
 
 	// Widths for number and label padding
 	numberWidth := 2
@@ -26,6 +40,9 @@ func RenderStatsSummary() string {
 
 	// Color helper
 	color := func(c string) lipgloss.Style {
+		if noColor {
+			return baseStyle
+		}
 		return baseStyle.Foreground(lipgloss.Color(c))
 	}
 
@@ -70,8 +87,10 @@ func RenderStatsSummary() string {
 		Padding(0, 1).
 		MarginTop(1).
 		MarginBottom(1).
-		Align(lipgloss.Left).
-		BorderForeground(lipgloss.Color("14"))
+		Align(lipgloss.Left)
+	if !noColor {
+		border = border.BorderForeground(lipgloss.Color("14"))
+	}
 
 	return border.Render(content)
 }
