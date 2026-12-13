@@ -42,7 +42,7 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 	output.Stat.Total = len(specs)
 	foundAvailable := false
 	foundForSale := false
-	availableCount := 0
+	limitCount := 0
 
 	foundMatch := func() bool {
 		if app.Config.OnlyForSale && !app.Config.OnlyAvailable {
@@ -70,7 +70,6 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 		} else if result.Available {
 			output.Stat.Available++
 			foundAvailable = true
-			availableCount++
 		} else {
 			output.Stat.NotAvailable++
 		}
@@ -82,11 +81,17 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 		if !ShouldDisplay(app.Config, result) {
 			continue
 		}
+		if result.Error != nil && app.Config.OnlyAvailable && !app.Config.Verbose {
+			continue
+		}
 		outputWriter.Write(result)
 
-		if app.Config.Limit > 0 && availableCount >= app.Config.Limit {
-			cancel()
-			break
+		if app.Config.Limit > 0 && CountsTowardLimit(app.Config, result) {
+			limitCount++
+			if limitCount >= app.Config.Limit {
+				cancel()
+				break
+			}
 		}
 	}
 
@@ -111,4 +116,14 @@ func ShouldDisplay(cfg *config.TldxConfigOptions, result resolver.DomainResult) 
 		return true
 	}
 	return false
+}
+
+func CountsTowardLimit(cfg *config.TldxConfigOptions, result resolver.DomainResult) bool {
+	if result.Error != nil {
+		return false
+	}
+	if cfg.OnlyForSale {
+		return ShouldDisplay(cfg, result)
+	}
+	return result.Available
 }

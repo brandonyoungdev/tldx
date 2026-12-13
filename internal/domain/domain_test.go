@@ -13,6 +13,7 @@ import (
 
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/domain"
+	"github.com/brandonyoungdev/tldx/internal/forsale"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/openrdap/rdap"
 	"github.com/stretchr/testify/assert"
@@ -506,4 +507,129 @@ func TestExec_CancelledMidRun(t *testing.T) {
 
 	assert.Contains(t, out, "Operation cancelled")
 	assert.Less(t, int(mock.calls.Load()), len(keywords), "the run should stop short")
+}
+
+type perDomainRDAP struct {
+	available map[string]bool
+}
+
+func (m *perDomainRDAP) Do(req *rdap.Request) (*rdap.Response, error) {
+	if m.available[req.Query] {
+		return nil, fmt.Errorf("object does not exist.")
+	}
+	return &rdap.Response{Object: &rdap.Domain{}}, nil
+}
+
+func onlyForSaleLimitApp(limit int) *config.TldxContext {
+	app := config.NewTldxContext()
+	app.Config.MaxRetries = 0
+	app.Config.NoColor = true
+	app.Config.OutputFormat = "text"
+	app.Config.CheckForSale = true
+	app.Config.OnlyForSale = true
+	app.Config.ConcurrencyLimit = 1
+	app.Config.Limit = limit
+	return app
+}
+
+func TestExec_OnlyForSale_LimitIgnoresAvailableDomains(t *testing.T) {
+	app := onlyForSaleLimitApp(2)
+	mock := &perDomainRDAP{available: map[string]bool{"avail1.com": true, "avail2.com": true}}
+
+	var found bool
+	out := captureStdout(func() {
+		found = domain.Exec(context.Background(), app,
+			[]string{"avail1.com", "avail2.com", "sale1.com", "sale2.com"},
+			resolver.WithRDAPQuerier(mock),
+			resolver.WithTXTLookup(forSaleTXT("v=FORSALE1;fval=USD100")))
+	})
+
+	assert.True(t, found)
+	assert.Contains(t, out, "sale1.com is taken but for sale")
+	assert.Contains(t, out, "sale2.com is taken but for sale")
+}
+
+func TestExec_OnlyForSale_LimitStopsAtForSaleHits(t *testing.T) {
+	app := onlyForSaleLimitApp(1)
+
+	var found bool
+	out := captureStdout(func() {
+		found = domain.Exec(context.Background(), app,
+			[]string{"sale1.com", "sale2.com", "sale3.com"},
+			resolver.WithRDAPQuerier(takenRDAP()),
+			resolver.WithTXTLookup(forSaleTXT("v=FORSALE1;fval=USD100")))
+	})
+
+	assert.True(t, found)
+	assert.Contains(t, out, "sale1.com is taken but for sale")
+	assert.NotContains(t, out, "sale2.com")
+	assert.NotContains(t, out, "sale3.com")
+}
+
+func TestCountsTowardLimit(t *testing.T) {
+	forSale := &forsale.Info{}
+	cases := []struct {
+		name          string
+		onlyAvailable bool
+		onlyForSale   bool
+		result        resolver.DomainResult
+		want          bool
+	}{
+		{"no filter, available", false, false, resolver.DomainResult{Available: true}, true},
+		{"no filter, taken", false, false, resolver.DomainResult{}, false},
+		{"no filter, errored", false, false, resolver.DomainResult{Available: true, Error: fmt.Errorf("timeout")}, false},
+		{"only available, available", true, false, resolver.DomainResult{Available: true}, true},
+		{"only available, errored", true, false, resolver.DomainResult{Available: true, Error: fmt.Errorf("timeout")}, false},
+		{"only for sale, available", false, true, resolver.DomainResult{Available: true}, false},
+		{"only for sale, taken", false, true, resolver.DomainResult{}, false},
+		{"only for sale, for sale", false, true, resolver.DomainResult{ForSale: forSale}, true},
+		{"both, available", true, true, resolver.DomainResult{Available: true}, true},
+		{"both, for sale", true, true, resolver.DomainResult{ForSale: forSale}, true},
+		{"both, taken", true, true, resolver.DomainResult{}, false},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			cfg := &config.TldxConfigOptions{OnlyAvailable: tc.onlyAvailable, OnlyForSale: tc.onlyForSale}
+			assert.Equal(t, tc.want, domain.CountsTowardLimit(cfg, tc.result))
+		})
+	}
+}
+
+func TestExec_OnlyAvailable_HidesErroredFromStructuredOutput(t *testing.T) {
+	for _, format := range []string{"csv", "json", "json-array"} {
+		t.Run(format, func(t *testing.T) {
+			app := config.NewTldxContext()
+			app.Config.MaxRetries = 0
+			app.Config.OutputFormat = format
+			app.Config.OnlyAvailable = true
+			mock := &mockRDAPQuerier{err: fmt.Errorf("unexpected server error")}
+
+			var found bool
+			out := captureStdout(func() {
+				found = domain.Exec(context.Background(), app, []string{"broken.com"},
+					resolver.WithRDAPQuerier(mock))
+			})
+
+			assert.False(t, found)
+			assert.NotContains(t, out, "broken.com")
+		})
+	}
+}
+
+func TestExec_OnlyAvailable_VerboseShowsErrored(t *testing.T) {
+	app := config.NewTldxContext()
+	app.Config.MaxRetries = 0
+	app.Config.OutputFormat = "csv"
+	app.Config.OnlyAvailable = true
+	app.Config.Verbose = true
+	mock := &mockRDAPQuerier{err: fmt.Errorf("unexpected server error")}
+
+	out := captureStdout(func() {
+		domain.Exec(context.Background(), app, []string{"broken.com"},
+			resolver.WithRDAPQuerier(mock))
+	})
+
+	assert.Contains(t, out, "broken.com")
+	assert.Contains(t, out, "unexpected server error")
 }

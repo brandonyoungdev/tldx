@@ -76,7 +76,7 @@ Flags:
   -f, --format string           Format of output (text, json, json-stream, json-array, csv, grouped, grouped-tld) (default "text")
   -h, --help                    help for tldx
   -i, --input string            File to read keywords from. Use "-" to read from stdin.
-  -l, --limit int               Stop after finding this many available domains (0 = no limit)
+  -l, --limit int               Stop after finding this many available domains, or for-sale domains with --only-for-sale (0 = no limit)
   -m, --max-domain-length int   Maximum length of domain name (default 64)
       --no-color                Disable colored output
   -a, --only-available          Show only available domains
