@@ -45,6 +45,9 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 	availableCount := 0
 
 	foundMatch := func() bool {
+		if app.Config.OnlyForSale && !app.Config.OnlyAvailable {
+			return foundForSale
+		}
 		return foundAvailable || (app.Config.OnlyForSale && foundForSale)
 	}
 

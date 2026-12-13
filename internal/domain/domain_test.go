@@ -408,6 +408,24 @@ func TestExec_OnlyForSale_NoHitsIsAFailure(t *testing.T) {
 	assert.Empty(t, strings.TrimSpace(out))
 }
 
+func TestExec_OnlyForSale_AvailableDomainIsNotAMatch(t *testing.T) {
+	app := config.NewTldxContext()
+	app.Config.MaxRetries = 0
+	app.Config.OutputFormat = "text"
+	app.Config.CheckForSale = true
+	app.Config.OnlyForSale = true
+	mock := &mockRDAPQuerier{err: fmt.Errorf("object does not exist.")}
+
+	var found bool
+	out := captureStdout(func() {
+		found = domain.Exec(context.Background(), app, []string{"available.com"},
+			resolver.WithRDAPQuerier(mock))
+	})
+
+	assert.Empty(t, out)
+	assert.False(t, found, "--only-for-sale must report no match for an unregistered domain")
+}
+
 func TestExec_OnlyAvailableWithForSale_KeepsAvailableSemantics(t *testing.T) {
 	app := config.NewTldxContext()
 	app.Config.TLDs = []string{"com"}
