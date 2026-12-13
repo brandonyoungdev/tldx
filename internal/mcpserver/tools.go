@@ -124,7 +124,7 @@ func (s *Service) collect(ctx context.Context, app *config.TldxContext, specs []
 	resultChan := s.newResolver(app).CheckDomainsStreaming(ctx, specs)
 
 	resp := CheckResponse{Results: []DomainCheck{}}
-	availableFound := 0
+	limitHits := 0
 
 collect:
 	for {
@@ -151,9 +151,9 @@ collect:
 				resp.Results = append(resp.Results, fromResult(r))
 			}
 
-			if r.Available {
-				availableFound++
-				if limit > 0 && availableFound >= limit {
+			if domain.CountsTowardLimit(app.Config, r) {
+				limitHits++
+				if limit > 0 && limitHits >= limit {
 					cancel()
 					break collect
 				}
@@ -172,9 +172,9 @@ collect:
 
 	if !resp.Truncated && resp.Checked < len(specs) {
 		resp.Truncated = true
-		if limit > 0 && availableFound >= limit {
-			resp.Note = fmt.Sprintf("Stopped early: reached limit of %d available domain(s) after checking %d of %d.",
-				limit, resp.Checked, len(specs))
+		if limit > 0 && limitHits >= limit {
+			resp.Note = fmt.Sprintf("Stopped early: reached limit of %d %s domain(s) after checking %d of %d.",
+				limit, limitNoun(app.Config), resp.Checked, len(specs))
 		} else {
 			resp.Note = fmt.Sprintf("Stopped early after %d of %d domains.", resp.Checked, len(specs))
 		}
@@ -277,6 +277,17 @@ func countDistinct(specs []resolver.DomainSpec) (keywords, tlds int) {
 		seenTLD[spec.TLD] = struct{}{}
 	}
 	return len(seenKeyword), len(seenTLD)
+}
+
+func limitNoun(cfg *config.TldxConfigOptions) string {
+	switch {
+	case cfg.OnlyForSale && cfg.OnlyAvailable:
+		return "available or for-sale"
+	case cfg.OnlyForSale:
+		return "for-sale"
+	default:
+		return "available"
+	}
 }
 
 func applyForSaleArgs(cfg *config.TldxConfigOptions, req mcp.CallToolRequest) {

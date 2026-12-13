@@ -6,7 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
+	"github.com/openrdap/rdap"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -57,4 +59,64 @@ func TestCollect_ReportsAnEarlyStopWithoutALimit(t *testing.T) {
 	require.True(t, resp.Truncated)
 	assert.Zero(t, resp.Checked)
 	assert.Contains(t, resp.Note, "Stopped early after 0 of 3 domains")
+}
+
+type perDomainRDAP struct {
+	available map[string]bool
+}
+
+func (m *perDomainRDAP) Do(req *rdap.Request) (*rdap.Response, error) {
+	if m.available[req.Query] {
+		return nil, fmt.Errorf("object does not exist.")
+	}
+	return &rdap.Response{Object: &rdap.Domain{}}, nil
+}
+
+func TestCollect_OnlyForSaleLimitCountsForSaleHits(t *testing.T) {
+	t.Setenv("TLDX_CONFIG", filepath.Join(t.TempDir(), "config.toml"))
+	mock := &perDomainRDAP{available: map[string]bool{"avail1.com": true, "avail2.com": true}}
+	txt := func(context.Context, string) ([]string, error) { return []string{"v=FORSALE1;fval=USD100"}, nil }
+	s := NewService(WithResolverFactory(
+		func(app *config.TldxContext, opts ...resolver.ResolverOption) *resolver.ResolverService {
+			opts = append(opts, resolver.WithRDAPQuerier(mock), resolver.WithTXTLookup(txt))
+			return resolver.NewResolverService(app, opts...)
+		}))
+
+	app := s.context()
+	app.Config.MaxRetries = 0
+	app.Config.ConcurrencyLimit = 1
+	app.Config.CheckForSale = true
+	app.Config.OnlyForSale = true
+
+	specs := []resolver.DomainSpec{
+		{Domain: "avail1.com"}, {Domain: "avail2.com"},
+		{Domain: "sale1.com"}, {Domain: "sale2.com"}, {Domain: "sale3.com"},
+	}
+	resp := s.collect(context.Background(), app, specs, 2)
+
+	var domains []string
+	for _, r := range resp.Results {
+		domains = append(domains, r.Domain)
+	}
+	assert.Equal(t, []string{"sale1.com", "sale2.com"}, domains)
+	require.True(t, resp.Truncated)
+	assert.Contains(t, resp.Note, "reached limit of 2 for-sale domain(s)")
+}
+
+func TestLimitNoun(t *testing.T) {
+	cases := []struct {
+		onlyAvailable bool
+		onlyForSale   bool
+		want          string
+	}{
+		{false, false, "available"},
+		{true, false, "available"},
+		{false, true, "for-sale"},
+		{true, true, "available or for-sale"},
+	}
+
+	for _, tc := range cases {
+		cfg := &config.TldxConfigOptions{OnlyAvailable: tc.onlyAvailable, OnlyForSale: tc.onlyForSale}
+		assert.Equal(t, tc.want, limitNoun(cfg))
+	}
 }

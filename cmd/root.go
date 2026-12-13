@@ -116,7 +116,7 @@ func bindFlags(cmd *cobra.Command, app *config.TldxContext) {
 	cmd.Flags().StringVarP(&cfg.OutputFormat, "format", "f", "text", "Format of output (text, json, json-stream, json-array, csv, grouped, grouped-tld)")
 	cmd.Flags().BoolVar(&cfg.NoColor, "no-color", false, "Disable colored output")
 	cmd.Flags().BoolVarP(&cfg.Regex, "regex", "r", false, "Enable regex pattern matching for domain keywords")
-	cmd.Flags().IntVarP(&cfg.Limit, "limit", "l", 0, "Stop after finding this many available domains (0 = no limit)")
+	cmd.Flags().IntVarP(&cfg.Limit, "limit", "l", 0, "Stop after finding this many available domains, or for-sale domains with --only-for-sale (0 = no limit)")
 	cmd.Flags().BoolVar(&cfg.DryRun, "dry-run", false, "Print domains that would be checked without making network calls")
 	cmd.Flags().BoolVar(&cfg.CheckForSale, "for-sale", false, "Check taken domains for an RFC 10023 _for-sale TXT record")
 	cmd.Flags().BoolVar(&cfg.OnlyForSale, "only-for-sale", false, "Show only taken domains that are for sale (implies --for-sale)")
