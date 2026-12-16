@@ -8,7 +8,7 @@ require (
 	github.com/charmbracelet/fang v1.0.1
 	github.com/likexian/whois v1.15.7
 	github.com/likexian/whois-parser v1.24.21
-	github.com/mark3labs/mcp-go v1.8.0
+	github.com/mark3labs/mcp-go v1.9.0
 	github.com/openrdap/rdap v0.10.2
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
@@ -51,4 +51,5 @@ require (
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
+	golang.org/x/time v0.14.0 // indirect
 )
