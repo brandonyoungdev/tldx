@@ -92,6 +92,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      actions: write # to start publish-packages.yml
 
     steps:
       - name: Checkout
@@ -158,3 +159,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
 
+      - name: Start npm and PyPI publishing
+        if: steps.semantic.outputs.released == 'true'
+        run: gh workflow run publish-packages.yml --ref main -f version="$VERSION"
+        env:
+          VERSION: ${{ steps.semantic.outputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}

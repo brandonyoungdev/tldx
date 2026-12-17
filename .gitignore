@@ -2,3 +2,4 @@ node_modules/
 semantic-output.txt
 tldx
 coverage.out
+dist/

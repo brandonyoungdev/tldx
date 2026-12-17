@@ -23,6 +23,7 @@
     "url": "git+https://github.com/brandonyoungdev/tldx.git"
   },
   "type": "commonjs",
+  "private": true,
   "bugs": {
     "url": "https://github.com/brandonyoungdev/tldx/issues"
   },

@@ -1,0 +1,30 @@
+# tldx-cli
+
+Check domain availability across many TLDs, with prefix, suffix and regex permutations.
+
+```sh
+npx tldx-cli openai --tlds com,io,dev
+```
+
+Or install it, which adds the `tldx` command:
+
+```sh
+npm install -g tldx-cli
+```
+
+To use tldx as an MCP server:
+
+```json
+{
+  "mcpServers": {
+    "tldx": {
+      "command": "npx",
+      "args": ["-y", "tldx-cli", "mcp"]
+    }
+  }
+}
+```
+
+This package runs the prebuilt binary from the [GitHub release](https://github.com/brandonyoungdev/tldx/releases) of the same version. Binaries are available for macOS, Linux and Windows on x64 and arm64.
+
+Full documentation: https://github.com/brandonyoungdev/tldx
