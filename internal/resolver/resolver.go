@@ -369,7 +369,7 @@ func (s *ResolverService) CheckDomainsStreaming(ctx context.Context, specs []Dom
 			pending.Done()
 		}
 		if s.verifier != nil {
-			v := newVerifyStage(ctx, s.verifier, deliver)
+			v := newVerifyStage(ctx, s.verifier, deliver, s.notice)
 			defer v.close()
 			deliver = v.submit
 		}

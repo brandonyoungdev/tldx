@@ -582,6 +582,7 @@ func TestChaos(t *testing.T) {
 type fakeRegistrar struct {
 	offers map[string]Offer
 	err    error
+	delay  time.Duration
 
 	mu      sync.Mutex
 	batches [][]string
@@ -591,8 +592,9 @@ func (f *fakeRegistrar) Name() string   { return "Registrar" }
 func (f *fakeRegistrar) BatchSize() int { return 20 }
 func (f *fakeRegistrar) Check(_ context.Context, domains []string) (map[string]Offer, error) {
 	f.mu.Lock()
-	defer f.mu.Unlock()
 	f.batches = append(f.batches, domains)
+	f.mu.Unlock()
+	time.Sleep(f.delay)
 	return f.offers, f.err
 }
 
@@ -645,6 +647,24 @@ func TestVerify(t *testing.T) {
 			for _, b := range f.batches {
 				assert.LessOrEqual(t, len(b), 20)
 			}
+		})
+	})
+
+	t.Run("a slow registrar is mentioned once", func(t *testing.T) {
+		synctest.Test(t, func(t *testing.T) {
+			var mu sync.Mutex
+			var notices []string
+			w := fastDNS(map[string]*simServer{verisign: verisignSim})()
+			s := w.service(config.NewTldxContext(), WithVerifier(&fakeRegistrar{delay: time.Minute}), WithNotice(func(n string) {
+				mu.Lock()
+				defer mu.Unlock()
+				notices = append(notices, n)
+			}))
+			for range s.CheckDomainsStreaming(context.Background(), simNames(60, 0, "com")) {
+			}
+			synctest.Wait()
+			require.Len(t, notices, 1)
+			assert.Contains(t, notices[0], "Registrar limits how fast names can be checked")
 		})
 	})
 

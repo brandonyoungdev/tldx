@@ -36,14 +36,16 @@ type verifyStage struct {
 	ctx      context.Context
 	verifier Verifier
 	deliver  func(DomainResult)
+	notice   func(string)
+	noticed  sync.Once
 
 	mu    sync.Mutex
 	batch []DomainResult
 	timer *time.Timer
 }
 
-func newVerifyStage(ctx context.Context, v Verifier, deliver func(DomainResult)) *verifyStage {
-	return &verifyStage{ctx: ctx, verifier: v, deliver: deliver}
+func newVerifyStage(ctx context.Context, v Verifier, deliver func(DomainResult), notice func(string)) *verifyStage {
+	return &verifyStage{ctx: ctx, verifier: v, deliver: deliver, notice: notice}
 }
 
 func (s *verifyStage) submit(r DomainResult) {
@@ -90,7 +92,15 @@ func (s *verifyStage) check(batch []DomainResult) {
 	for i, r := range batch {
 		domains[i] = strings.ToLower(r.Domain)
 	}
+	slow := time.AfterFunc(noticeAfter, func() {
+		if s.notice != nil {
+			s.noticed.Do(func() {
+				s.notice(s.verifier.Name() + " limits how fast names can be checked, so verifying available names takes a while")
+			})
+		}
+	})
 	offers, err := s.verifier.Check(s.ctx, domains)
+	slow.Stop()
 	for i, r := range batch {
 		s.deliver(applyOffer(r, offers[domains[i]], s.verifier.Name(), err))
 	}

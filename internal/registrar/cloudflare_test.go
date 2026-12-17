@@ -4,10 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
+	"testing/synctest"
+	"time"
 
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/stretchr/testify/assert"
@@ -170,4 +174,84 @@ func TestCloudflare_BadAddress(t *testing.T) {
 	assert.Error(t, err)
 	assert.Equal(t, "Cloudflare", c.Name())
 	assert.Equal(t, cloudflareBatch, c.BatchSize())
+}
+
+type roundTrip func(*http.Request) (*http.Response, error)
+
+func (f roundTrip) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+const oneFreeName = `{"success":true,"result":{"domains":[{"name":"a.com","registrable":true}]}}`
+
+func TestCloudflare_RateLimit(t *testing.T) {
+	type answer struct {
+		code    int
+		body    string
+		headers []string
+	}
+	reply := func(code int, body string, headers ...string) answer { return answer{code, body, headers} }
+	fake := func(replies ...answer) (*Cloudflare, *[]time.Time) {
+		var at []time.Time
+		return &Cloudflare{base: "https://api", account: "acc", http: &http.Client{Transport: roundTrip(func(*http.Request) (*http.Response, error) {
+			at = append(at, time.Now())
+			a := replies[0]
+			if len(replies) > 1 {
+				replies = replies[1:]
+			}
+			h := http.Header{}
+			for i := 0; i < len(a.headers); i += 2 {
+				h.Set(a.headers[i], a.headers[i+1])
+			}
+			return &http.Response{StatusCode: a.code, Header: h, Body: io.NopCloser(strings.NewReader(a.body))}, nil
+		})}}, &at
+	}
+
+	t.Run("waits for the window when no requests are left", func(t *testing.T) {
+		synctest.Test(t, func(t *testing.T) {
+			c, at := fake(reply(200, oneFreeName, "Ratelimit", `"registrar_domain_check";r=0;t=40`))
+			for range 2 {
+				_, err := c.Check(context.Background(), []string{"a.com"})
+				require.NoError(t, err)
+			}
+			assert.Equal(t, 40*time.Second, (*at)[1].Sub((*at)[0]))
+		})
+	})
+
+	t.Run("retries after a 429", func(t *testing.T) {
+		synctest.Test(t, func(t *testing.T) {
+			c, at := fake(reply(429, `{}`, "Retry-After", "7"), reply(200, oneFreeName))
+			offers, err := c.Check(context.Background(), []string{"a.com"})
+			require.NoError(t, err)
+			assert.Equal(t, resolver.OfferStandard, offers["a.com"].Kind)
+			assert.Equal(t, 7*time.Second, (*at)[1].Sub((*at)[0]))
+		})
+	})
+
+	t.Run("gives up after a few tries", func(t *testing.T) {
+		synctest.Test(t, func(t *testing.T) {
+			c, at := fake(reply(429, `{}`, "Ratelimit", `"x";r=0;t=5`))
+			_, err := c.Check(context.Background(), []string{"a.com"})
+			assert.ErrorContains(t, err, "429 Too Many Requests")
+			assert.Len(t, *at, maxLimitedTries)
+			assert.Equal(t, 5*time.Second, (*at)[1].Sub((*at)[0]))
+		})
+	})
+
+	t.Run("a 429 without a time waits a default", func(t *testing.T) {
+		synctest.Test(t, func(t *testing.T) {
+			c, at := fake(reply(429, ``), reply(200, oneFreeName))
+			_, err := c.Check(context.Background(), []string{"a.com"})
+			require.NoError(t, err)
+			assert.Equal(t, defaultLimitWait, (*at)[1].Sub((*at)[0]))
+		})
+	})
+
+	t.Run("stops waiting when cancelled", func(t *testing.T) {
+		synctest.Test(t, func(t *testing.T) {
+			c, _ := fake(reply(429, `{}`, "Retry-After", "60"))
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			_, err := c.Check(ctx, []string{"a.com"})
+			assert.ErrorIs(t, err, context.DeadlineExceeded)
+		})
+	})
 }

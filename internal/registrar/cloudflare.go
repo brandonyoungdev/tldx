@@ -3,6 +3,7 @@ package registrar
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -11,7 +12,9 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/brandonyoungdev/tldx/internal/resolver"
@@ -24,6 +27,10 @@ const (
 	requestTimeout = 20 * time.Second
 	maxReply       = 1 << 20
 
+	maxLimitedTries  = 4
+	defaultLimitWait = 30 * time.Second
+	maxLimitWait     = 2 * time.Minute
+
 	TokenEnv   = "CLOUDFLARE_API_TOKEN"
 	AccountEnv = "CLOUDFLARE_ACCOUNT_ID"
 )
@@ -31,6 +38,10 @@ const (
 type Cloudflare struct {
 	base, account, token string
 	http                 *http.Client
+
+	// One request at a time, so the account's rate limit is respected.
+	mu        sync.Mutex
+	waitUntil time.Time
 }
 
 func NewCloudflare(token, account string) *Cloudflare {
@@ -83,7 +94,7 @@ func (c *Cloudflare) Check(ctx context.Context, domains []string) (map[string]re
 	var result struct {
 		Domains []cloudflareDomain `json:"domains"`
 	}
-	if err := c.call(ctx, http.MethodPost, "/accounts/"+url.PathEscape(c.account)+"/registrar/domain-check",
+	if err := c.callLimited(ctx, http.MethodPost, "/accounts/"+url.PathEscape(c.account)+"/registrar/domain-check",
 		map[string][]string{"domains": domains}, &result); err != nil {
 		return nil, err
 	}
@@ -103,8 +114,56 @@ type Account struct {
 // Accounts lists the accounts the token can use.
 func (c *Cloudflare) Accounts(ctx context.Context) ([]Account, error) {
 	var accounts []Account
-	err := c.call(ctx, http.MethodGet, "/accounts?per_page=50", nil, &accounts)
+	err := c.callLimited(ctx, http.MethodGet, "/accounts?per_page=50", nil, &accounts)
 	return accounts, err
+}
+
+var errLimited = errors.New("Cloudflare answered 429 Too Many Requests")
+
+func (c *Cloudflare) callLimited(ctx context.Context, method, path string, in, out any) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	for tries := 1; ; tries++ {
+		if wait := time.Until(c.waitUntil); wait > 0 {
+			select {
+			case <-time.After(wait):
+			case <-ctx.Done():
+				return ctx.Err()
+			}
+		}
+		err := c.call(ctx, method, path, in, out)
+		if !errors.Is(err, errLimited) || tries == maxLimitedTries {
+			return err
+		}
+	}
+}
+
+// rateLimit reads the RateLimit and Retry-After headers into the time of the next request.
+func (c *Cloudflare) rateLimit(resp *http.Response) {
+	now := time.Now()
+	remaining, reset := -1, 0
+	item, _, _ := strings.Cut(resp.Header.Get("Ratelimit"), ",")
+	for _, param := range strings.Split(item, ";")[1:] {
+		key, value, _ := strings.Cut(strings.TrimSpace(param), "=")
+		n, err := strconv.Atoi(value)
+		switch {
+		case err != nil:
+		case key == "r":
+			remaining = n
+		case key == "t":
+			reset = n
+		}
+	}
+	if remaining == 0 {
+		c.waitUntil = now.Add(time.Duration(reset) * time.Second)
+	}
+	if resp.StatusCode == http.StatusTooManyRequests {
+		wait := time.Duration(reset) * time.Second
+		if seconds, err := strconv.Atoi(resp.Header.Get("Retry-After")); err == nil {
+			wait = time.Duration(seconds) * time.Second
+		}
+		c.waitUntil = now.Add(cmp.Or(min(wait, maxLimitWait), defaultLimitWait))
+	}
 }
 
 func (c *Cloudflare) call(ctx context.Context, method, path string, in, out any) error {
@@ -137,6 +196,10 @@ func (c *Cloudflare) call(ctx context.Context, method, path string, in, out any)
 		return fmt.Errorf("Cloudflare: %w", err)
 	}
 	defer resp.Body.Close()
+	c.rateLimit(resp)
+	if resp.StatusCode == http.StatusTooManyRequests {
+		return errLimited
+	}
 
 	var reply cloudflareReply
 	decodeErr := json.NewDecoder(io.LimitReader(resp.Body, maxReply)).Decode(&reply)
