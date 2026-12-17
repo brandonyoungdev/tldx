@@ -1,0 +1,101 @@
+name: Publish packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, e.g. 1.6.1"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Build packages
+        run: make packages VERSION="$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Check that the packages run
+        run: |
+          npm install --prefix "$RUNNER_TEMP/npm" \
+            "./dist/packages/tgz/tldx-linux-x64-$VERSION.tgz" "./dist/packages/tgz/tldx-cli-$VERSION.tgz"
+          "$RUNNER_TEMP/npm/node_modules/.bin/tldx" --version | grep -F "$VERSION"
+
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --no-index --find-links dist/packages/pypi tldx-cli
+          "$RUNNER_TEMP/venv/bin/tldx" --version | grep -F "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: |
+            dist/packages/tgz
+            dist/packages/pypi
+          if-no-files-found: error
+
+  npm:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          name: packages
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Publish to npm
+        run: |
+          for name in tldx-darwin-arm64 tldx-darwin-x64 tldx-linux-arm64 tldx-linux-x64 \
+            tldx-win32-arm64 tldx-win32-x64 tldx-cli; do
+            if [ -n "$(npm view "$name@$VERSION" version 2>/dev/null)" ]; then
+              echo "$name@$VERSION is already published"
+            else
+              npm publish "./tgz/$name-$VERSION.tgz"
+            fi
+          done
+        env:
+          VERSION: ${{ inputs.version }}
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          name: packages
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi
+          skip-existing: true

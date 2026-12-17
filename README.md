@@ -548,6 +548,24 @@ Two options are available for Arch Linux users:
 - [tldx](https://aur.archlinux.org/packages/tldx/) - Build the package from source.
 - [tldx-bin](https://aur.archlinux.org/packages/tldx-bin/) - Build the package from releases.
 
+#### npm
+```sh
+npx tldx-cli openai --tlds com,io,dev
+```
+or
+```sh
+npm install -g tldx-cli
+```
+
+#### Python (uv, pipx)
+```sh
+uvx tldx-cli openai --tlds com,io,dev
+```
+or
+```sh
+pipx install tldx-cli
+```
+
 #### Linux and Windows (Manual)
 Visit the [Releases page](https://github.com/brandonyoungdev/tldx/releases).
 
