@@ -452,6 +452,8 @@ $ tldx openai -p use -s ly -t io --format json-array --show-stats
 
 Empty fields are omitted. `status` is `available`, `taken`, `reserved` or `unknown`.
 `eligibility` says who can register an available name, on TLDs that are not open to everyone.
+With [`--verify`](#verify-and-price), an available name also has `price` (`currency`, `registration` and
+`renewal`, as strings) and `register_url`, the page where it can be bought.
 
 #### JSON Stream
 ```sh
@@ -565,7 +567,7 @@ Your custom presets and `[defaults]` from the [config file](#defaults-and-config
 
 | `status` | Meaning |
 | --- | --- |
-| `available` | The registry says it is not registered. `premium: true` means it costs more than usual, and `eligibility` says who can register it. |
+| `available` | The registry says it is not registered. `premium: true` means it costs more than usual, and `eligibility` says who can register it. With `verify = true`, `price` gives the yearly price and `register_url` the page where it can be bought. |
 | `taken` | It is registered. |
 | `reserved` | The public cannot register it. |
 | `unknown` | There was no answer. The `available` field is left out. |
