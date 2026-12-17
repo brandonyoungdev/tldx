@@ -10,6 +10,7 @@ import (
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/forsale"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
+	"github.com/charmbracelet/x/ansi"
 )
 
 type StyleService struct {
@@ -38,11 +39,13 @@ func NewStyleServiceDirect(app *config.TldxContext, noColor bool) *StyleService 
 
 func (s *StyleService) Available(domain resolver.DomainResult) string {
 	text := fmt.Sprintf("✅ %s is available", domain.Domain)
-	if domain.Premium {
-		text += " at a premium price"
-	}
-	if domain.Price != nil {
-		text += fmt.Sprintf(": %s", domain.Price)
+	switch {
+	case domain.Price != nil && domain.Premium:
+		text += " at a premium price: " + s.link(domain.Price.String(), domain.RegisterURL)
+	case domain.Price != nil:
+		text += ": " + s.link(domain.Price.String(), domain.RegisterURL)
+	case domain.Premium:
+		text += " " + s.link("at a premium price", domain.RegisterURL)
 	}
 	if domain.Eligibility != "" {
 		text += fmt.Sprintf(" (%s only)", domain.Eligibility)
@@ -51,6 +54,14 @@ func (s *StyleService) Available(domain resolver.DomainResult) string {
 		text = fmt.Sprintf("%s - %v", text, domain.Details)
 	}
 	return s.Styled(text, "10") // green
+}
+
+// link makes text a terminal hyperlink when colors are on.
+func (s *StyleService) link(text, url string) string {
+	if url == "" || s.IsNoColor() {
+		return text
+	}
+	return ansi.SetHyperlink(url) + text + ansi.ResetHyperlink()
 }
 
 func (s *StyleService) Reserved(domain resolver.DomainResult) string {

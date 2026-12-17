@@ -24,6 +24,7 @@ type DomainCheck struct {
 	Price       *resolver.Price `json:"price,omitempty" jsonschema_description:"Yearly price at the registrar, when verification is configured."`
 	Details     string          `json:"details,omitempty"`
 	Eligibility string          `json:"eligibility,omitempty" jsonschema_description:"The domain is available, but only to these registrants."`
+	RegisterURL string          `json:"register_url,omitempty" jsonschema_description:"Page where the domain can be bought at the price given, when verification is configured."`
 	Error       string          `json:"error,omitempty"`
 	Keyword     string          `json:"keyword,omitempty"`
 	Prefix      string          `json:"prefix,omitempty"`
@@ -67,6 +68,7 @@ func fromResult(r resolver.DomainResult) DomainCheck {
 		Status:  string(r.EffectiveStatus()),
 
 		Eligibility: r.Eligibility,
+		RegisterURL: r.RegisterURL,
 	}
 
 	if r.Error != nil {

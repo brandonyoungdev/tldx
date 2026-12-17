@@ -615,13 +615,14 @@ func TestVerify(t *testing.T) {
 	t.Run("offers are applied", func(t *testing.T) {
 		synctest.Test(t, func(t *testing.T) {
 			f := &fakeRegistrar{offers: map[string]Offer{
-				"free1.com": {Kind: OfferStandard, Price: &Price{Currency: "USD", Registration: "10.44"}},
+				"free1.com": {Kind: OfferStandard, Price: &Price{Currency: "USD", Registration: "10.44"}, URL: "https://buy/free1.com"},
 				"free2.com": {Kind: OfferPremium},
 				"free3.com": {Kind: OfferRefused, Reason: "domain_unavailable"},
 			}}
 			got := run(f, names("free1.com", "free2.com", "free3.com", "free4.com", "taken1.com"))
 
 			assert.Equal(t, "USD 10.44", got["free1.com"].Price.String())
+			assert.Equal(t, "https://buy/free1.com", got["free1.com"].AsEncodable().RegisterURL)
 			assert.True(t, got["free2.com"].Available)
 			assert.True(t, got["free2.com"].Premium)
 			assert.Equal(t, StatusReserved, got["free3.com"].Status)

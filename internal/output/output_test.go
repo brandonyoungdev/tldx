@@ -724,12 +724,13 @@ func TestRender_Statuses(t *testing.T) {
 	price := &resolver.Price{Currency: "USD", Registration: "8.57"}
 
 	for want, r := range map[string]resolver.DomainResult{
-		"✅ a.com is available":                         {Available: true},
-		"✅ a.com is available: USD 8.57":               {Available: true, Price: price},
-		"✅ a.com is available at a premium price":      {Available: true, Premium: true},
-		"🔒 a.com is reserved and cannot be registered": {Status: resolver.StatusReserved},
-		"❌ a.com is not available":                     {Status: resolver.StatusTaken},
-		"✅ a.com is available: USD 8.57 (banks only)":  {Available: true, Price: price, Eligibility: "banks"},
+		"✅ a.com is available":                              {Available: true},
+		"✅ a.com is available: USD 8.57":                    {Available: true, Price: price},
+		"✅ a.com is available at a premium price":           {Available: true, Premium: true},
+		"✅ a.com is available at a premium price: USD 8.57": {Available: true, Premium: true, Price: price, RegisterURL: "https://buy"},
+		"🔒 a.com is reserved and cannot be registered":      {Status: resolver.StatusReserved},
+		"❌ a.com is not available":                          {Status: resolver.StatusTaken},
+		"✅ a.com is available: USD 8.57 (banks only)":       {Available: true, Price: price, Eligibility: "banks"},
 		"🔒 a.com cannot be registered: .com is closed to the public": {
 			Status: resolver.StatusReserved, Source: resolver.SourceTLD, Details: ".com is closed to the public",
 		},
@@ -770,4 +771,21 @@ func TestRender_ReservedVerbose(t *testing.T) {
 		Domain: "a.com", Status: resolver.StatusReserved, Details: "RDAP: reserved",
 	})
 	assert.Equal(t, "🔒 a.com is reserved and cannot be registered - RDAP: reserved", line)
+}
+
+func TestRender_RegisterLink(t *testing.T) {
+	r := resolver.DomainResult{
+		Domain: "a.com", Available: true, RegisterURL: "https://buy.example/a.com",
+		Price: &resolver.Price{Currency: "USD", Registration: "8.57"},
+	}
+	line, _ := output.NewStyleServiceDirect(config.NewTldxContext(), false).Render(r)
+	assert.Contains(t, line, "\x1b]8;;https://buy.example/a.com\x07USD 8.57\x1b]8;;\x07")
+
+	r.Price = nil
+	r.Premium = true
+	line, _ = output.NewStyleServiceDirect(config.NewTldxContext(), false).Render(r)
+	assert.Contains(t, line, "https://buy.example/a.com\x07at a premium price")
+
+	plain, _ := output.NewStyleServiceDirect(config.NewTldxContext(), true).Render(r)
+	assert.NotContains(t, plain, "\x1b")
 }

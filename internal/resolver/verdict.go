@@ -76,6 +76,7 @@ type DomainResult struct {
 	ForSale   *forsale.Info
 
 	Eligibility string
+	RegisterURL string
 }
 
 type EncodableDomainResult struct {
@@ -94,6 +95,7 @@ type EncodableDomainResult struct {
 	ForSale   *forsale.Info `json:"for_sale,omitempty"`
 
 	Eligibility string `json:"eligibility,omitempty"`
+	RegisterURL string `json:"register_url,omitempty"`
 }
 
 func newResult(spec DomainSpec, v Verdict, err error) DomainResult {
@@ -154,5 +156,6 @@ func (result DomainResult) AsEncodable() EncodableDomainResult {
 		ForSale:   result.ForSale,
 
 		Eligibility: result.Eligibility,
+		RegisterURL: result.RegisterURL,
 	}
 }

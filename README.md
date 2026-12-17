@@ -364,13 +364,15 @@ These records are untrusted. `tldx` strips control characters and shows only `ht
 ### Verify and Price
 
 `--verify` asks [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) about every available
-name, and adds its price. Log in once with a Cloudflare API token that has Registrar permission for your
-account. [Create one here](https://dash.cloudflare.com/profile/api-tokens).
+name, and adds its price. Log in once with an account API token that has Registrar permission. Create it in the
+Cloudflare dashboard under [Manage Account > API Tokens](https://dash.cloudflare.com/?to=/:account/api-tokens).
 
 ```sh
 $ tldx login cloudflare
+Create an account API token with Registrar permission at https://dash.cloudflare.com/?to=/:account/api-tokens
 Token:
-Logged in to Cloudflare for My Account. Add --verify to a search, or set verify = true in the config file.
+Account ID (in the dashboard's address bar after dash.cloudflare.com/): 0123abcd...
+Logged in to Cloudflare for 0123abcd. Add --verify to a search, or set verify = true in the config file.
 
 $ tldx acmecoffeelab coffee -t com,xyz --verify --only-available
   ✅ acmecoffeelab.com is available: USD 11.17
@@ -378,7 +380,10 @@ $ tldx acmecoffeelab coffee -t com,xyz --verify --only-available
   ✅ coffee.xyz is available at a premium price
 ```
 
-`tldx login cloudflare` checks the token, finds your account and saves both in the system password store:
+In a terminal, each price links to the name on Cloudflare's search page, where it can be added to the cart. JSON
+output and the MCP server give the same link as `register_url`.
+
+`tldx login cloudflare` checks the token, finds the account or asks for its ID, and saves both in the system password store:
 Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. The MCP server uses the same login.
 `tldx logout cloudflare` removes it. When `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set, they are used
 instead, for CI and machines without a password store.

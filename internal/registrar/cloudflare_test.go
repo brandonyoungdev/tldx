@@ -53,6 +53,9 @@ func TestCloudflare_Offers(t *testing.T) {
 		"mybrand.uk": resolver.OfferUnsupported, "example.horse": resolver.OfferUnsupported,
 	}, kinds)
 	assert.Equal(t, &resolver.Price{Currency: "USD", Registration: "8.57", Renewal: "9.57"}, offers["free.com"].Price)
+	assert.Equal(t, "https://www.cloudflare.com/domains/search?q=free.com", offers["free.com"].URL)
+	assert.Equal(t, "https://www.cloudflare.com/domains/search?q=coffee.xyz", offers["coffee.xyz"].URL)
+	assert.Empty(t, offers["example.com"].URL)
 }
 
 func TestCloudflare_Errors(t *testing.T) {

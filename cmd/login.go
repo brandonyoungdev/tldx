@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"bufio"
+	"cmp"
 	"errors"
 	"fmt"
 	"io"
@@ -14,6 +15,8 @@ import (
 	"golang.org/x/term"
 )
 
+const tokenPage = "https://dash.cloudflare.com/?to=/:account/api-tokens"
+
 var providerArgs = cobra.MatchAll(cobra.MaximumNArgs(1), cobra.OnlyValidArgs)
 
 func NewLoginCmd() *cobra.Command {
@@ -24,14 +27,14 @@ func NewLoginCmd() *cobra.Command {
 		Short: "Save a Cloudflare API token for --verify",
 		Long: "Save a Cloudflare API token in the system password store, so --verify and the MCP server\n" +
 			"can check names and prices with Cloudflare Registrar.\n\n" +
-			"Create the token at https://dash.cloudflare.com/profile/api-tokens with the Registrar\n" +
-			"permission for your account. tldx checks the token and finds the account before saving.\n" +
+			"Create an account API token at " + tokenPage + " (Manage Account >\n" +
+			"API Tokens) with the Registrar permission. tldx checks the token before saving it.\n" +
 			"It reads the token from stdin when stdin is not a terminal.",
 		ValidArgs: []string{"cloudflare"},
 		Args:      providerArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			in := bufio.NewReader(cmd.InOrStdin())
-			cmd.Println("Create a token at https://dash.cloudflare.com/profile/api-tokens with Registrar permission.")
+			cmd.Println("Create an account API token with Registrar permission at " + tokenPage)
 			token, err := readToken(cmd, in)
 			if err != nil {
 				return err
@@ -42,15 +45,13 @@ func NewLoginCmd() *cobra.Command {
 
 			name := account
 			if account == "" {
-				accounts, err := registrar.NewCloudflare(token, "").Accounts(cmd.Context())
-				if err != nil {
-					return fmt.Errorf("check the token: %w", err)
-				}
+				// Account tokens may not be allowed to list accounts.
+				accounts, _ := registrar.NewCloudflare(token, "").Accounts(cmd.Context())
 				chosen, err := chooseAccount(cmd, in, accounts)
 				if err != nil {
 					return err
 				}
-				account, name = chosen.ID, chosen.Name
+				account, name = chosen.ID, cmp.Or(chosen.Name, chosen.ID)
 			}
 
 			if _, err := registrar.NewCloudflare(token, account).Check(cmd.Context(), []string{"example.com"}); err != nil {
@@ -98,6 +99,10 @@ func readToken(cmd *cobra.Command, in *bufio.Reader) (string, error) {
 		cmd.Println()
 		return strings.TrimSpace(string(token)), err
 	}
+	return readLine(in)
+}
+
+func readLine(in *bufio.Reader) (string, error) {
 	line, err := in.ReadString('\n')
 	if err != nil && !errors.Is(err, io.EOF) {
 		return "", err
@@ -108,7 +113,12 @@ func readToken(cmd *cobra.Command, in *bufio.Reader) (string, error) {
 func chooseAccount(cmd *cobra.Command, in *bufio.Reader, accounts []registrar.Account) (registrar.Account, error) {
 	switch len(accounts) {
 	case 0:
-		return registrar.Account{}, errors.New("the token cannot see any account: pass --account with your account ID")
+		cmd.Print("Account ID (in the dashboard's address bar after dash.cloudflare.com/): ")
+		id, err := readLine(in)
+		if id == "" && err == nil {
+			err = errors.New("no account ID given")
+		}
+		return registrar.Account{ID: id}, err
 	case 1:
 		return accounts[0], nil
 	}
@@ -117,11 +127,11 @@ func chooseAccount(cmd *cobra.Command, in *bufio.Reader, accounts []registrar.Ac
 		cmd.Printf("  %d. %s (%s)\n", i+1, a.Name, a.ID)
 	}
 	cmd.Print("Account number: ")
-	line, err := in.ReadString('\n')
-	if err != nil && !errors.Is(err, io.EOF) {
+	line, err := readLine(in)
+	if err != nil {
 		return registrar.Account{}, err
 	}
-	n, err := strconv.Atoi(strings.TrimSpace(line))
+	n, err := strconv.Atoi(line)
 	if err != nil || n < 1 || n > len(accounts) {
 		return registrar.Account{}, fmt.Errorf("choose a number from 1 to %d, or pass --account", len(accounts))
 	}

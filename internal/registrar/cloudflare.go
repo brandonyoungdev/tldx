@@ -153,6 +153,10 @@ func (c *Cloudflare) call(ctx context.Context, method, path string, in, out any)
 	return nil
 }
 
+func registerURL(domain string) string {
+	return "https://www.cloudflare.com/domains/search?q=" + url.QueryEscape(strings.ToLower(domain))
+}
+
 func (d cloudflareDomain) offer() resolver.Offer {
 	o := resolver.Offer{Reason: d.Reason}
 	if d.Pricing != nil {
@@ -164,9 +168,9 @@ func (d cloudflareDomain) offer() resolver.Offer {
 	}
 	switch {
 	case d.Tier == "premium", d.Reason == "domain_premium":
-		o.Kind = resolver.OfferPremium
+		o.Kind, o.URL = resolver.OfferPremium, registerURL(d.Name)
 	case d.Registrable:
-		o.Kind = resolver.OfferStandard
+		o.Kind, o.URL = resolver.OfferStandard, registerURL(d.Name)
 	case d.Reason == "domain_unavailable", d.Reason == "extension_disallows_registration":
 		o.Kind = resolver.OfferRefused
 	default:

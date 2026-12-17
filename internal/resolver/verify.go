@@ -14,6 +14,7 @@ type Offer struct {
 	Kind   OfferKind
 	Price  *Price
 	Reason string
+	URL    string
 }
 
 type OfferKind int
@@ -102,10 +103,10 @@ func applyOffer(r DomainResult, o Offer, registrar string, err error) DomainResu
 	}
 	switch o.Kind {
 	case OfferStandard:
-		r.Price, r.Source = o.Price, SourceRegistrar
+		r.Price, r.Source, r.RegisterURL = o.Price, SourceRegistrar, o.URL
 		r.Details = registrar + ": can be registered"
 	case OfferPremium:
-		r.Premium, r.Price, r.Source = true, o.Price, SourceRegistrar
+		r.Premium, r.Price, r.Source, r.RegisterURL = true, o.Price, SourceRegistrar, o.URL
 		r.Details = registrar + ": available at a premium price"
 	case OfferRefused:
 		r.Available, r.Status, r.Source, r.Eligibility = false, StatusReserved, SourceRegistrar, ""

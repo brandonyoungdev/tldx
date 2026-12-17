@@ -93,8 +93,8 @@ func TestLogin_Refused(t *testing.T) {
 	fakeCloudflare(t, `[]`)
 	for name, tc := range map[string]struct{ input, want string }{
 		"no token":   {"", "no token given"},
-		"bad token":  {"bad\n", "check the token: Cloudflare answered 403 Forbidden: Authentication error"},
-		"no account": {"good\n", "pass --account"},
+		"bad token":  {"bad\nacc1\n", "cannot check names with Cloudflare Registrar: Cloudflare answered 403 Forbidden: Authentication error"},
+		"no account": {"good\n", "no account ID given"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := run(t, cmd.NewLoginCmd(), tc.input)
@@ -115,4 +115,16 @@ func TestLogout_MentionsTheEnvironment(t *testing.T) {
 	out, err := run(t, cmd.NewLogoutCmd(), "")
 	require.NoError(t, err)
 	assert.Contains(t, out, "still set")
+}
+
+func TestLogin_AsksForTheAccount(t *testing.T) {
+	fakeCloudflare(t, `[]`)
+	t.Cleanup(func() { _, _ = registrar.DeleteLogin() })
+
+	out, err := run(t, cmd.NewLoginCmd(), "good\nacc7\n")
+	require.NoError(t, err)
+	assert.Contains(t, out, "Account ID")
+	assert.Contains(t, out, "Logged in to Cloudflare for acc7.")
+	l, _, _ := registrar.LoadLogin()
+	assert.Equal(t, "acc7", l.Account)
 }
