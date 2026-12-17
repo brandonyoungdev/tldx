@@ -126,6 +126,7 @@ func (s *Service) collect(ctx context.Context, app *config.TldxContext, specs []
 
 	resp := CheckResponse{Results: []DomainCheck{}}
 	limitHits := 0
+	seen := make(map[string]bool, len(specs))
 
 collect:
 	for {
@@ -136,6 +137,7 @@ collect:
 			}
 
 			resp.Checked++
+			seen[r.Domain] = true
 			switch r.EffectiveStatus() {
 			case resolver.StatusAvailable:
 				resp.Available++
@@ -168,20 +170,31 @@ collect:
 			resp.Truncated = true
 			resp.Note = fmt.Sprintf(
 				"Stopped after %s with %d of %d domains checked, to stay inside the client timeout. "+
-					"Re-run with fewer TLDs or keywords, or set only_available=true with a limit.",
+					"Send the domains in unchecked in another call, or set only_available=true with a limit.",
 				softDeadline, resp.Checked, len(specs))
 			cancel()
 			break collect
 		}
 	}
 
+	limitReached := limit > 0 && limitHits >= limit
 	if !resp.Truncated && resp.Checked < len(specs) {
 		resp.Truncated = true
-		if limit > 0 && limitHits >= limit {
+		if limitReached {
 			resp.Note = fmt.Sprintf("Stopped early: reached limit of %d %s domain(s) after checking %d of %d.",
 				limit, limitNoun(app.Config), resp.Checked, len(specs))
 		} else {
-			resp.Note = fmt.Sprintf("Stopped early after %d of %d domains.", resp.Checked, len(specs))
+			resp.Note = fmt.Sprintf("Stopped early after %d of %d domains. The rest are in unchecked.", resp.Checked, len(specs))
+		}
+	}
+	if resp.Truncated && !limitReached {
+		for _, spec := range specs {
+			if len(resp.Unchecked) == MaxDomainsPerCall {
+				break
+			}
+			if !seen[spec.Domain] {
+				resp.Unchecked = append(resp.Unchecked, spec.Domain)
+			}
 		}
 	}
 

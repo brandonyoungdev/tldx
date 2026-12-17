@@ -576,7 +576,8 @@ Your custom presets and `[defaults]` from the [config file](#defaults-and-config
 ends.
 
 Each response also has `checked`, `available_count` and `taken_count`. A search that stopped early has
-`truncated: true` and a `note` saying what to change.
+`truncated: true` and a `note` saying what to change. Unless it stopped at its `limit`, `unchecked` lists the
+domains it did not get to.
 
 ### Call budget
 
@@ -587,7 +588,8 @@ shorten.
   more than 1000 domains.
 - `dry_run: true` returns the domain list and count without any network requests.
 
-A call returns what it has after 45 seconds, marked `truncated`.
+A call returns what it has after 45 seconds, marked `truncated`, with the rest in `unchecked`. With `verify = true`,
+Cloudflare checks about 600 names a minute, so a call with many available names can hit this.
 
 ### Domains for sale
 

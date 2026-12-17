@@ -43,6 +43,8 @@ type CheckResponse struct {
 	Errored   int  `json:"errored_count,omitempty"`
 	ForSale   int  `json:"for_sale_count,omitempty"`
 	Truncated bool `json:"truncated,omitempty"`
+	// Not set when a limit was reached on purpose.
+	Unchecked []string `json:"unchecked,omitempty" jsonschema_description:"Domains not checked because the call stopped early. Send them in another call."`
 
 	DryRun  bool     `json:"dry_run,omitempty"`
 	Planned int      `json:"planned,omitempty"`

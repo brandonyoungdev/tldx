@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/synctest"
+	"time"
 
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
@@ -60,6 +62,40 @@ func TestCollect_ReportsAnEarlyStopWithoutALimit(t *testing.T) {
 	require.True(t, resp.Truncated)
 	assert.Zero(t, resp.Checked)
 	assert.Contains(t, resp.Note, "Stopped early after 0 of 3 domains")
+	assert.Equal(t, []string{"d0.example", "d1.example", "d2.example"}, resp.Unchecked)
+}
+
+type slowRDAP struct{}
+
+func (slowRDAP) Do(req *rdap.Request) (*rdap.Response, error) {
+	if strings.HasPrefix(req.Query, "slow") {
+		select {
+		case <-time.After(time.Minute):
+		case <-req.Context().Done():
+			return nil, req.Context().Err()
+		}
+	}
+	return &rdap.Response{Object: &rdap.Domain{}}, nil
+}
+
+func TestCollect_ListsWhatTheDeadlineCutOff(t *testing.T) {
+	t.Setenv("TLDX_CONFIG", filepath.Join(t.TempDir(), "config.toml"))
+	synctest.Test(t, func(t *testing.T) {
+		s := NewService(WithResolverFactory(
+			func(app *config.TldxContext, opts ...resolver.ResolverOption) *resolver.ResolverService {
+				return resolver.NewResolverService(app, append(opts, resolver.WithRDAPQuerier(slowRDAP{}))...)
+			}))
+		app := s.context()
+		app.Config.ContextTimeout = 2 * time.Minute
+
+		specs := []resolver.DomainSpec{{Domain: "fast.com"}, {Domain: "slow1.com"}, {Domain: "slow2.com"}}
+		resp := s.collect(context.Background(), app, specs, 0)
+
+		require.True(t, resp.Truncated)
+		assert.Equal(t, 1, resp.Checked)
+		assert.Equal(t, []string{"slow1.com", "slow2.com"}, resp.Unchecked)
+		assert.Contains(t, resp.Note, "Send the domains in unchecked in another call")
+	})
 }
 
 type perDomainRDAP struct {
@@ -108,6 +144,7 @@ func TestCollect_OnlyForSaleLimitCountsForSaleHits(t *testing.T) {
 	assert.Equal(t, []string{"sale1.com", "sale2.com"}, domains)
 	require.True(t, resp.Truncated)
 	assert.Contains(t, resp.Note, "reached limit of 2 for-sale domain(s)")
+	assert.Empty(t, resp.Unchecked, "the limit was the point")
 }
 
 func TestLimitNoun(t *testing.T) {
