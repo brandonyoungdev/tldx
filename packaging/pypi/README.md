@@ -13,8 +13,6 @@ uv tool install tldx-cli
 pipx install tldx-cli
 ```
 
-The PyPI package named `tldx` is a different project.
-
 To use tldx as an MCP server:
 
 ```json

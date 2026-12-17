@@ -549,7 +549,6 @@ Two options are available for Arch Linux users:
 - [tldx-bin](https://aur.archlinux.org/packages/tldx-bin/) - Build the package from releases.
 
 #### npm
-Run it without installing:
 ```sh
 npx tldx-cli openai --tlds com,io,dev
 ```
@@ -559,7 +558,6 @@ npm install -g tldx-cli
 ```
 
 #### Python (uv, pipx)
-Run it without installing:
 ```sh
 uvx tldx-cli openai --tlds com,io,dev
 ```
@@ -567,8 +565,6 @@ or
 ```sh
 pipx install tldx-cli
 ```
-
-The PyPI package is `tldx-cli`. The one named `tldx` is a different project.
 
 #### Linux and Windows (Manual)
 Visit the [Releases page](https://github.com/brandonyoungdev/tldx/releases).
