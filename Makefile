@@ -25,8 +25,6 @@ coverage:
 coverage-html: coverage
 	go tool cover -html=coverage.out
 
-# Build the npm and PyPI packages for an existing release. Publishes nothing.
-#   make packages VERSION=1.6.1
 packages:
 	@test -n "$(VERSION)" || { echo "usage: make packages VERSION=1.6.1"; exit 1; }
 	rm -rf dist/packages

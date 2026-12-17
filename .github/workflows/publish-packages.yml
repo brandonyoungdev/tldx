@@ -1,14 +1,10 @@
 name: Publish packages
 
-# Wraps the binaries of an existing GitHub release for npm and PyPI.
-# release.yml starts this after GoReleaser uploads the binaries. It can also be
-# run by hand for any release, and skips versions that are already published.
-
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version without the leading v, e.g. 1.6.1"
+        description: "Release version, e.g. 1.6.1"
         required: true
         type: string
 
@@ -60,7 +56,7 @@ jobs:
     environment: production
     permissions:
       contents: read
-      id-token: write # npm trusted publishing
+      id-token: write
     steps:
       - name: Download packages
         uses: actions/download-artifact@v4
@@ -75,7 +71,6 @@ jobs:
 
       - name: Publish to npm
         run: |
-          # The main package goes last, once everything it depends on exists.
           for name in tldx-darwin-arm64 tldx-darwin-x64 tldx-linux-arm64 tldx-linux-x64 \
             tldx-win32-arm64 tldx-win32-x64 tldx-cli; do
             if [ -n "$(npm view "$name@$VERSION" version 2>/dev/null)" ]; then
@@ -92,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     permissions:
-      id-token: write # PyPI trusted publishing
+      id-token: write
     steps:
       - name: Download packages
         uses: actions/download-artifact@v4

@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Build the npm and PyPI packages from a GitHub release's archives.
-
-    python3 packaging/build.py --version 1.6.1 --assets DIR --out DIR
-
-DIR/npm gets one directory per npm package, DIR/pypi gets one wheel per
-platform. Nothing is published. Needs only the standard library.
-"""
 
 import argparse
 import base64
@@ -23,10 +16,6 @@ REPO = "https://github.com/brandonyoungdev/tldx"
 DESCRIPTION = "Check domain availability across many TLDs, with prefix, suffix and regex permutations"
 KEYWORDS = ["domain", "domains", "tld", "rdap", "whois", "cli", "mcp"]
 
-# (GoReleaser os, GoReleaser arch, npm os, npm cpu, wheel platform tag)
-#
-# macOS is tagged 13.0 because Go 1.27 binaries need it. The Linux binaries are
-# static (CGO_ENABLED=0), so one wheel covers both glibc and musl.
 PLATFORMS = [
     ("darwin", "amd64", "darwin", "x64", "macosx_13_0_x86_64"),
     ("darwin", "arm64", "darwin", "arm64", "macosx_13_0_arm64"),
@@ -38,7 +27,6 @@ PLATFORMS = [
 
 
 def read_archive(assets, version, goos, goarch):
-    """Return (binary, license) from a release archive, checking its checksum."""
     ext = "zip" if goos == "windows" else "tar.gz"
     name = f"tldx_{version}_{goos}_{goarch}.{ext}"
     data = (assets / name).read_bytes()
@@ -71,7 +59,6 @@ def npm_manifest(name, version, **extra):
         "license": "Apache-2.0",
         "homepage": f"{REPO}#readme",
         "bugs": {"url": f"{REPO}/issues"},
-        # npm trusted publishing needs this to match the GitHub repository.
         "repository": {"type": "git", "url": f"git+{REPO}.git"},
         **extra,
     }
@@ -86,8 +73,7 @@ def build_npm_platform(out, version, npm_os, npm_cpu, binary, license_text):
     write(root / "LICENSE", license_text)
     write(
         root / "README.md",
-        f"# {name}\n\nThe {npm_os} {npm_cpu} binary for [tldx](https://www.npmjs.com/package/tldx-cli). "
-        "Install `tldx-cli` instead.\n".encode(),
+        f"# {name}\n\n{npm_os} {npm_cpu} binary for [tldx-cli](https://www.npmjs.com/package/tldx-cli).\n".encode(),
     )
     write(
         root / "package.json",
@@ -97,7 +83,6 @@ def build_npm_platform(out, version, npm_os, npm_cpu, binary, license_text):
 
 
 def build_npm_main(out, version, platform_packages, license_text):
-    # npm rejects the name "tldx" as too similar to existing packages.
     root = out / "tldx-cli"
     write(root / "bin" / "tldx.js", (HERE / "npm" / "launcher.js").read_bytes(), 0o755)
     write(root / "README.md", (HERE / "npm" / "README.md").read_bytes())
@@ -160,16 +145,16 @@ def build_wheel(out, version, tag, goos, binary, license_text):
     with zipfile.ZipFile(out / f"tldx_cli-{version}-py3-none-{tag}.whl", "w", zipfile.ZIP_DEFLATED) as z:
         for path, data, mode in files:
             entry = zipfile.ZipInfo(path)
-            entry.create_system = 3  # Unix, so installers keep the executable bit
+            entry.create_system = 3
             entry.external_attr = (0o100000 | mode) << 16
             entry.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(entry, data)
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--version", required=True, help="release version without the leading v")
-    parser.add_argument("--assets", required=True, type=Path, help="directory holding the release's files")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", required=True)
+    parser.add_argument("--assets", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     if not re.fullmatch(r"\d+\.\d+\.\d+", args.version):

@@ -1,5 +1,3 @@
-"""Runs the tldx binary bundled in this wheel."""
-
 import os
 import subprocess
 import sys
@@ -13,8 +11,6 @@ def main():
     if os.name != "nt":
         os.execv(binary, args)
 
-    # Windows has no real exec. Ctrl+C reaches the child directly, so keep
-    # waiting for it to finish.
     with subprocess.Popen(args) as child:
         while True:
             try:

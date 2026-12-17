@@ -92,7 +92,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-      actions: write # to start publish-packages.yml
+      actions: write
 
     steps:
       - name: Checkout
