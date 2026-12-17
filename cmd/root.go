@@ -9,6 +9,9 @@ import (
 	"github.com/brandonyoungdev/tldx/internal/domain"
 	"github.com/brandonyoungdev/tldx/internal/input"
 	"github.com/brandonyoungdev/tldx/internal/presets"
+	"github.com/brandonyoungdev/tldx/internal/registrar"
+	"github.com/brandonyoungdev/tldx/internal/registry"
+	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/brandonyoungdev/tldx/internal/userconfig"
 	"github.com/spf13/cobra"
 )
@@ -33,8 +36,8 @@ func NewRootCmd(app *config.TldxContext) *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:          "tldx [keywords]",
-		Short:        "Domain availability checker and ideation tool",
-		Long:         asciiArt + "\nDomain availability checker and ideation tool",
+		Short:        "Check domain availability and generate name ideas",
+		Long:         asciiArt + "\nCheck domain availability and generate name ideas",
 		Version:      Version,
 		Args:         cobra.MinimumNArgs(0),
 		SilenceUsage: true,
@@ -83,7 +86,19 @@ func NewRootCmd(app *config.TldxContext) *cobra.Command {
 				return nil
 			}
 
-			found := domain.Exec(cmd.Context(), app, args)
+			var opts []resolver.ResolverOption
+			if !app.Config.DryRun {
+				if app.Config.Verify {
+					cloudflare, err := registrar.CloudflareFromEnv()
+					if err != nil {
+						return err
+					}
+					opts = append(opts, resolver.WithVerifier(cloudflare))
+				}
+				registry.RefreshInBackground(cmd.Context())
+			}
+
+			found := domain.Exec(cmd.Context(), app, args, opts...)
 
 			if (app.Config.OnlyAvailable || app.Config.OnlyForSale) && !found && !app.Config.DryRun {
 				if app.Config.OnlyForSale && !app.Config.OnlyAvailable {
@@ -99,6 +114,7 @@ func NewRootCmd(app *config.TldxContext) *cobra.Command {
 	cmd.AddCommand(NewMCPCmd(Version))
 	cmd.AddCommand(NewPresetCmd())
 	cmd.AddCommand(NewConfigCmd())
+	cmd.AddCommand(NewStatusCmd())
 	return cmd
 }
 
@@ -120,4 +136,5 @@ func bindFlags(cmd *cobra.Command, app *config.TldxContext) {
 	cmd.Flags().BoolVar(&cfg.DryRun, "dry-run", false, "Print domains that would be checked without making network calls")
 	cmd.Flags().BoolVar(&cfg.CheckForSale, "for-sale", false, "Check taken domains for an RFC 10023 _for-sale TXT record")
 	cmd.Flags().BoolVar(&cfg.OnlyForSale, "only-for-sale", false, "Show only taken domains that are for sale (implies --for-sale)")
+	cmd.Flags().BoolVar(&cfg.Verify, "verify", false, "Confirm available domains and their price with Cloudflare Registrar (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)")
 }

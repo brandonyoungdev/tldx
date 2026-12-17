@@ -29,6 +29,8 @@ type TldxConfigOptions struct {
 	BackoffFactor    float64
 	ContextTimeout   time.Duration
 	ConcurrencyLimit int
+	DNSConcurrency   int
+	Verify           bool
 }
 
 func NewTldxContext() *TldxContext {
@@ -40,6 +42,7 @@ func NewTldxContext() *TldxContext {
 			BackoffFactor:    1.5,
 			ContextTimeout:   15 * time.Second,
 			ConcurrencyLimit: 15,
+			DNSConcurrency:   100,
 		},
 	}
 }

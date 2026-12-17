@@ -35,11 +35,13 @@ tldx openai -p get,use -s ly,hub -t com,io,ai --only-available
   - [Permutations](#permutations)
   - [Brace Expansion](#brace-expansion-macos-linux)
   - [Domains For Sale (RFC 10023)](#domains-for-sale-rfc-10023)
+  - [Verify and Price](#verify-and-price)
   - [Show Only Available Domains](#show-only-available-domains)
   - [Limit Results](#limit-results)
   - [Dry Run](#dry-run)
   - [Input from File or Stdin](#input-from-file-or-stdin)
   - [Output Formats](#output-formats)
+- [How It Works](#how-it-works)
 - [MCP](#mcp)
 - [Installation](#installation)
 
@@ -47,7 +49,10 @@ tldx openai -p get,use -s ly,hub -t com,io,ai --only-available
 
 - Keyword permutations across prefixes, suffixes, and TLDs
 - Regex patterns for bulk combinations (e.g., all 3-letter domains)
-- Fast, concurrent availability checks over RDAP
+- Fast, concurrent availability checks over DNS, RDAP and WHOIS
+- Marks reserved and premium names when the registry reports them
+- Says when a TLD is closed to the public or limits who can register
+- Prices from Cloudflare Registrar with `--verify`
 - Results stream as they are found
 - Output as `text`, `json`, `json-stream`, `json-array`, `csv`, `grouped`, or `grouped-tld`
 - Finds taken domains advertised for sale via [RFC 10023](https://www.rfc-editor.org/info/rfc10023/)
@@ -69,6 +74,7 @@ Available Commands:
   help             Help about any command
   mcp              Start an MCP (Model Context Protocol) server over stdio
   preset           Manage custom TLD presets
+  status           Show registries that are refusing lookups from your network
 
 Flags:
       --dry-run                 Print domains that would be checked without making network calls
@@ -88,6 +94,7 @@ Flags:
       --tld-preset string       Use a tld preset (e.g. popular, tech)
   -t, --tlds strings            TLDs to check (e.g. com,io,ai)
   -v, --verbose                 Show verbose output
+      --verify                  Confirm available domains and their price with Cloudflare Registrar (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)
       --version                 version for tldx
 ```
 
@@ -181,7 +188,7 @@ popular                 ai me app com dev net org
 
 tech                    io ai gg app dev tech codes tools cloud games
                         software digital network security systems
-                        data technology
+                        technology
 ...
 
 ```
@@ -198,7 +205,7 @@ Saved preset "myteam" (com, io, ai) → ~/.config/tldx/config.toml
 # Comma-separated also works
 $ tldx preset add myteam com,io,ai
 
-# Use it just like any built-in preset
+# Use it like a built-in preset
 $ tldx mystartup --tld-preset myteam
   ❌ mystartup.com is not available
   ✅ mystartup.io is available
@@ -273,15 +280,17 @@ verbose = false
 for_sale = true
 only_for_sale = false
 
+# Confirm available names with Cloudflare Registrar
+verify = false
+
 # Custom presets, usable via --tld-preset nordic
 [presets.nordic]
 tlds = ["se", "nu", "dk", "no", "fi"]
 ```
 
 Each key under `[defaults]` matches the flag of the same name, and flags passed
-on the command line win. Since `tlds` and `tld_preset` both answer "which
-TLDs?", passing either `--tlds` or `--tld-preset` ignores both configured
-values rather than merging with them.
+on the command line win. Passing `--tlds` or `--tld-preset` ignores both `tlds`
+and `tld_preset` from the file.
 
 ```sh
 $ tldx config path    # where the file lives
@@ -291,9 +300,9 @@ $ tldx config init    # write a commented template (--force to overwrite)
 
 `tldx config init --force` replaces the whole file, custom presets included.
 
-The file lives at `~/.config/tldx/config.toml` (macOS/Linux) or
-`%APPDATA%\tldx\config.toml` (Windows). A `presets.toml` from an earlier
-version still works — add a `[defaults]` section to it. Set `TLDX_CONFIG` to
+The file lives at `~/Library/Application Support/tldx/config.toml` (macOS),
+`~/.config/tldx/config.toml` (Linux) or `%APPDATA%\tldx\config.toml` (Windows). A `presets.toml` from an earlier
+version still works. Add a `[defaults]` section to it. Set `TLDX_CONFIG` to
 use a different file.
 
 ### Permutations
@@ -309,7 +318,7 @@ $ tldx google --prefixes get,my --suffixes ly,hub --tlds com,io,ai
 
 ### Brace Expansion (macOS, Linux)
 
-[Brace expansion](https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html) works out of the box in bash/zsh:
+[Brace expansion](https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html) works in bash and zsh:
 
 ```sh
 tldx {get,use}{tldx,domains} {star,fork}ongithub
@@ -329,29 +338,41 @@ publish to advertise that the name is for sale, optionally with an asking price 
 ```sh
 $ tldx acme -t com,io --for-sale
   ❌ acme.io is not available
-  💰 acme.com is taken but for sale — USD 750 · https://fs.example.com/
+  💰 acme.com is taken but for sale: USD 750 · https://fs.example.com/
 ```
 
-`--only-for-sale` keeps just the purchasable ones. Combine it with `--only-available` to see both kinds of
-opportunity at once:
+`--only-for-sale` hides everything else. Add `--only-available` to include names that are free to register:
 
 ```sh
 $ tldx acme wile coyote -t com,io --only-for-sale
 $ tldx acme wile coyote -t com,io --only-available --only-for-sale
 ```
 
-`--verbose` also prints the free text and broker codes from the record. The lookup costs one extra DNS query
-per taken domain and never runs on domains that are already available, so it stays off unless you ask for it.
-A holder publishes it like this:
+`--verbose` also prints the free text and broker codes from the record. `--for-sale` costs one extra DNS query
+per taken domain. A holder publishes the record like this:
 
 ```dns
 _for-sale.acme.com. IN TXT "v=FORSALE1;fval=USD750"
                     IN TXT "v=FORSALE1;furi=https://fs.example.com/"
 ```
 
-These records are written by the domain holder, so `tldx` treats them as untrusted: control characters are
-stripped, and only `http`, `https`, `mailto` and `tel` links are shown by default. Any other scheme appears
-under `--verbose`, flagged as unverified.
+These records are untrusted. `tldx` strips control characters and shows only `http`, `https`,
+`mailto` and `tel` links. `--verbose` shows other links too, marked as unverified.
+
+### Verify and Price
+
+`--verify` asks [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) about every available
+name, and adds its price:
+
+```sh
+$ export CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=...
+$ tldx acme acmehq coffee -t com,xyz --verify --only-available
+  ✅ acmehq.com is available: USD 8.57
+  ✅ coffee.xyz is available at a premium price
+```
+
+The token needs Registrar permission. `--verify` never registers anything. Names that Cloudflare says cannot be
+registered are marked as reserved. Names on TLDs it does not sell keep the registry's answer.
 
 ### Show Only Available Domains
 
@@ -398,8 +419,8 @@ Color is disabled automatically when stdout is not a terminal.
 ```sh
 $ tldx openai -p use -s ly -t io --format json-array
 [
-  { "domain": "useopenaily.io", "available": true, "keyword": "openai", "prefix": "use", "suffix": "ly", "tld": "io" },
-  { "domain": "openai.io", "available": false, "keyword": "openai", "tld": "io" },
+  { "domain": "useopenaily.io", "available": true, "status": "available", "source": "whois", "details": "WHOIS: not registered", "keyword": "openai", "prefix": "use", "suffix": "ly", "tld": "io" },
+  { "domain": "openai.io", "available": false, "status": "taken", "source": "dns", "details": "DNS: has name servers", "keyword": "openai", "tld": "io" },
   ...
 ]
 ```
@@ -409,25 +430,25 @@ With `--show-stats` the output is wrapped in an object:
 $ tldx openai -p use -s ly -t io --format json-array --show-stats
 {
   "results": [ ... ],
-  "stats": { "total": 4, "available": 1, "not_available": 2, "errored": 1 }
+  "stats": { "Total": 4, "Available": 1, "NotAvailable": 2, "ForSale": 0, "TimedOut": 0, "Errored": 1, "Reserved": 0, "Uncheckable": 0, "Unchecked": 0 }
 }
 ```
 
-Results include `keyword`, `prefix`, `suffix`, and `tld` metadata (empty fields are omitted).
+Empty fields are omitted. `status` is `available`, `taken`, `reserved` or `unknown`.
+`eligibility` says who can register an available name, on TLDs that are not open to everyone.
 
 #### JSON Stream
 ```sh
 $ tldx openai -p use -s ly -t io --format json-stream
-{"domain":"useopenaily.io","available":true,"keyword":"openai","prefix":"use","suffix":"ly","tld":"io"}
-{"domain":"openai.io","available":false,"keyword":"openai","tld":"io"}
+{"domain":"useopenaily.io","available":true,"status":"available","source":"whois","details":"WHOIS: not registered","keyword":"openai","prefix":"use","suffix":"ly","tld":"io"}
+{"domain":"openai.io","available":false,"status":"taken","source":"dns","details":"DNS: has name servers","keyword":"openai","tld":"io"}
 ```
 
 #### CSV
 ```sh
 $ tldx openai -p use -s ly -t io --format csv
-domain,available,keyword,prefix,suffix,tld,details,error
-useopenaily.io,true,openai,use,ly,io,
-openai.io,false,openai,,,io,
+domain,available,keyword,prefix,suffix,tld,details,error,for_sale,for_sale_price,for_sale_uri,for_sale_text,status,premium,price,eligibility
+useopenaily.io,true,openai,use,ly,io,WHOIS: not registered,,false,,,,available,false,,
 ```
 
 #### Grouped by Keyword
@@ -464,6 +485,35 @@ $ tldx openai google -p get,use -t com,io --format grouped-tld
   ...
 ```
 
+## How It Works
+
+`tldx` checks DNS first, then asks the registry over RDAP. It uses WHOIS when RDAP is missing or fails.
+
+A name is shown as available only when its registry says it is not registered. 🟡 means there was no clear
+answer.
+
+Some TLDs are not open to everyone:
+
+```
+✅ examplebank.bank is available (banks only)
+🔒 example.google cannot be registered: .google is closed to the public
+🟡 example.gr cannot be checked
+```
+
+Other TLDs may have rules that `tldx` does not list. Check with your registrar.
+
+A registry may refuse your network for minutes or hours after a very large search. `tldx` stops asking it until
+the block ends, tries WHOIS, and prints what was affected:
+
+```
+tldx: Identity Digital is refusing RDAP lookups from your network after too many requests, until 15:12 on 17 Dec. Affects .digital, .live: 4 name(s) could not be checked.
+```
+
+`tldx status` lists current blocks and when they end. Run `tldx status --clear` after changing networks.
+
+`tldx` refreshes its list of registry servers weekly and keeps it in your cache directory. Set `TLDX_CACHE` to
+use a different file.
+
 ## MCP
 
 `tldx` includes an MCP server for AI agents and IDEs.
@@ -492,35 +542,38 @@ Two tools, both read-only and returning the same result shape:
 | `check_domains` | You already know the exact names to test. |
 | `generate_and_check` | You want names built from keywords, prefixes, suffixes, and TLDs. |
 
-Your custom presets and `[defaults]` from the [config file](#defaults-and-config-file) apply here just as they
-do on the command line. `generate_and_check` advertises every preset name in its `tld_preset` schema, so no
-separate lookup call is needed.
+Your custom presets and `[defaults]` from the [config file](#defaults-and-config-file) apply here too.
 
 ### Result shape
 
-Each result carries a `status` of `available`, `taken`, or `unknown`. `unknown` means the lookup failed, not
-that the domain is free, and the `available` field is omitted entirely in that case.
+| `status` | Meaning |
+| --- | --- |
+| `available` | The registry says it is not registered. `premium: true` means it costs more than usual, and `eligibility` says who can register it. |
+| `taken` | It is registered. |
+| `reserved` | The public cannot register it. |
+| `unknown` | There was no answer. The `available` field is left out. |
 
-Each response also reports `checked`, `available_count`, `taken_count`, and — when the search stopped early —
-`truncated: true` plus a `note` explaining what to change.
+`outages` lists registries that blocked your network or did not respond, with the affected TLDs and when a block
+ends.
+
+Each response also has `checked`, `available_count` and `taken_count`. A search that stopped early has
+`truncated: true` and a `note` saying what to change.
 
 ### Call budget
 
-One call resolves at most 1000 domains, and `generate_and_check` is rejected above that before any lookup
-happens, naming the argument to shrink. Two ways to search a larger space:
+One call checks at most 1000 domains. `generate_and_check` rejects larger calls and says which argument to
+shorten.
 
-- `only_available: true` with `limit: N` stops the sweep once N available domains are found, which makes a
-  wide search cheap. This is usually what you want.
-- `dry_run: true` returns the exact domain list and count with no network requests, so an agent can price a
-  call before making it, or see which TLDs a preset expands to.
+- `only_available: true` with `limit: N` stops once N available domains are found. Calls with a `limit` can cover
+  more than 1000 domains.
+- `dry_run: true` returns the domain list and count without any network requests.
 
-Collection also stops at 45 seconds, under the typical client timeout, returning partial results marked
-`truncated` rather than failing outright.
+A call returns what it has after 45 seconds, marked `truncated`.
 
 ### Domains for sale
 
 Both tools accept `check_for_sale: true`, which adds a `for_sale` object to any taken domain that advertises
-itself for sale, and `only_for_sale: true` to return just those. See
+itself for sale, and `only_for_sale: true` to return only those. See
 [Domains For Sale](#domains-for-sale-rfc-10023).
 
 ## Installation

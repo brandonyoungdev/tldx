@@ -1,0 +1,13 @@
+% This is the IRNIC Whois server v2.0.0.
+% Available on web at http://whois.nic.ir/
+% Find the terms and conditions of use on http://www.nic.ir/
+% 
+% This server uses UTF-8 as the encoding for requests and responses.
+
+% NOTE: This output has been filtered.
+
+% Information related to 'zq7tldxprobe4815.ir'
+
+%ERROR:101: no entries found
+% 
+% No entries found in the selected source(s).

@@ -1,7 +1,7 @@
 {
   "name": "tldx",
   "version": "1.0.0",
-  "description": "`tldx` is a fast, developer-first CLI tool for **researching available domains** across multiple TLDs with intelligent permutations.",
+  "description": "Check domain availability across many TLDs, with prefix, suffix and regex permutations",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

@@ -65,18 +65,25 @@ type CSVOutput struct {
 
 func NewCSVOutput() *CSVOutput {
 	w := csv.NewWriter(os.Stdout)
-	// The for-sale columns are appended so existing column positions hold.
+	// Append new columns so existing positions hold.
 	w.Write([]string{
 		"domain", "available", "keyword", "prefix", "suffix", "tld", "details", "error",
 		"for_sale", "for_sale_price", "for_sale_uri", "for_sale_text",
+		"status", "premium", "price", "eligibility",
 	})
 	return &CSVOutput{writer: w}
 }
 
 func (o *CSVOutput) Write(result resolver.DomainResult) {
+	status := result.EffectiveStatus()
 	errMsg := ""
 	if result.Error != nil {
 		errMsg = result.Error.Error()
+	}
+
+	price := ""
+	if result.Price != nil {
+		price = result.Price.String()
 	}
 
 	var prices, uris, texts string
@@ -92,7 +99,7 @@ func (o *CSVOutput) Write(result resolver.DomainResult) {
 
 	record := []string{
 		result.Domain,
-		fmt.Sprintf("%v", result.Available),
+		fmt.Sprintf("%v", status == resolver.StatusAvailable),
 		result.Keyword,
 		result.Prefix,
 		result.Suffix,
@@ -103,6 +110,10 @@ func (o *CSVOutput) Write(result resolver.DomainResult) {
 		prices,
 		uris,
 		texts,
+		string(status),
+		fmt.Sprintf("%v", result.Premium),
+		price,
+		result.Eligibility,
 	}
 
 	if err := o.writer.Write(record); err != nil {
@@ -197,14 +208,14 @@ func (o *GroupedOutput) keywordFor(result resolver.DomainResult) string {
 	}
 	baseName := strings.Join(parts[:len(parts)-1], ".")
 	for _, prefix := range o.app.Config.Prefixes {
-		if strings.HasPrefix(baseName, prefix) {
-			baseName = strings.TrimPrefix(baseName, prefix)
+		if rest, ok := strings.CutPrefix(baseName, prefix); ok {
+			baseName = rest
 			break
 		}
 	}
 	for _, suffix := range o.app.Config.Suffixes {
-		if strings.HasSuffix(baseName, suffix) {
-			baseName = strings.TrimSuffix(baseName, suffix)
+		if rest, ok := strings.CutSuffix(baseName, suffix); ok {
+			baseName = rest
 			break
 		}
 	}

@@ -6,12 +6,12 @@ var DefaultTLDPresets = map[string][]string{
 	},
 	"tech": {
 		"io", "dev", "app", "ai", "cloud", "tech", "software", "systems",
-		"digital", "codes", "data", "network", "security", "tools",
+		"digital", "codes", "network", "security", "tools",
 		"technology", "games", "gg",
 	},
 	"personal": {
 		"me", "name", "bio", "life", "xyz", "site", "blog",
-		"portfolio", "photo", "photography",
+		"photo", "photography",
 	},
 	"startup": {
 		"com", "io", "ai", "co", "app", "tech", "cloud", "ly",
@@ -44,16 +44,13 @@ var DefaultTLDPresets = map[string][]string{
 		"us", "uk", "ca", "de", "fr", "in", "au", "eu", "asia", "co.uk",
 		"nyc", "london", "berlin", "paris", "tokyo", "africa",
 	},
-	"security": {
-		"security", "safe", "trust", "protection", "secure",
-	},
 	"creative": {
 		"art", "design", "ink", "gallery", "photo", "photography", "pics", "studio", "style",
 		"film", "show", "actor", "audio", "video", "dance", "music", "productions", "media",
 	},
 	"business": {
 		"com", "co", "biz", "ltd", "llc", "inc", "company", "global", "solutions", "enterprises",
-		"group", "holdings", "agency", "network", "ventures", "partners", "firm", "consulting", "services",
+		"group", "holdings", "agency", "network", "ventures", "partners", "consulting", "services",
 	},
 	"food": {
 		"cafe", "bar", "restaurant", "pub", "menu", "pizza", "organic", "recipes",
@@ -64,7 +61,7 @@ var DefaultTLDPresets = map[string][]string{
 		"fyi", "network", "group", "online", "link", "events",
 	},
 	"shopping": {
-		"shop", "store", "buy", "sale", "market", "shopping", "boutique", "deals",
+		"shop", "store", "sale", "market", "shopping", "boutique", "deals",
 		"forsale", "promo", "gift", "auction", "discount",
 	},
 	"education": {
@@ -73,10 +70,10 @@ var DefaultTLDPresets = map[string][]string{
 	},
 	"health_wellness": {
 		"health", "clinic", "care", "fitness", "diet", "yoga", "surgery",
-		"hospital", "medical", "pharmacy", "healthcare", "dental",
+		"hospital", "pharmacy", "healthcare", "dental",
 	},
 	"travel_tourism": {
-		"travel", "tours", "vacations", "voyage", "flights", "hotel",
+		"travel", "tours", "vacations", "voyage", "flights",
 		"guide", "camp", "cruises", "rentals", "holiday",
 	},
 	"real_estate": {
@@ -94,7 +91,7 @@ var DefaultTLDPresets = map[string][]string{
 		"law", "legal", "attorney", "lawyer", "claims", "esq",
 	},
 	"crafts_hobbies": {
-		"art", "diy", "garden", "fishing", "cooking", "book", "recipes",
+		"art", "diy", "garden", "fishing", "cooking", "recipes",
 	},
 	"news_information": {
 		"news", "report", "press", "info", "today", "buzz", "fyi",

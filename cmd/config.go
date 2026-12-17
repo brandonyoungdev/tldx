@@ -36,6 +36,10 @@ const configTemplate = `# tldx configuration
 # for_sale = true
 # only_for_sale = true
 
+# Confirm available names and their price with Cloudflare Registrar. Needs
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the environment.
+# verify = true
+
 # show_stats = true
 # no_color = false
 # verbose = false
@@ -183,6 +187,9 @@ func describeDefaults(d userconfig.Defaults) []string {
 	}
 	if d.OnlyForSale {
 		add("only_for_sale", "true")
+	}
+	if d.Verify {
+		add("verify", "true")
 	}
 	if d.ShowStats {
 		add("show_stats", "true")

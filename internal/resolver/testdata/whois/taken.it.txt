@@ -1,0 +1,39 @@
+
+*********************************************************************
+* Please note that the following result could be a subgroup of      *
+* the data contained in the database.                               *
+*                                                                   *
+* Additional information can be visualized at:                      *
+* http://web-whois.nic.it                                           *
+*********************************************************************
+
+Domain:             google.it
+Status:             ok
+Signed:             no
+Created:            1999-12-10 00:00:00
+Last Update:        2026-06-09 23:13:34
+Expire Date:        2027-04-21
+
+Registrant
+  Organization:     Google Ireland Holdings Unlimited Company
+  Address:          70 Sir John Rogerson's Quay
+                    Dublin
+                    2
+                    Dublin
+                    IE
+  Created:          2018-03-02 19:04:02
+  Last Update:      2018-03-02 19:04:02
+
+Registrar
+  Organization:     MarkMonitor International Limited
+  Name:             MARKMONITOR-REG
+  Web:              https://www.markmonitor.com/
+  DNSSEC:           no
+
+
+Nameservers
+  ns1.google.com
+  ns2.google.com
+  ns3.google.com
+  ns4.google.com
+

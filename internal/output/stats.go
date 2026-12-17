@@ -13,6 +13,9 @@ type Stats struct {
 	ForSale      int
 	TimedOut     int
 	Errored      int
+	Reserved     int
+	Uncheckable  int
+	Unchecked    int
 }
 
 var Stat = Stats{}
@@ -61,6 +64,15 @@ func renderStatsSummary(noColor bool) string {
 		{"🟡", Stat.Errored, "errored", "3"},      // Yellow
 	}
 
+	if Stat.Reserved > 0 {
+		stats = append(stats, statRow{"🔒", Stat.Reserved, "reserved", "8"}) // Gray
+	}
+	if Stat.Uncheckable > 0 {
+		stats = append(stats, statRow{"🟡", Stat.Uncheckable, "not checkable", "3"}) // Yellow
+	}
+	if Stat.Unchecked > 0 {
+		stats = append(stats, statRow{"➖", Stat.Unchecked, "not for sale", "8"}) // Gray
+	}
 	if Stat.ForSale > 0 {
 		stats = append(stats, statRow{"💰", Stat.ForSale, "for sale", "13"}) // Magenta
 	}

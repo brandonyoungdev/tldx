@@ -543,7 +543,7 @@ func TestStyleService_ForSale_NoDetails(t *testing.T) {
 	line := svc.ForSale(forSaleResult("stripe.com", "v=FORSALE1;"))
 
 	assert.Contains(t, line, "stripe.com is taken but for sale")
-	assert.NotContains(t, line, "—")
+	assert.True(t, strings.HasSuffix(line, "for sale"))
 }
 
 func TestStyleService_ForSale_WithoutARecord(t *testing.T) {
@@ -554,7 +554,7 @@ func TestStyleService_ForSale_WithoutARecord(t *testing.T) {
 	line := svc.ForSale(resolver.DomainResult{Domain: "stripe.com"})
 
 	assert.Contains(t, line, "stripe.com is taken but for sale")
-	assert.NotContains(t, line, "—")
+	assert.True(t, strings.HasSuffix(line, "for sale"))
 }
 
 func TestStyleService_ForSale_VerboseAddsTextAndUntrustedURIs(t *testing.T) {
@@ -652,7 +652,7 @@ func TestCSVOutput_ForSaleColumns(t *testing.T) {
 	require.Len(t, lines, 3)
 
 	header := strings.Split(lines[0], ",")
-	assert.Equal(t, []string{"for_sale", "for_sale_price", "for_sale_uri", "for_sale_text"}, header[8:])
+	assert.Equal(t, []string{"for_sale", "for_sale_price", "for_sale_uri", "for_sale_text"}, header[8:12])
 	// Pre-existing columns keep their positions.
 	assert.Equal(t, "domain", header[0])
 	assert.Equal(t, "error", header[7])
@@ -695,4 +695,54 @@ func TestJsonArrayOutput_FlushReportsAWriteFailureWithStats(t *testing.T) {
 
 	stderr := captureStderr(func() { w.Flush() })
 	assert.Contains(t, stderr, "error encoding JSON array")
+}
+
+func TestCSVOutput_StatusColumns(t *testing.T) {
+	out := captureStdout(func() {
+		w := output.NewCSVOutput()
+		w.Write(resolver.DomainResult{
+			Domain: "gold.com", Available: true, Status: resolver.StatusAvailable,
+			Premium: true, Price: &resolver.Price{Currency: "USD", Registration: "900.00"},
+			Eligibility: "US military",
+		})
+		w.Write(resolver.DomainResult{Domain: "held.com", Status: resolver.StatusReserved})
+		w.Write(resolver.DomainResult{Domain: "broken.com", Available: true, Error: errors.New("timeout")})
+		w.Flush()
+	})
+	lines := strings.Split(strings.TrimSpace(out), "\n")
+	require.Len(t, lines, 4)
+	assert.True(t, strings.HasSuffix(lines[0], ",status,premium,price,eligibility"))
+	assert.True(t, strings.HasSuffix(lines[1], ",available,true,USD 900.00,US military"))
+	assert.True(t, strings.HasSuffix(lines[2], ",reserved,false,,"))
+	assert.True(t, strings.HasPrefix(lines[3], "broken.com,false,"), "a failed lookup must not read as available")
+	assert.True(t, strings.HasSuffix(lines[3], ",unknown,false,,"))
+}
+
+func TestRender_Statuses(t *testing.T) {
+	app := config.NewTldxContext()
+	svc := output.NewStyleServiceDirect(app, true)
+	price := &resolver.Price{Currency: "USD", Registration: "8.57"}
+
+	for want, r := range map[string]resolver.DomainResult{
+		"✅ a.com is available":                         {Available: true},
+		"✅ a.com is available: USD 8.57":               {Available: true, Price: price},
+		"✅ a.com is available at a premium price":      {Available: true, Premium: true},
+		"🔒 a.com is reserved and cannot be registered": {Status: resolver.StatusReserved},
+		"❌ a.com is not available":                     {Status: resolver.StatusTaken},
+		"✅ a.com is available: USD 8.57 (banks only)":  {Available: true, Price: price, Eligibility: "banks"},
+		"🔒 a.com cannot be registered: .com is closed to the public": {
+			Status: resolver.StatusReserved, Source: resolver.SourceTLD, Details: ".com is closed to the public",
+		},
+		"🟡 a.com errored":           {Error: errors.New("timeout")},
+		"🟡 a.com cannot be checked": {Error: &resolver.NoLookupError{TLD: "com"}},
+	} {
+		r.Domain = "a.com"
+		line, ok := svc.Render(r)
+		assert.True(t, ok)
+		assert.Equal(t, want, line)
+	}
+
+	app.Config.OnlyAvailable = true
+	_, ok := svc.Render(resolver.DomainResult{Domain: "a.com", Status: resolver.StatusReserved})
+	assert.False(t, ok)
 }

@@ -121,7 +121,8 @@ func (s *Service) collect(ctx context.Context, app *config.TldxContext, specs []
 	deadline := time.NewTimer(softDeadline)
 	defer deadline.Stop()
 
-	resultChan := s.newResolver(app).CheckDomainsStreaming(ctx, specs)
+	lookups := s.newResolver(app, s.resolverOpts...)
+	resultChan := lookups.CheckDomainsStreaming(ctx, specs)
 
 	resp := CheckResponse{Results: []DomainCheck{}}
 	limitHits := 0
@@ -135,13 +136,17 @@ collect:
 			}
 
 			resp.Checked++
-			switch {
-			case r.Error != nil:
-				resp.Errored++
-			case r.Available:
+			switch r.EffectiveStatus() {
+			case resolver.StatusAvailable:
 				resp.Available++
-			default:
+			case resolver.StatusTaken:
 				resp.Taken++
+			case resolver.StatusReserved:
+				resp.Reserved++
+			default:
+				if r.Error != nil {
+					resp.Errored++
+				}
 			}
 			if r.ForSale != nil {
 				resp.ForSale++
@@ -180,6 +185,10 @@ collect:
 		}
 	}
 
+	resp.Outages = lookups.Outages()
+	for _, outage := range resp.Outages {
+		resp.Note = joinNotes(resp.Note, outage.String())
+	}
 	return resp
 }
 
@@ -261,8 +270,8 @@ func overBudgetMessage(specs []resolver.DomainSpec, preset string) string {
 	}
 
 	b.WriteString("Or keep every argument and set only_available=true with limit=N " +
-		"(e.g. limit=20): the sweep stops at N available domains, so the full space is affordable. " +
-		"Use dry_run=true to preview a count for free.")
+		"(e.g. limit=20): the sweep stops at N available domains. " +
+		"Use dry_run=true to preview the count.")
 
 	return b.String()
 }

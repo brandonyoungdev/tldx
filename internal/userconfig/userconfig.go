@@ -36,6 +36,7 @@ type Defaults struct {
 	OnlyAvailable   bool `toml:"only_available,omitempty"`
 	ForSale         bool `toml:"for_sale,omitempty"`
 	OnlyForSale     bool `toml:"only_for_sale,omitempty"`
+	Verify          bool `toml:"verify,omitempty"`
 	ShowStats       bool `toml:"show_stats,omitempty"`
 	NoColor         bool `toml:"no_color,omitempty"`
 	Verbose         bool `toml:"verbose,omitempty"`
@@ -159,6 +160,9 @@ func (d Defaults) ApplyTo(cfg *config.TldxConfigOptions, isSet func(flag string)
 	// only_for_sale implies for_sale; applied in the root command's PreRunE.
 	if !isSet("only-for-sale") && d.OnlyForSale {
 		cfg.OnlyForSale = true
+	}
+	if !isSet("verify") && d.Verify {
+		cfg.Verify = true
 	}
 	if !isSet("show-stats") && d.ShowStats {
 		cfg.ShowStats = true

@@ -2,6 +2,7 @@ package domain
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 
@@ -36,6 +37,7 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 
+	opts = append([]resolver.ResolverOption{resolver.WithNotice(notice)}, opts...)
 	resolverService := resolver.NewResolverService(app, opts...)
 	resultChan := resolverService.CheckDomainsStreaming(ctx, specs)
 
@@ -45,6 +47,7 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 	foundAvailable := false
 	foundForSale := false
 	limitCount := 0
+	hiddenUnknown := 0
 
 	foundMatch := func() bool {
 		if app.Config.OnlyForSale && !app.Config.OnlyAvailable {
@@ -53,37 +56,58 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 		return foundAvailable || (app.Config.OnlyForSale && foundForSale)
 	}
 
+	finish := func() {
+		outputWriter.Flush()
+		for _, outage := range resolverService.Outages() {
+			notice(outage.String())
+		}
+		if hiddenUnknown > 0 {
+			notice(fmt.Sprintf("%d name(s) could not be checked and are not shown; add --verbose to see why", hiddenUnknown))
+		}
+		if app.Config.ShowStats && app.Config.OutputFormat == "text" {
+			lipgloss.Fprintln(os.Stdout, styleService.StatsSummary())
+		}
+	}
+
 	for result := range resultChan {
 		select {
 		case <-ctx.Done():
 			if app.Config.Verbose {
 				fmt.Println(styleService.Styled("\\nOperation cancelled", "11"))
 			}
-			outputWriter.Flush()
-			if app.Config.ShowStats && app.Config.OutputFormat == "text" {
-				lipgloss.Fprintln(os.Stdout, styleService.StatsSummary())
-			}
+			finish()
 			return foundMatch()
 		default:
 		}
 
-		if result.Error != nil {
-			output.Stat.Errored++
-		} else if result.Available {
+		switch result.EffectiveStatus() {
+		case resolver.StatusAvailable:
 			output.Stat.Available++
 			foundAvailable = true
-		} else {
+		case resolver.StatusTaken:
 			output.Stat.NotAvailable++
+		case resolver.StatusReserved:
+			output.Stat.Reserved++
+		default:
+			if _, ok := errors.AsType[*resolver.NoLookupError](result.Error); ok {
+				output.Stat.Uncheckable++
+			} else if result.Error != nil {
+				output.Stat.Errored++
+			} else {
+				output.Stat.Unchecked++
+			}
 		}
 		if result.ForSale != nil {
 			output.Stat.ForSale++
 			foundForSale = true
 		}
 
-		if !ShouldDisplay(app.Config, result) {
+		filtered := app.Config.OnlyAvailable || app.Config.OnlyForSale
+		if result.Error != nil && filtered && !app.Config.Verbose {
+			hiddenUnknown++
 			continue
 		}
-		if result.Error != nil && app.Config.OnlyAvailable && !app.Config.Verbose {
+		if result.Error == nil && !ShouldDisplay(app.Config, result) {
 			continue
 		}
 		outputWriter.Write(result)
@@ -97,13 +121,12 @@ func Exec(ctx context.Context, app *config.TldxContext, domainsOrKeywords []stri
 		}
 	}
 
-	outputWriter.Flush()
-
-	if app.Config.ShowStats && app.Config.OutputFormat == "text" {
-		lipgloss.Fprintln(os.Stdout, styleService.StatsSummary())
-	}
-
+	finish()
 	return foundMatch()
+}
+
+func notice(text string) {
+	fmt.Fprintln(os.Stderr, "tldx: "+text)
 }
 
 // ShouldDisplay applies the --only-* filters. Shared with the MCP server.
@@ -111,7 +134,7 @@ func ShouldDisplay(cfg *config.TldxConfigOptions, result resolver.DomainResult) 
 	if !cfg.OnlyAvailable && !cfg.OnlyForSale {
 		return true
 	}
-	if cfg.OnlyAvailable && result.Available {
+	if cfg.OnlyAvailable && (result.Available || result.Error != nil) {
 		return true
 	}
 	if cfg.OnlyForSale && result.ForSale != nil {

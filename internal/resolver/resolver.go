@@ -1,3 +1,4 @@
+// Package resolver decides whether domains are registered.
 package resolver
 
 import (
@@ -7,27 +8,24 @@ import (
 	"math/rand/v2"
 	"net"
 	"net/http"
-	"regexp"
-	"runtime"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/brandonyoungdev/tldx/internal/config"
-	"github.com/brandonyoungdev/tldx/internal/forsale"
+	"github.com/brandonyoungdev/tldx/internal/registry"
 	"github.com/brandonyoungdev/tldx/internal/validate"
-	"github.com/likexian/whois"
-	whoisparser "github.com/likexian/whois-parser"
-	"github.com/openrdap/rdap"
-	"github.com/openrdap/rdap/bootstrap"
+	"golang.org/x/net/publicsuffix"
 )
 
-const forSaleTimeout = 5 * time.Second
+const (
+	forSaleTimeout = 5 * time.Second
 
-// rdapQuerier abstracts the RDAP client, allowing injection in tests.
-type rdapQuerier interface {
-	Do(req *rdap.Request) (*rdap.Response, error)
-}
+	defaultConcurrency    = 15
+	defaultDNSConcurrency = 100
+
+	maxInFlight = 2000
+)
 
 // ResolverOption configures a ResolverService.
 type ResolverOption func(*ResolverService)
@@ -42,9 +40,9 @@ func WithWhoisFetcher(fn func(string, ...string) (string, error)) ResolverOption
 	return func(s *ResolverService) { s.whoisFn = fn }
 }
 
-// WithDNSLookup injects a custom DNS lookup function (for testing).
-func WithDNSLookup(fn func(context.Context, string) ([]string, error)) ResolverOption {
-	return func(s *ResolverService) { s.dnsLookupFn = fn }
+// WithNSLookup injects a custom DNS NS lookup function (for testing).
+func WithNSLookup(fn func(context.Context, string) ([]string, error)) ResolverOption {
+	return func(s *ResolverService) { s.nsLookupFn = fn }
 }
 
 // WithTXTLookup injects a custom DNS TXT lookup function (for testing).
@@ -52,458 +50,369 @@ func WithTXTLookup(fn func(context.Context, string) ([]string, error)) ResolverO
 	return func(s *ResolverService) { s.txtLookupFn = fn }
 }
 
+func WithVerifier(v Verifier) ResolverOption {
+	return func(s *ResolverService) { s.verifier = v }
+}
+
+func WithQueues(q *Queues) ResolverOption {
+	return func(s *ResolverService) { s.lanes = q }
+}
+
+func WithNotice(fn func(string)) ResolverOption {
+	return func(s *ResolverService) { s.notice = fn }
+}
+
+type cooldownStore interface {
+	Get(key string) (registry.Block, bool)
+	Save(key string, b registry.Block)
+}
+
 type ResolverService struct {
-	httpClient  *http.Client
 	app         *config.TldxContext
+	table       *registry.Table
 	rdapQuerier rdapQuerier
-	whoisFn     func(string, ...string) (string, error)
-	dnsLookupFn func(context.Context, string) ([]string, error)
-	txtLookupFn func(context.Context, string) ([]string, error)
+	whoisFn     whoisFunc
+	nsLookupFn  lookupFunc
+	txtLookupFn lookupFunc
+	verifier    Verifier
+	notice      func(string)
+	cooldowns   cooldownStore
+
+	dns     *dnsStage
+	lanes   *Queues
+	outages outages
 }
 
-type DomainSpec struct {
-	Domain  string
-	Keyword string
-	Prefix  string
-	Suffix  string
-	TLD     string
-}
-
-type DomainResult struct {
-	Domain    string        `json:"domain"`
-	Available bool          `json:"available"`
-	Details   string        `json:"details,omitempty"`
-	Error     error         `json:"error,omitempty"`
-	Keyword   string        `json:"keyword,omitempty"`
-	Prefix    string        `json:"prefix,omitempty"`
-	Suffix    string        `json:"suffix,omitempty"`
-	TLD       string        `json:"tld,omitempty"`
-	ForSale   *forsale.Info `json:"for_sale,omitempty"`
-}
-
-type EncodableDomainResult struct {
-	Domain    string        `json:"domain"`
-	Available bool          `json:"available"`
-	Details   string        `json:"details,omitempty"`
-	Error     string        `json:"error,omitempty"`
-	Keyword   string        `json:"keyword,omitempty"`
-	Prefix    string        `json:"prefix,omitempty"`
-	Suffix    string        `json:"suffix,omitempty"`
-	TLD       string        `json:"tld,omitempty"`
-	ForSale   *forsale.Info `json:"for_sale,omitempty"`
-}
-
-type CheckResult struct {
-	Registered bool
-	Details    string
-	ForSale    *forsale.Info
-}
-
-func (result DomainResult) AsEncodable() EncodableDomainResult {
-	errMsg := ""
-	if result.Error != nil {
-		errMsg = result.Error.Error()
-	}
-	return EncodableDomainResult{
-		Domain:    result.Domain,
-		Available: result.Available,
-		Details:   result.Details,
-		Error:     errMsg,
-		Keyword:   result.Keyword,
-		Prefix:    result.Prefix,
-		Suffix:    result.Suffix,
-		TLD:       result.TLD,
-		ForSale:   result.ForSale,
-	}
-}
-
-type Resolver interface {
-	Check(domain string) (*CheckResult, error)
-}
-
+// Replacing any source switches off the ones not replaced.
 func NewResolverService(app *config.TldxContext, opts ...ResolverOption) *ResolverService {
-	s := &ResolverService{
-		app:        app,
-		httpClient: &http.Client{},
-	}
+	s := &ResolverService{app: app, table: registry.Default()}
 	for _, opt := range opts {
 		opt(s)
+	}
+	if s.rdapQuerier == nil && s.whoisFn == nil && s.nsLookupFn == nil && s.txtLookupFn == nil {
+		s.rdapQuerier = liveRDAP{http: &http.Client{Transport: newTransport(s.concurrency())}}
+		s.whoisFn = liveWHOIS
+		s.nsLookupFn = lookupNS
+		s.txtLookupFn = net.DefaultResolver.LookupTXT
+		s.cooldowns = registry.LoadCooldowns()
+	}
+	s.dns = newDNSStage(s.nsLookupFn)
+	if s.lanes == nil {
+		s.lanes = NewQueues()
 	}
 	return s
 }
 
-func (s *ResolverService) withRetry(ctx context.Context, fn func() (CheckResult, error)) (CheckResult, error) {
-	var lastErr error
-	backoff := s.app.Config.InitialBackoff
-	maxBackoff := s.app.Config.MaxBackoff
+func newTransport(perHost int) *http.Transport {
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.MaxIdleConnsPerHost = perHost
+	return t
+}
 
-	for attempt := 0; attempt <= s.app.Config.MaxRetries; attempt++ {
-		select {
-		case <-ctx.Done():
-			return CheckResult{}, ctx.Err()
-		default:
-			result, err := fn()
-			if err == nil {
-				return result, nil
-			}
+func (s *ResolverService) concurrency() int {
+	if n := s.app.Config.ConcurrencyLimit; n > 0 {
+		return n
+	}
+	return defaultConcurrency
+}
 
-			if !isRetryable(err) || attempt == s.app.Config.MaxRetries {
-				return CheckResult{}, err
-			}
+func (s *ResolverService) newLane(service Source, backend string) *lane {
+	isWHOIS := service == SourceWHOIS
+	limits := registry.RDAPLimits(backend)
+	if isWHOIS {
+		limits = registry.WHOISLimits(backend)
+	}
+	limits.Concurrency = min(limits.Concurrency, s.concurrency())
 
-			lastErr = err
-
-			sleep := time.Duration(rand.Float64() * float64(backoff))
-			select {
-			case <-time.After(sleep):
-				// Sleep completed
-			case <-ctx.Done():
-				return CheckResult{}, ctx.Err()
-			}
-
-			backoff = min(time.Duration(float64(backoff)*s.app.Config.BackoffFactor), maxBackoff)
+	l := newLane(s.table.Operator(string(service), backend), limits)
+	l.retries = max(s.app.Config.MaxRetries, 0)
+	if isWHOIS {
+		l.retries = min(l.retries, 1)
+	}
+	l.backoff = s.backoff
+	l.notice = s.notice
+	if s.cooldowns != nil {
+		key := registry.CooldownKey(string(service), backend)
+		if b, ok := s.cooldowns.Get(key); ok {
+			l.down, l.downEnds = &serverError{block: &b}, b.Until
 		}
+		l.blocked = func(b registry.Block) { s.cooldowns.Save(key, b) }
 	}
-
-	return CheckResult{}, lastErr
+	return l
 }
 
-var retryablePatterns = []*regexp.Regexp{
-	regexp.MustCompile(`(?i)timeout`),
-	regexp.MustCompile(`(?i)connection.*refused`),
-	regexp.MustCompile(`(?i)temporary`),
-	regexp.MustCompile(`(?i)i/o timeout`),
-	regexp.MustCompile(`(?i)responded successfully`),
+func (s *ResolverService) backoff(try int) time.Duration {
+	ceiling := s.app.Config.InitialBackoff
+	for range try - 1 {
+		ceiling = min(time.Duration(float64(ceiling)*s.app.Config.BackoffFactor), s.app.Config.MaxBackoff)
+	}
+	return time.Duration(rand.Float64() * float64(ceiling))
 }
 
-func isRetryable(err error) bool {
-	errStr := err.Error()
-	for _, r := range retryablePatterns {
-		if r.MatchString(errStr) {
-			return true
-		}
-	}
-	return false
+type lookup struct {
+	ctx      context.Context
+	domain   string
+	route    registry.Route
+	finish   func(Verdict, error)
+	problems []error
+	outages  []*Outage
 }
 
-func (s *ResolverService) CheckDomain(ctx context.Context, domain string) (CheckResult, error) {
-	result, err := s.checkDomain(ctx, domain)
-	if err == nil && result.Registered && s.app.Config.CheckForSale {
-		result.ForSale = s.checkForSale(ctx, domain)
+func (s *ResolverService) start(ctx context.Context, domain string, finish func(Verdict, error)) {
+	if !validate.IsValidDomainOrKeyword(domain) || !strings.Contains(domain, ".") {
+		finish(Verdict{Status: StatusUnknown}, errors.New("invalid domain"))
+		return
 	}
-	return result, err
+	if err := ctx.Err(); err != nil {
+		finish(Verdict{Status: StatusUnknown}, err)
+		return
+	}
+	domain = strings.ToLower(domain)
+	if base := registrable(domain); base != domain {
+		finish(Verdict{Status: StatusUnknown}, fmt.Errorf("%s is not a name a registry sells", domain))
+		return
+	}
+	if s.onlyNeedsForSale() {
+		finish(s.checkOnlyForSale(ctx, domain))
+		return
+	}
+
+	_, parent, _ := strings.Cut(domain, ".")
+	if s.dns.delegated(ctx, domain, parent) {
+		s.settle(ctx, domain, Verdict{
+			Status:  StatusTaken,
+			Source:  SourceDNS,
+			Details: "DNS: has name servers",
+		}, finish)
+		return
+	}
+
+	l := &lookup{ctx: ctx, domain: domain, route: s.table.Lookup(domain), finish: finish}
+	if !l.route.Exists && l.route.RDAP == "" {
+		finish(Verdict{Status: StatusUnknown}, fmt.Errorf(".%s is not a known TLD", l.route.TLD))
+		return
+	}
+	if l.route.Closed != "" {
+		finish(Verdict{Status: StatusReserved, Source: SourceTLD, Details: l.route.Closed}, nil)
+		return
+	}
+	s.askRDAP(l)
 }
 
-// checkForSale is additive: any failure returns nil rather than an error, so a
-// missing or slow TXT answer can't change the availability verdict.
-func (s *ResolverService) checkForSale(ctx context.Context, domain string) *forsale.Info {
-	lookup := s.txtLookupFn
-	if lookup == nil {
-		resolver := net.Resolver{}
-		lookup = resolver.LookupTXT
+// registrable returns the part of a name that a registry sells.
+func registrable(domain string) string {
+	suffix, icann := publicsuffix.PublicSuffix(domain)
+	for !icann && strings.Contains(suffix, ".") {
+		_, suffix, _ = strings.Cut(suffix, ".")
+		suffix, icann = publicsuffix.PublicSuffix(suffix)
 	}
-
-	timeout := forSaleTimeout
-	if s.app.Config.ContextTimeout > 0 {
-		timeout = min(timeout, s.app.Config.ContextTimeout)
+	rest := strings.TrimSuffix(domain, "."+suffix)
+	if rest == domain {
+		return ""
 	}
-
-	ctx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
-
-	info, ok, err := forsale.Lookup(ctx, domain, lookup)
-	if err != nil || !ok {
-		return nil
-	}
-	return &info
+	return rest[strings.LastIndexByte(rest, '.')+1:] + "." + suffix
 }
 
-func (s *ResolverService) checkDomain(ctx context.Context, domain string) (CheckResult, error) {
-	if !validate.IsValidDomainOrKeyword(domain) {
-		return CheckResult{}, errors.New("invalid domain")
+func (s *ResolverService) askRDAP(l *lookup) {
+	if l.route.RDAP == "" || s.rdapQuerier == nil {
+		s.askWHOIS(l)
+		return
 	}
-
-	rdapResult, err := s.withRetry(ctx, func() (CheckResult, error) {
-		return s.checkRDAP(ctx, domain)
+	host := registry.Host(l.route.RDAP)
+	backend := s.table.Backend(l.route.RDAP)
+	s.lanes.get(SourceRDAP, backend, s.newLane).submit(&task{
+		ctx: l.ctx,
+		run: func() reply {
+			v, r := s.queryRDAP(l.ctx, l.domain, l.route.RDAP)
+			if r.kind != replyAnswered {
+				return r
+			}
+			if v.Status == StatusAvailable && l.route.ConfirmWHOIS {
+				l.problems = append(l.problems, errors.New("RDAP says it is free, but that needs confirming here"))
+				s.askWHOIS(l)
+				return r
+			}
+			s.answer(l, v)
+			return r
+		},
+		abandon: func(err error) {
+			l.problems = append(l.problems, describe(host, err))
+			s.outages.hit(l, s.table, SourceRDAP, backend, err)
+			s.askWHOIS(l)
+		},
 	})
-	if err == nil {
-		return rdapResult, nil
-	}
-
-	if strings.Contains(err.Error(), "No RDAP servers") {
-		// dns fallback
-		dnsResolved, _ := s.checkIfDNSResolves(ctx, domain)
-
-		if dnsResolved {
-			return CheckResult{
-				Registered: true,
-				Details:    fmt.Sprintf("Domain %s has a DNS record, but RDAP is not available", domain),
-			}, nil
-		}
-
-		whoisResult, whoisErr := s.checkWhois(ctx, domain)
-		if whoisErr == nil && whoisResult.Registered {
-			return whoisResult, nil
-		}
-
-		return CheckResult{
-			Registered: false,
-			Details:    "No RDAP server available; DNS did not resolve; No WHOIS (likely available)",
-		}, nil
-	}
-
-	if ctx.Err() != nil {
-		return CheckResult{}, ctx.Err()
-	}
-
-	return CheckResult{
-		Registered: false,
-		Details:    "This domain has unknown status",
-	}, fmt.Errorf("checkRDAP failed: %w", err)
 }
 
-func (s *ResolverService) checkRDAP(ctx context.Context, domain string) (CheckResult, error) {
-	select {
-	case <-ctx.Done():
-		return CheckResult{
-			Registered: false,
-			Details:    fmt.Sprintf("Context cancelled before RDAP for %s", domain),
-		}, ctx.Err()
-	default:
-		// continue
+func (s *ResolverService) askWHOIS(l *lookup) {
+	if l.route.WHOIS == "" || s.whoisFn == nil || l.ctx.Err() != nil {
+		s.giveUp(l)
+		return
 	}
-
-	domainResponse, err := s.QueryDomainContext(ctx, domain)
-
-	// name might be <nil> if no rdap found
-	if err != nil {
-		// Check if 404 response from rdap
-		var clientErr *rdap.ClientError
-		notFound := errors.As(err, &clientErr) && clientErr.Type == rdap.ObjectDoesNotExist
-		if !notFound && strings.Contains(err.Error(), "object does not exist.") {
-			notFound = true
-		}
-		if notFound {
-			return CheckResult{
-				Registered: false,
-				Details:    "RDAP is not found or doesn't exist",
-			}, nil
-		}
-
-		return CheckResult{
-			Registered: true,
-			Details:    "RDAP query error",
-		}, err
-	}
-
-	if domainResponse == nil {
-		return CheckResult{
-			Registered: false,
-			Details:    "No RDAP response available",
-		}, nil
-	}
-
-	return CheckResult{
-		Registered: true,
-		Details:    fmt.Sprintf("Rdap registered: %s", domainResponse.Status),
-	}, nil
-}
-
-func (s *ResolverService) checkIfDNSResolves(ctx context.Context, domain string) (bool, error) {
-	if s.dnsLookupFn != nil {
-		ips, err := s.dnsLookupFn(ctx, domain)
-		if err != nil {
-			return false, err
-		}
-		return len(ips) > 0, nil
-	}
-	resolver := net.Resolver{}
-	ips, err := resolver.LookupHost(ctx, domain)
-	if err != nil {
-		return false, err
-	}
-	return len(ips) > 0, nil
-}
-
-func (s *ResolverService) checkWhois(ctx context.Context, domain string) (CheckResult, error) {
-	type result struct {
-		raw string
-		err error
-	}
-
-	resultCh := make(chan result, 1)
-
-	whoisFetch := whois.Whois
-	if s.whoisFn != nil {
-		whoisFetch = s.whoisFn
-	}
-
-	go func() {
-		raw, err := whoisFetch(domain)
-		resultCh <- result{raw: raw, err: err}
-	}()
-
-	var whoisRaw string
-	select {
-	case <-ctx.Done():
-		return CheckResult{Registered: false}, ctx.Err()
-	case res := <-resultCh:
-		if res.err != nil {
-			// Fallback: detect "not found" in raw whois text if err is nil but body says unregistered
-			if strings.Contains(strings.ToLower(res.err.Error()), "no whois server") {
-				return CheckResult{
-					Registered: false,
-					Details:    "WHOIS server not found for domain",
-				}, nil
+	backend := s.table.Backend(l.route.WHOIS)
+	s.lanes.get(SourceWHOIS, backend, s.newLane).submit(&task{
+		ctx: l.ctx,
+		run: func() reply {
+			v, r := s.queryWHOIS(l.ctx, l.domain, l.route.WHOIS)
+			if r.kind == replyAnswered {
+				s.answer(l, v)
 			}
-			return CheckResult{Registered: false}, fmt.Errorf("WHOIS lookup error: %w", res.err)
-		}
-		whoisRaw = res.raw
-	}
+			return r
+		},
+		abandon: func(err error) {
+			l.problems = append(l.problems, describe(l.route.WHOIS, err))
+			s.outages.hit(l, s.table, SourceWHOIS, backend, err)
+			s.giveUp(l)
+		},
+	})
+}
 
-	parsed, err := whoisparser.Parse(whoisRaw)
-	if err != nil {
-		if strings.Contains(strings.ToLower(err.Error()), "domain is not found") ||
-			strings.Contains(strings.ToLower(whoisRaw), "no match for") ||
-			strings.Contains(strings.ToLower(whoisRaw), "not found") {
-			// Domain is likely unregistered
-			return CheckResult{
-				Registered: false,
-				Details:    "Domain not registered (WHOIS says not found)",
-			}, nil
-		}
-
-		return CheckResult{
-			Registered: false,
-			Details:    fmt.Sprintf("Failed to parse WHOIS for %s: %v", domain, err),
-		}, fmt.Errorf("WHOIS parse failed: %w", err)
+func (s *ResolverService) giveUp(l *lookup) {
+	err := l.ctx.Err()
+	if err == nil {
+		s.outages.unanswered(l)
 	}
-
-	registrar := ""
-	created := ""
-
-	if parsed.Registrar != nil && parsed.Registrar.Name != "" {
-		registrar = parsed.Registrar.Name
+	switch {
+	case err != nil:
+	case len(l.problems) > 0:
+		err = errors.Join(l.problems...)
+	default:
+		err = &NoLookupError{TLD: l.route.TLD}
 	}
-	if parsed.Domain != nil && parsed.Domain.CreatedDate != "" {
-		created = parsed.Domain.CreatedDate
-	}
+	l.finish(Verdict{Status: StatusUnknown}, oneLine(err))
+}
 
-	if registrar == "" && created == "" {
-		return CheckResult{
-			Registered: false,
-			Details:    "WHOIS returned no registration data",
-		}, fmt.Errorf("WHOIS returned no meaningful registration data")
+func describe(host string, err error) error {
+	if _, ok := errors.AsType[*serverError](err); ok {
+		return fmt.Errorf("%s: %w", host, err)
 	}
+	return err
+}
 
-	details := "WHOIS Registered"
-	if registrar != "" {
-		details += ": " + registrar
+func oneLine(err error) error {
+	if joined, ok := err.(interface{ Unwrap() []error }); ok {
+		return multiError(joined.Unwrap())
 	}
-	if created != "" {
-		details += " (" + created + ")"
-	}
+	return err
+}
 
-	return CheckResult{
-		Registered: true,
-		Details:    details,
-	}, nil
+type multiError []error
+
+func (m multiError) Error() string {
+	parts := make([]string, len(m))
+	for i, err := range m {
+		parts[i] = err.Error()
+	}
+	return strings.Join(parts, "; ")
+}
+
+func (m multiError) Unwrap() []error { return m }
+
+func (s *ResolverService) answer(l *lookup, v Verdict) {
+	if v.Status == StatusAvailable {
+		v.Eligibility = l.route.Eligibility
+	}
+	s.settle(l.ctx, l.domain, v, l.finish)
+}
+
+func (s *ResolverService) settle(ctx context.Context, domain string, v Verdict, finish func(Verdict, error)) {
+	if v.Status == StatusTaken && s.app.Config.CheckForSale {
+		v.ForSale, _ = s.lookupForSale(ctx, domain)
+	}
+	finish(v, nil)
+}
+
+func (s *ResolverService) onlyNeedsForSale() bool {
+	return s.app.Config.OnlyForSale && !s.app.Config.OnlyAvailable && s.txtLookupFn != nil
+}
+
+func (s *ResolverService) checkOnlyForSale(ctx context.Context, domain string) (Verdict, error) {
+	info, err := s.lookupForSale(ctx, domain)
+	switch {
+	case err != nil:
+		return Verdict{Status: StatusUnknown}, err
+	case info == nil:
+		return Verdict{Status: StatusUnknown, Details: "No for-sale record; registration not checked"}, nil
+	default:
+		return Verdict{Status: StatusTaken, Source: SourceDNS, Details: "DNS: advertised for sale", ForSale: info}, nil
+	}
+}
+
+func (s *ResolverService) CheckDomain(ctx context.Context, domain string) (Verdict, error) {
+	for r := range s.CheckDomainsStreaming(ctx, []DomainSpec{{Domain: domain}}) {
+		return Verdict{
+			Status: r.Status, Premium: r.Premium, Price: r.Price,
+			Source: r.Source, Details: r.Details, ForSale: r.ForSale,
+			Eligibility: r.Eligibility,
+		}, r.Error
+	}
+	return Verdict{Status: StatusUnknown}, ctx.Err()
 }
 
 func (s *ResolverService) CheckDomainsStreaming(ctx context.Context, specs []DomainSpec) <-chan DomainResult {
-	resultChan := make(chan DomainResult)
+	results := make(chan DomainResult)
 
 	go func() {
-		defer close(resultChan)
+		defer close(results)
+		stop := context.AfterFunc(ctx, s.lanes.dropCancelled)
+		defer stop()
 
-		var wg sync.WaitGroup
-		limit := s.app.Config.ConcurrencyLimit
-		if limit <= 0 {
-			limit = runtime.NumCPU()
+		send := func(r DomainResult) {
+			select {
+			case results <- r:
+			case <-ctx.Done():
+			}
 		}
-		sem := make(chan struct{}, limit)
 
-	loop:
+		var pending sync.WaitGroup
+		deliver := func(r DomainResult) {
+			send(r)
+			pending.Done()
+		}
+		if s.verifier != nil {
+			v := newVerifyStage(ctx, s.verifier, deliver)
+			defer v.close()
+			deliver = v.submit
+		}
+
+		dnsSlots := make(chan struct{}, s.dnsConcurrency())
+		inFlight := make(chan struct{}, maxInFlight)
 		for _, spec := range specs {
-			select {
-			case <-ctx.Done():
-				break loop
-			default:
+			if !acquire(ctx, inFlight) {
+				break
 			}
-
-			select {
-			case sem <- struct{}{}:
-			case <-ctx.Done():
-				break loop
+			if !acquire(ctx, dnsSlots) {
+				break
 			}
-			wg.Add(1)
-
+			pending.Add(1)
 			go func() {
-				defer func() {
-					<-sem
-					wg.Done()
-				}()
-
-				checkCtx, cancel := context.WithTimeout(ctx, s.app.Config.ContextTimeout)
-				defer cancel()
-
-				checkResult, err := s.CheckDomain(checkCtx, spec.Domain)
-
-				select {
-				case resultChan <- DomainResult{
-					Domain:    spec.Domain,
-					Available: !checkResult.Registered,
-					Details:   checkResult.Details,
-					Error:     err,
-					Keyword:   spec.Keyword,
-					Prefix:    spec.Prefix,
-					Suffix:    spec.Suffix,
-					TLD:       spec.TLD,
-					ForSale:   checkResult.ForSale,
-				}:
-				case <-ctx.Done():
-					// Context cancelled, don't send result
-					return
-				}
+				defer func() { <-dnsSlots }()
+				s.start(ctx, spec.Domain, func(v Verdict, err error) {
+					deliver(newResult(spec, v, err))
+					<-inFlight
+				})
 			}()
 		}
-
-		wg.Wait()
+		pending.Wait()
 	}()
 
-	return resultChan
+	return results
 }
 
-func (s ResolverService) QueryDomainContext(ctx context.Context, domain string) (*rdap.Domain, error) {
-	req := &rdap.Request{
-		Type:    rdap.DomainRequest,
-		Query:   domain,
-		Timeout: s.app.Config.ContextTimeout,
+func acquire(ctx context.Context, slots chan struct{}) bool {
+	if ctx.Err() != nil {
+		return false
 	}
-
-	req = req.WithContext(ctx)
-
-	var q rdapQuerier
-	if s.rdapQuerier != nil {
-		q = s.rdapQuerier
-	} else {
-		q = &rdap.Client{
-			Bootstrap: &bootstrap.Client{
-				HTTP: s.httpClient,
-			},
-			HTTP: s.httpClient,
-		}
+	select {
+	case slots <- struct{}{}:
+		return true
+	case <-ctx.Done():
+		return false
 	}
+}
 
-	resp, err := q.Do(req)
-
-	if err != nil {
-		return nil, fmt.Errorf("failed to fetch RDAP data: %w", err)
+func (s *ResolverService) dnsConcurrency() int {
+	if n := s.app.Config.DNSConcurrency; n > 0 {
+		return n
 	}
-
-	if _, ok := resp.Object.(*rdap.Domain); !ok {
-		return nil, fmt.Errorf("unexpected RDAP object type")
-	}
-
-	return resp.Object.(*rdap.Domain), nil
+	return defaultDNSConcurrency
 }

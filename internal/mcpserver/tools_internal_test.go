@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/brandonyoungdev/tldx/internal/config"
@@ -67,7 +68,7 @@ type perDomainRDAP struct {
 
 func (m *perDomainRDAP) Do(req *rdap.Request) (*rdap.Response, error) {
 	if m.available[req.Query] {
-		return nil, fmt.Errorf("object does not exist.")
+		return nil, &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."}
 	}
 	return &rdap.Response{Object: &rdap.Domain{}}, nil
 }
@@ -75,7 +76,12 @@ func (m *perDomainRDAP) Do(req *rdap.Request) (*rdap.Response, error) {
 func TestCollect_OnlyForSaleLimitCountsForSaleHits(t *testing.T) {
 	t.Setenv("TLDX_CONFIG", filepath.Join(t.TempDir(), "config.toml"))
 	mock := &perDomainRDAP{available: map[string]bool{"avail1.com": true, "avail2.com": true}}
-	txt := func(context.Context, string) ([]string, error) { return []string{"v=FORSALE1;fval=USD100"}, nil }
+	txt := func(_ context.Context, name string) ([]string, error) {
+		if strings.Contains(name, "avail") {
+			return nil, nil
+		}
+		return []string{"v=FORSALE1;fval=USD100"}, nil
+	}
 	s := NewService(WithResolverFactory(
 		func(app *config.TldxContext, opts ...resolver.ResolverOption) *resolver.ResolverService {
 			opts = append(opts, resolver.WithRDAPQuerier(mock), resolver.WithTXTLookup(txt))
@@ -85,6 +91,7 @@ func TestCollect_OnlyForSaleLimitCountsForSaleHits(t *testing.T) {
 	app := s.context()
 	app.Config.MaxRetries = 0
 	app.Config.ConcurrencyLimit = 1
+	app.Config.DNSConcurrency = 1
 	app.Config.CheckForSale = true
 	app.Config.OnlyForSale = true
 
