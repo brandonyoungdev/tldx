@@ -3,6 +3,7 @@ package domain_test
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -14,6 +15,7 @@ import (
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/domain"
 	"github.com/brandonyoungdev/tldx/internal/forsale"
+	"github.com/brandonyoungdev/tldx/internal/output"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/openrdap/rdap"
 	"github.com/stretchr/testify/assert"
@@ -661,4 +663,32 @@ func TestExec_SaysWhenFailuresAreHidden(t *testing.T) {
 
 	assert.Empty(t, out, "stdout stays clean for pipes")
 	assert.Contains(t, string(stderr), "1 name(s) could not be checked")
+}
+
+func TestExec_CountsReservedAndReportsOutages(t *testing.T) {
+	old := os.Stderr
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	os.Stderr = w
+	defer func() { os.Stderr, output.Stat = old, output.Stats{} }()
+
+	app := config.NewTldxContext()
+	app.Config.MaxRetries = 0
+	app.Config.OutputFormat = "text"
+	names := []string{"example.google"}
+	for i := range 40 {
+		names = append(names, fmt.Sprintf("example%d.com", i))
+	}
+	output.Stat = output.Stats{}
+	out := captureStdout(func() {
+		domain.Exec(context.Background(), app, names,
+			resolver.WithRDAPQuerier(&mockRDAPQuerier{err: errors.New("connection refused")}))
+	})
+	w.Close()
+	stderr, err := io.ReadAll(r)
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "example.google cannot be registered")
+	assert.Equal(t, 1, output.Stat.Reserved)
+	assert.Contains(t, string(stderr), "Verisign is not responding to RDAP lookups")
 }

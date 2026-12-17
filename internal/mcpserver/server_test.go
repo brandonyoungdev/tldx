@@ -13,6 +13,7 @@ import (
 
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/mcpserver"
+	"github.com/brandonyoungdev/tldx/internal/registrar"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -689,4 +690,20 @@ func TestCheckDomains_ReportsOutages(t *testing.T) {
 	assert.Equal(t, []string{"fr"}, out.Outages[0].TLDs)
 	assert.False(t, out.Outages[0].Blocked)
 	assert.Contains(t, out.Note, "rdap.nic.fr is not responding")
+}
+
+func TestVerifyFromConfig(t *testing.T) {
+	isolateConfig(t, "[defaults]\nverify = true\n")
+	t.Setenv(registrar.AccountEnv, "account")
+	for token, want := range map[string]int{"": 1, "token": 2} {
+		t.Setenv(registrar.TokenEnv, token)
+		var got int
+		c := newClient(t, mcpserver.WithResolverFactory(
+			func(app *config.TldxContext, opts ...resolver.ResolverOption) *resolver.ResolverService {
+				got = len(opts)
+				return resolver.NewResolverService(app, resolver.WithRDAPQuerier(&mockRDAP{}))
+			}))
+		callTool(t, c, "check_domains", map[string]any{"domains": []any{"example.com"}})
+		assert.Equal(t, want, got, "token %q", token)
+	}
 }

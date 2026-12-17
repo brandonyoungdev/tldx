@@ -746,3 +746,28 @@ func TestRender_Statuses(t *testing.T) {
 	_, ok := svc.Render(resolver.DomainResult{Domain: "a.com", Status: resolver.StatusReserved})
 	assert.False(t, ok)
 }
+
+func TestStatsSummary_OptionalRows(t *testing.T) {
+	defer func() { output.Stat = output.Stats{} }()
+	svc := output.NewStyleServiceDirect(config.NewTldxContext(), true)
+
+	output.Stat = output.Stats{Total: 1}
+	plain := svc.StatsSummary()
+	for _, label := range []string{"reserved", "not checkable", "not for sale"} {
+		assert.NotContains(t, plain, label)
+	}
+	output.Stat = output.Stats{Total: 6, Reserved: 1, Uncheckable: 2, Unchecked: 3}
+	full := svc.StatsSummary()
+	for _, row := range []string{"1 reserved", "2 not checkable", "3 not for sale"} {
+		assert.Contains(t, full, row)
+	}
+}
+
+func TestRender_ReservedVerbose(t *testing.T) {
+	app := config.NewTldxContext()
+	app.Config.Verbose = true
+	line, _ := output.NewStyleServiceDirect(app, true).Render(resolver.DomainResult{
+		Domain: "a.com", Status: resolver.StatusReserved, Details: "RDAP: reserved",
+	})
+	assert.Equal(t, "🔒 a.com is reserved and cannot be registered - RDAP: reserved", line)
+}

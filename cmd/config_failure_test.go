@@ -113,6 +113,7 @@ prefixes = ["get", "my"]
 suffixes = ["ly"]
 format = "json"
 limit = 5
+verify = true
 show_stats = true
 no_color = true
 verbose = true
@@ -132,7 +133,7 @@ verbose = true
 		"suffixes", "ly",
 		"format", "json",
 		"limit", "5",
-		"show_stats", "no_color", "verbose",
+		"verify", "show_stats", "no_color", "verbose",
 	}
 	for _, w := range want {
 		if !strings.Contains(out, w) {

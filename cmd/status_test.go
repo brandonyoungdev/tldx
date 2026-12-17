@@ -2,6 +2,7 @@ package cmd_test
 
 import (
 	"bytes"
+	"os"
 	"path/filepath"
 	"testing"
 	"time"
@@ -42,4 +43,14 @@ func TestStatus(t *testing.T) {
 
 	assert.Contains(t, runStatus(t, "--clear"), "Forgot all blocks")
 	assert.Contains(t, runStatus(t), "No registry is known")
+}
+
+func TestStatus_ClearFails(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("TLDX_CACHE", filepath.Join(dir, "rdap.json"))
+	require.NoError(t, os.MkdirAll(filepath.Join(dir, "cooldowns.json", "sub"), 0o700))
+
+	c := cmd.NewStatusCmd()
+	c.SetArgs([]string{"--clear"})
+	assert.ErrorContains(t, c.Execute(), "clear remembered blocks")
 }

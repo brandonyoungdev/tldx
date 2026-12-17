@@ -86,3 +86,11 @@ func TestCloudflareFromEnv(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 20, c.BatchSize())
 }
+
+func TestCloudflare_BadAddress(t *testing.T) {
+	c := &Cloudflare{base: "://bad", http: http.DefaultClient}
+	_, err := c.Check(context.Background(), []string{"a.com"})
+	assert.Error(t, err)
+	assert.Equal(t, "Cloudflare", c.Name())
+	assert.Equal(t, cloudflareBatch, c.BatchSize())
+}

@@ -3,11 +3,14 @@ package registry
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -168,4 +171,116 @@ func TestCooldowns(t *testing.T) {
 	require.NoError(t, loadCooldowns(path).Clear())
 	require.NoError(t, loadCooldowns(path).Clear(), "clearing twice is fine")
 	assert.Empty(t, loadCooldowns(path).Active(Default()))
+}
+
+func TestCachePath(t *testing.T) {
+	t.Setenv("TLDX_CACHE", "/somewhere/rdap.json")
+	path, err := cachePath()
+	require.NoError(t, err)
+	assert.Equal(t, "/somewhere/rdap.json", path)
+
+	t.Setenv("TLDX_CACHE", "")
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CACHE_HOME", "")
+	path, err = cachePath()
+	require.NoError(t, err)
+	assert.Equal(t, filepath.Join("tldx", "rdap.json"), filepath.Join(filepath.Base(filepath.Dir(path)), filepath.Base(path)))
+}
+
+func TestNoCacheDir(t *testing.T) {
+	t.Setenv("TLDX_CACHE", "")
+	for _, name := range []string{"HOME", "XDG_CACHE_HOME", "LocalAppData"} {
+		t.Setenv(name, "")
+	}
+	_, ok := readCache()
+	assert.False(t, ok)
+	RefreshInBackground(context.Background())
+
+	c := LoadCooldowns()
+	c.Save("rdap a", Block{Until: time.Now().Add(time.Hour)})
+	_, ok = c.Get("rdap a")
+	assert.True(t, ok, "blocks still count for this run")
+}
+
+type roundTrip func(*http.Request) (*http.Response, error)
+
+func (f roundTrip) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestRefreshInBackground(t *testing.T) {
+	var requests atomic.Int32
+	http.DefaultClient.Transport = roundTrip(func(r *http.Request) (*http.Response, error) {
+		requests.Add(1)
+		assert.Equal(t, bootstrapURL, r.URL.String())
+		body := `{"publication":"2030-01-01T00:00:00Z","services":[[["com"],["https://a.example/"]]]}`
+		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body))}, nil
+	})
+	t.Cleanup(func() { http.DefaultClient.Transport = nil })
+
+	path := filepath.Join(t.TempDir(), "rdap.json")
+	t.Setenv("TLDX_CACHE", path)
+	require.NoError(t, os.WriteFile(path, []byte("{}"), 0o600))
+	RefreshInBackground(context.Background())
+
+	old := time.Now().Add(-2 * cacheMaxAge)
+	require.NoError(t, os.Chtimes(path, old, old))
+	RefreshInBackground(context.Background())
+	require.Eventually(t, func() bool { _, ok := readCache(); return ok }, 5*time.Second, 5*time.Millisecond)
+	assert.EqualValues(t, 1, requests.Load(), "only the old file is refreshed")
+}
+
+func TestFetchBootstrap_Errors(t *testing.T) {
+	_, err := FetchBootstrap(context.Background(), http.DefaultClient, "://bad")
+	assert.Error(t, err)
+	_, err = FetchBootstrap(context.Background(), http.DefaultClient, "http://127.0.0.1:1")
+	assert.Error(t, err)
+}
+
+func TestWriteFile_Errors(t *testing.T) {
+	dir := t.TempDir()
+	file := filepath.Join(dir, "file")
+	require.NoError(t, os.WriteFile(file, nil, 0o600))
+	assert.Error(t, writeFile(filepath.Join(file, "rdap.json"), nil), "the parent is a file")
+	assert.Error(t, writeFile(dir, nil), "the target is a directory")
+}
+
+func TestPickHTTPS(t *testing.T) {
+	assert.Equal(t, "https://b", pickHTTPS([]string{"http://a", "https://b"}))
+	assert.Equal(t, "http://a", pickHTTPS([]string{"http://a"}))
+	assert.Empty(t, pickHTTPS(nil))
+}
+
+func TestOperator(t *testing.T) {
+	table := Default()
+	rdap := func(tld string) string { return table.Backend(table.Lookup("x." + tld).RDAP) }
+	assert.Equal(t, "Identity Digital", table.Operator("rdap", rdap("digital")))
+	assert.Equal(t, "rdap.denic.de", table.Operator("rdap", rdap("de")))
+	assert.Equal(t, "whois.nic.it", table.Operator("whois", table.Backend("whois.nic.it")))
+	assert.Equal(t, "unknown.example", table.Operator("rdap", "unknown.example"))
+}
+
+func TestActiveCooldowns(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "rdap.json")
+	t.Setenv("TLDX_CACHE", path)
+	table := Default()
+	key := CooldownKey("rdap", table.Backend(table.Lookup("x.de").RDAP))
+	LoadCooldowns().Save(key, Block{Until: time.Now().Add(time.Hour), Stated: true})
+
+	active := LoadCooldowns().Active(table)
+	require.Len(t, active, 1)
+	assert.Equal(t, "rdap.denic.de", active[0].Registry)
+	assert.Equal(t, []string{"de"}, active[0].TLDs)
+
+	bad := filepath.Join(filepath.Dir(path), "cooldowns.json")
+	require.NoError(t, os.WriteFile(bad, []byte("{half"), 0o600))
+	assert.Empty(t, LoadCooldowns().Active(table))
+
+	blocked := loadCooldowns(filepath.Dir(path))
+	assert.Error(t, blocked.Clear(), "the path is a directory with files in it")
+}
+
+func TestTLDs(t *testing.T) {
+	tlds := Default().TLDs()
+	assert.True(t, slices.IsSorted(tlds))
+	assert.Contains(t, tlds, "com")
+	assert.Contains(t, tlds, "gr")
 }
