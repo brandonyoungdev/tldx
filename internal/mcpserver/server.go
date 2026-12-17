@@ -73,7 +73,7 @@ func NewService(opts ...Option) *Service {
 		resolverOpts: []resolver.ResolverOption{resolver.WithQueues(resolver.NewQueues())},
 	}
 	if base.Verify {
-		if cloudflare, err := registrar.CloudflareFromEnv(); err != nil {
+		if cloudflare, err := registrar.LoadCloudflare(); err != nil {
 			slog.Warn("Not verifying available domains", "error", err)
 		} else {
 			s.resolverOpts = append(s.resolverOpts, resolver.WithVerifier(cloudflare))

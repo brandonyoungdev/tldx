@@ -4,6 +4,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/zalando/go-keyring"
 )
 
 func TestMain(m *testing.M) {
@@ -15,6 +17,7 @@ func TestMain(m *testing.M) {
 	if err := os.WriteFile(cache, []byte("{}"), 0o600); err != nil {
 		panic(err)
 	}
+	keyring.MockInit()
 	os.Setenv("TLDX_CACHE", cache)
 	os.Setenv("TLDX_CONFIG", filepath.Join(dir, "config.toml"))
 

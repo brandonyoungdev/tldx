@@ -33,12 +33,27 @@ type Cloudflare struct {
 	http                 *http.Client
 }
 
-func CloudflareFromEnv() (*Cloudflare, error) {
-	token, account := os.Getenv(TokenEnv), os.Getenv(AccountEnv)
-	if token == "" || account == "" {
-		return nil, fmt.Errorf("verifying names uses Cloudflare Registrar: set %s and %s", TokenEnv, AccountEnv)
+func NewCloudflare(token, account string) *Cloudflare {
+	return &Cloudflare{base: cloudflareAPI, account: account, token: token, http: http.DefaultClient}
+}
+
+// LoadCloudflare uses the environment when CLOUDFLARE_API_TOKEN is set, and the saved login otherwise.
+func LoadCloudflare() (*Cloudflare, error) {
+	if token := os.Getenv(TokenEnv); token != "" {
+		account := os.Getenv(AccountEnv)
+		if account == "" {
+			return nil, fmt.Errorf("%s is set but %s is not", TokenEnv, AccountEnv)
+		}
+		return NewCloudflare(token, account), nil
 	}
-	return &Cloudflare{base: cloudflareAPI, account: account, token: token, http: http.DefaultClient}, nil
+	l, ok, err := LoadLogin()
+	switch {
+	case err != nil:
+		return nil, err
+	case !ok:
+		return nil, errors.New(`verifying names uses Cloudflare Registrar: run "tldx login cloudflare" first`)
+	}
+	return NewCloudflare(l.Token, l.Account), nil
 }
 
 func (c *Cloudflare) Name() string   { return "Cloudflare" }
@@ -49,9 +64,7 @@ type cloudflareReply struct {
 	Errors  []struct {
 		Message string `json:"message"`
 	} `json:"errors"`
-	Result struct {
-		Domains []cloudflareDomain `json:"domains"`
-	} `json:"result"`
+	Result json.RawMessage `json:"result"`
 }
 
 type cloudflareDomain struct {
@@ -67,20 +80,53 @@ type cloudflareDomain struct {
 }
 
 func (c *Cloudflare) Check(ctx context.Context, domains []string) (map[string]resolver.Offer, error) {
+	var result struct {
+		Domains []cloudflareDomain `json:"domains"`
+	}
+	if err := c.call(ctx, http.MethodPost, "/accounts/"+url.PathEscape(c.account)+"/registrar/domain-check",
+		map[string][]string{"domains": domains}, &result); err != nil {
+		return nil, err
+	}
+
+	offers := make(map[string]resolver.Offer, len(result.Domains))
+	for _, d := range result.Domains {
+		offers[strings.ToLower(d.Name)] = d.offer()
+	}
+	return offers, nil
+}
+
+type Account struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// Accounts lists the accounts the token can use.
+func (c *Cloudflare) Accounts(ctx context.Context) ([]Account, error) {
+	var accounts []Account
+	err := c.call(ctx, http.MethodGet, "/accounts?per_page=50", nil, &accounts)
+	return accounts, err
+}
+
+func (c *Cloudflare) call(ctx context.Context, method, path string, in, out any) error {
 	ctx, cancel := context.WithTimeout(ctx, requestTimeout)
 	defer cancel()
 
-	body, err := json.Marshal(map[string][]string{"domains": domains})
-	if err != nil {
-		return nil, err
+	var body io.Reader
+	if in != nil {
+		data, err := json.Marshal(in)
+		if err != nil {
+			return err
+		}
+		body = bytes.NewReader(data)
 	}
-	address := c.base + "/accounts/" + url.PathEscape(c.account) + "/registrar/domain-check"
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, address, bytes.NewReader(body))
+	req, err := http.NewRequestWithContext(ctx, method, c.base+path, body)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	req.Header.Set("Authorization", "Bearer "+c.token)
-	req.Header.Set("Content-Type", "application/json")
+	if in != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
 
 	resp, err := c.http.Do(req)
 	if err != nil {
@@ -88,7 +134,7 @@ func (c *Cloudflare) Check(ctx context.Context, domains []string) (map[string]re
 		if urlErr, ok := errors.AsType[*url.Error](err); ok {
 			err = urlErr.Err
 		}
-		return nil, fmt.Errorf("Cloudflare: %w", err)
+		return fmt.Errorf("Cloudflare: %w", err)
 	}
 	defer resp.Body.Close()
 
@@ -99,14 +145,12 @@ func (c *Cloudflare) Check(ctx context.Context, domains []string) (map[string]re
 		if len(reply.Errors) > 0 {
 			reason += ": " + reply.Errors[0].Message
 		}
-		return nil, fmt.Errorf("Cloudflare %s", reason)
+		return fmt.Errorf("Cloudflare %s", reason)
 	}
-
-	offers := make(map[string]resolver.Offer, len(reply.Result.Domains))
-	for _, d := range reply.Result.Domains {
-		offers[strings.ToLower(d.Name)] = d.offer()
+	if err := json.Unmarshal(reply.Result, out); err != nil {
+		return fmt.Errorf("Cloudflare sent an unexpected reply: %w", err)
 	}
-	return offers, nil
+	return nil
 }
 
 func (d cloudflareDomain) offer() resolver.Offer {

@@ -3,13 +3,16 @@ package registrar
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/zalando/go-keyring"
 )
 
 func serve(t *testing.T, code int, reply string) *Cloudflare {
@@ -75,16 +78,87 @@ func TestCloudflare_Errors(t *testing.T) {
 	})
 }
 
-func TestCloudflareFromEnv(t *testing.T) {
-	t.Setenv(TokenEnv, "t")
+func TestMain(m *testing.M) {
+	keyring.MockInit()
+	os.Exit(m.Run())
+}
+
+func TestLoadCloudflare(t *testing.T) {
+	t.Setenv(TokenEnv, "")
 	t.Setenv(AccountEnv, "")
-	_, err := CloudflareFromEnv()
+	_, err := LoadCloudflare()
+	assert.ErrorContains(t, err, "tldx login cloudflare")
+
+	require.NoError(t, SaveLogin(Login{Token: "saved", Account: "acc"}))
+	t.Cleanup(func() { _, _ = DeleteLogin() })
+	c, err := LoadCloudflare()
+	require.NoError(t, err)
+	assert.Equal(t, "saved", c.token)
+
+	t.Setenv(TokenEnv, "env")
+	_, err = LoadCloudflare()
 	assert.ErrorContains(t, err, AccountEnv)
 
 	t.Setenv(AccountEnv, "a")
-	c, err := CloudflareFromEnv()
+	c, err = LoadCloudflare()
 	require.NoError(t, err)
+	assert.Equal(t, "env", c.token, "the environment comes first")
 	assert.Equal(t, 20, c.BatchSize())
+}
+
+func TestLogin(t *testing.T) {
+	removed, err := DeleteLogin()
+	require.NoError(t, err)
+	assert.False(t, removed)
+
+	require.NoError(t, SaveLogin(Login{Token: "t", Account: "a"}))
+	l, ok, err := LoadLogin()
+	require.NoError(t, err)
+	assert.True(t, ok)
+	assert.Equal(t, Login{Token: "t", Account: "a"}, l)
+
+	removed, err = DeleteLogin()
+	require.NoError(t, err)
+	assert.True(t, removed)
+	_, ok, err = LoadLogin()
+	require.NoError(t, err)
+	assert.False(t, ok)
+
+	require.NoError(t, keyring.Set(keyringService, keyringUser, "not json"))
+	_, _, err = LoadLogin()
+	assert.ErrorContains(t, err, "cannot be read")
+	_, _ = DeleteLogin()
+}
+
+func TestLogin_NoPasswordStore(t *testing.T) {
+	keyring.MockInitWithError(errors.New("no store"))
+	t.Cleanup(keyring.MockInit)
+	t.Setenv(TokenEnv, "")
+
+	assert.ErrorContains(t, SaveLogin(Login{Token: "t", Account: "a"}), TokenEnv)
+	_, err := LoadCloudflare()
+	assert.ErrorContains(t, err, "no store")
+	_, err = DeleteLogin()
+	assert.Error(t, err)
+}
+
+func TestAccounts(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, http.MethodGet, r.Method)
+		assert.Equal(t, "/accounts", r.URL.Path)
+		assert.Empty(t, r.Header.Get("Content-Type"))
+		_, _ = w.Write([]byte(`{"success":true,"errors":[],"result":[{"id":"1","name":"One"},{"id":"2","name":"Two"}]}`))
+	}))
+	defer srv.Close()
+	c := &Cloudflare{base: srv.URL, token: "t", http: srv.Client()}
+	accounts, err := c.Accounts(context.Background())
+	require.NoError(t, err)
+	assert.Equal(t, []Account{{"1", "One"}, {"2", "Two"}}, accounts)
+}
+
+func TestCloudflare_UnexpectedResult(t *testing.T) {
+	_, err := serve(t, 200, `{"success":true,"result":"text"}`).Check(context.Background(), []string{"a.com"})
+	assert.ErrorContains(t, err, "unexpected reply")
 }
 
 func TestCloudflare_BadAddress(t *testing.T) {

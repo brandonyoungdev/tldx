@@ -72,6 +72,8 @@ Available Commands:
   completion       Generate the autocompletion script for the specified shell
   config           Inspect and manage the tldx config file
   help             Help about any command
+  login            Save a Cloudflare API token for --verify
+  logout           Remove the saved Cloudflare API token
   mcp              Start an MCP (Model Context Protocol) server over stdio
   preset           Manage custom TLD presets
   status           Show registries that are refusing lookups from your network
@@ -94,7 +96,7 @@ Flags:
       --tld-preset string       Use a tld preset (e.g. popular, tech)
   -t, --tlds strings            TLDs to check (e.g. com,io,ai)
   -v, --verbose                 Show verbose output
-      --verify                  Confirm available domains and their price with Cloudflare Registrar (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)
+      --verify                  Confirm available domains and their price with Cloudflare Registrar (run "tldx login cloudflare" first)
       --version                 version for tldx
 ```
 
@@ -362,18 +364,26 @@ These records are untrusted. `tldx` strips control characters and shows only `ht
 ### Verify and Price
 
 `--verify` asks [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) about every available
-name, and adds its price:
+name, and adds its price. Log in once with a Cloudflare API token that has Registrar permission for your
+account. [Create one here](https://dash.cloudflare.com/profile/api-tokens).
 
 ```sh
-$ export CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=...
+$ tldx login cloudflare
+Token:
+Logged in to Cloudflare for My Account. Add --verify to a search, or set verify = true in the config file.
+
 $ tldx acmecoffeelab coffee -t com,xyz --verify --only-available
   ✅ acmecoffeelab.com is available: USD 11.17
   ✅ acmecoffeelab.xyz is available: USD 13.50
   ✅ coffee.xyz is available at a premium price
 ```
 
-The token needs Registrar permission. `--verify` never registers anything. Names that Cloudflare says cannot be
-registered are marked as reserved. Names on TLDs it does not sell keep the registry's answer.
+`tldx login cloudflare` checks the token, finds your account and saves both in the system password store:
+Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. The MCP server uses the same login.
+`tldx logout cloudflare` removes it. When `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set, they are used
+instead, for CI and machines without a password store.
+
+`--verify` never registers anything. Names that Cloudflare says cannot be registered are marked as reserved. Names on TLDs it does not sell keep the registry's answer.
 
 ### Show Only Available Domains
 
@@ -543,7 +553,8 @@ Two tools, both read-only and returning the same result shape:
 | `check_domains` | You already know the exact names to test. |
 | `generate_and_check` | You want names built from keywords, prefixes, suffixes, and TLDs. |
 
-Your custom presets and `[defaults]` from the [config file](#defaults-and-config-file) apply here too.
+Your custom presets and `[defaults]` from the [config file](#defaults-and-config-file) apply here too. With
+`verify = true` and a [Cloudflare login](#verify-and-price), available names come with a price.
 
 ### Result shape
 

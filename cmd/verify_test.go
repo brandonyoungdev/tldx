@@ -18,7 +18,7 @@ func TestVerify_NeedsCredentials(t *testing.T) {
 
 	c := cmd.NewRootCmd(config.NewTldxContext())
 	c.SetArgs([]string{"example.com", "--verify"})
-	assert.ErrorContains(t, c.Execute(), registrar.TokenEnv)
+	assert.ErrorContains(t, c.Execute(), "tldx login cloudflare")
 }
 
 func TestVerify_AcceptsCredentials(t *testing.T) {

@@ -20,6 +20,7 @@ import (
 	"github.com/openrdap/rdap"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/zalando/go-keyring"
 )
 
 // isolateConfig points TLDX_CONFIG at a scratch file so a test never touches
@@ -693,6 +694,7 @@ func TestCheckDomains_ReportsOutages(t *testing.T) {
 }
 
 func TestVerifyFromConfig(t *testing.T) {
+	keyring.MockInit()
 	isolateConfig(t, "[defaults]\nverify = true\n")
 	t.Setenv(registrar.AccountEnv, "account")
 	for token, want := range map[string]int{"": 1, "token": 2} {

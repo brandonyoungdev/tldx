@@ -89,7 +89,7 @@ func NewRootCmd(app *config.TldxContext) *cobra.Command {
 			var opts []resolver.ResolverOption
 			if !app.Config.DryRun {
 				if app.Config.Verify {
-					cloudflare, err := registrar.CloudflareFromEnv()
+					cloudflare, err := registrar.LoadCloudflare()
 					if err != nil {
 						return err
 					}
@@ -115,6 +115,8 @@ func NewRootCmd(app *config.TldxContext) *cobra.Command {
 	cmd.AddCommand(NewPresetCmd())
 	cmd.AddCommand(NewConfigCmd())
 	cmd.AddCommand(NewStatusCmd())
+	cmd.AddCommand(NewLoginCmd())
+	cmd.AddCommand(NewLogoutCmd())
 	return cmd
 }
 
@@ -136,5 +138,5 @@ func bindFlags(cmd *cobra.Command, app *config.TldxContext) {
 	cmd.Flags().BoolVar(&cfg.DryRun, "dry-run", false, "Print domains that would be checked without making network calls")
 	cmd.Flags().BoolVar(&cfg.CheckForSale, "for-sale", false, "Check taken domains for an RFC 10023 _for-sale TXT record")
 	cmd.Flags().BoolVar(&cfg.OnlyForSale, "only-for-sale", false, "Show only taken domains that are for sale (implies --for-sale)")
-	cmd.Flags().BoolVar(&cfg.Verify, "verify", false, "Confirm available domains and their price with Cloudflare Registrar (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)")
+	cmd.Flags().BoolVar(&cfg.Verify, "verify", false, "Confirm available domains and their price with Cloudflare Registrar (run \"tldx login cloudflare\" first)")
 }
