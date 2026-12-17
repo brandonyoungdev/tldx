@@ -366,8 +366,9 @@ name, and adds its price:
 
 ```sh
 $ export CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=...
-$ tldx acme acmehq coffee -t com,xyz --verify --only-available
-  ✅ acmehq.com is available: USD 8.57
+$ tldx acmecoffeelab coffee -t com,xyz --verify --only-available
+  ✅ acmecoffeelab.com is available: USD 11.17
+  ✅ acmecoffeelab.xyz is available: USD 13.50
   ✅ coffee.xyz is available at a premium price
 ```
 
