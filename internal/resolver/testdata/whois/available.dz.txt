@@ -1,0 +1,6 @@
+% This is the WHOIS server for Example Registry.
+% Queries are subject to terms of use.
+%
+% No match for domain 'ZQ7TLDXPROBE4815.DZ'.
+
+% Query served at 2026-12-16T22:26:00.813567776+01:00

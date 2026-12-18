@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/brandonyoungdev/tldx/internal/presets"
+	"github.com/brandonyoungdev/tldx/internal/registry"
 )
 
 func TestGetAllTLDs(t *testing.T) {
@@ -32,6 +33,21 @@ func TestGetAllTLDs(t *testing.T) {
 		i := slices.Index(all, want)
 		if i == -1 {
 			t.Errorf("GetAllTLDs: expected to find %q but did not", want)
+		}
+	}
+}
+
+func TestDefaultPresets_CanBeRegistered(t *testing.T) {
+	table := registry.Default()
+	for name, tlds := range presets.DefaultTLDPresets {
+		for _, tld := range tlds {
+			r := table.Lookup("example." + tld)
+			if !r.Exists {
+				t.Errorf("%s: .%s does not exist", name, tld)
+			}
+			if r.Closed != "" {
+				t.Errorf("%s: %s", name, r.Closed)
+			}
 		}
 	}
 }

@@ -3,6 +3,7 @@ package domain_test
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -14,6 +15,7 @@ import (
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/domain"
 	"github.com/brandonyoungdev/tldx/internal/forsale"
+	"github.com/brandonyoungdev/tldx/internal/output"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/openrdap/rdap"
 	"github.com/stretchr/testify/assert"
@@ -77,7 +79,7 @@ func TestExec_Available(t *testing.T) {
 	app.Config.NoColor = true
 
 	mock := &mockRDAPQuerier{
-		err: fmt.Errorf("object does not exist."),
+		err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."},
 	}
 
 	out := captureStdout(func() {
@@ -137,7 +139,7 @@ func TestExec_Limit_StopsEarly(t *testing.T) {
 	app.Config.Limit = 1
 
 	mock := &mockRDAPQuerier{
-		err: fmt.Errorf("object does not exist."),
+		err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."},
 	}
 
 	captureStdout(func() {
@@ -210,7 +212,7 @@ func TestExec_JSONOutput(t *testing.T) {
 	app.Config.OutputFormat = "json-stream"
 
 	mock := &mockRDAPQuerier{
-		err: fmt.Errorf("object does not exist."),
+		err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."},
 	}
 
 	out := captureStdout(func() {
@@ -229,7 +231,7 @@ func TestExec_CSVOutput(t *testing.T) {
 	app.Config.OutputFormat = "csv"
 
 	mock := &mockRDAPQuerier{
-		err: fmt.Errorf("object does not exist."),
+		err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."},
 	}
 
 	out := captureStdout(func() {
@@ -249,7 +251,7 @@ func TestExec_GroupedOutput(t *testing.T) {
 	app.Config.OutputFormat = "grouped"
 
 	mock := &mockRDAPQuerier{
-		err: fmt.Errorf("object does not exist."),
+		err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."},
 	}
 
 	out := captureStdout(func() {
@@ -268,7 +270,7 @@ func TestExec_GroupedByTLDOutput(t *testing.T) {
 	app.Config.OutputFormat = "grouped-tld"
 
 	mock := &mockRDAPQuerier{
-		err: fmt.Errorf("object does not exist."),
+		err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."},
 	}
 
 	out := captureStdout(func() {
@@ -286,7 +288,7 @@ func TestExec_JSONArrayOutput(t *testing.T) {
 	app.Config.OutputFormat = "json-array"
 
 	mock := &mockRDAPQuerier{
-		err: fmt.Errorf("object does not exist."),
+		err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."},
 	}
 
 	out := captureStdout(func() {
@@ -415,7 +417,7 @@ func TestExec_OnlyForSale_AvailableDomainIsNotAMatch(t *testing.T) {
 	app.Config.OutputFormat = "text"
 	app.Config.CheckForSale = true
 	app.Config.OnlyForSale = true
-	mock := &mockRDAPQuerier{err: fmt.Errorf("object does not exist.")}
+	mock := &mockRDAPQuerier{err: &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."}}
 
 	var found bool
 	out := captureStdout(func() {
@@ -515,7 +517,7 @@ type perDomainRDAP struct {
 
 func (m *perDomainRDAP) Do(req *rdap.Request) (*rdap.Response, error) {
 	if m.available[req.Query] {
-		return nil, fmt.Errorf("object does not exist.")
+		return nil, &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."}
 	}
 	return &rdap.Response{Object: &rdap.Domain{}}, nil
 }
@@ -528,6 +530,7 @@ func onlyForSaleLimitApp(limit int) *config.TldxContext {
 	app.Config.CheckForSale = true
 	app.Config.OnlyForSale = true
 	app.Config.ConcurrencyLimit = 1
+	app.Config.DNSConcurrency = 1
 	app.Config.Limit = limit
 	return app
 }
@@ -541,7 +544,12 @@ func TestExec_OnlyForSale_LimitIgnoresAvailableDomains(t *testing.T) {
 		found = domain.Exec(context.Background(), app,
 			[]string{"avail1.com", "avail2.com", "sale1.com", "sale2.com"},
 			resolver.WithRDAPQuerier(mock),
-			resolver.WithTXTLookup(forSaleTXT("v=FORSALE1;fval=USD100")))
+			resolver.WithTXTLookup(func(ctx context.Context, name string) ([]string, error) {
+				if strings.Contains(name, "avail") {
+					return nil, nil
+				}
+				return forSaleTXT("v=FORSALE1;fval=USD100")(ctx, name)
+			}))
 	})
 
 	assert.True(t, found)
@@ -632,4 +640,55 @@ func TestExec_OnlyAvailable_VerboseShowsErrored(t *testing.T) {
 
 	assert.Contains(t, out, "broken.com")
 	assert.Contains(t, out, "unexpected server error")
+}
+
+func TestExec_SaysWhenFailuresAreHidden(t *testing.T) {
+	old := os.Stderr
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	os.Stderr = w
+	defer func() { os.Stderr = old }()
+
+	app := config.NewTldxContext()
+	app.Config.MaxRetries = 0
+	app.Config.OutputFormat = "text"
+	app.Config.OnlyAvailable = true
+	out := captureStdout(func() {
+		domain.Exec(context.Background(), app, []string{"broken.com"},
+			resolver.WithRDAPQuerier(&mockRDAPQuerier{err: fmt.Errorf("unexpected server error")}))
+	})
+	w.Close()
+	stderr, err := io.ReadAll(r)
+	require.NoError(t, err)
+
+	assert.Empty(t, out, "stdout stays clean for pipes")
+	assert.Contains(t, string(stderr), "1 name(s) could not be checked")
+}
+
+func TestExec_CountsReservedAndReportsOutages(t *testing.T) {
+	old := os.Stderr
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	os.Stderr = w
+	defer func() { os.Stderr, output.Stat = old, output.Stats{} }()
+
+	app := config.NewTldxContext()
+	app.Config.MaxRetries = 0
+	app.Config.OutputFormat = "text"
+	names := []string{"example.google"}
+	for i := range 40 {
+		names = append(names, fmt.Sprintf("example%d.com", i))
+	}
+	output.Stat = output.Stats{}
+	out := captureStdout(func() {
+		domain.Exec(context.Background(), app, names,
+			resolver.WithRDAPQuerier(&mockRDAPQuerier{err: errors.New("connection refused")}))
+	})
+	w.Close()
+	stderr, err := io.ReadAll(r)
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "example.google cannot be registered")
+	assert.Equal(t, 1, output.Stat.Reserved)
+	assert.Contains(t, string(stderr), "Verisign is not responding to RDAP lookups")
 }

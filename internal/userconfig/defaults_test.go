@@ -404,3 +404,15 @@ func withFakeUserConfigDir(t *testing.T) string {
 	t.Setenv("XDG_CONFIG_HOME", tmp)
 	return tmp
 }
+
+func TestDefaults_Verify(t *testing.T) {
+	cfg := &config.TldxConfigOptions{}
+	userconfig.Defaults{Verify: true}.ApplyTo(cfg, func(flag string) bool { return flag == "verify" })
+	if cfg.Verify {
+		t.Error("the flag must win over the config file")
+	}
+	userconfig.Defaults{Verify: true}.ApplyTo(cfg, nil)
+	if !cfg.Verify {
+		t.Error("the configured default was not applied")
+	}
+}

@@ -21,7 +21,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.26"
+          go-version: "1.27"
 
       - name: Install dependencies
         run: go mod tidy
@@ -30,7 +30,17 @@ jobs:
         run: go build -v ./...
 
       - name: Run tests
-        run: go test ./... -v -coverprofile=coverage.out -covermode=atomic
+        run: go test ./... -race -v -coverprofile=coverage.out -covermode=atomic
+
+      - name: Speed check
+        run: make bench BENCH_REPORT="$RUNNER_TEMP/bench.md"
+
+      - name: Show speed results
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/bench.md" ]; then
+            { echo "## Simulated speed"; cat "$RUNNER_TEMP/bench.md"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5

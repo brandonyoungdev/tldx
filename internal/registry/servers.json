@@ -1,0 +1,6400 @@
+{
+ "published": "2026-12-02T20:00:03Z",
+ "rdap": {
+  "http://rdap.cctld.kg/": [
+   "kg"
+  ],
+  "http://rdap.nic.mg/": [
+   "mg"
+  ],
+  "https://ccrdap.twnic.tw/taiwan/": [
+   "xn--kpry57d"
+  ],
+  "https://ccrdap.twnic.tw/tw/": [
+   "tw"
+  ],
+  "https://keetmans.omadhina.co.na/": [
+   "na"
+  ],
+  "https://nic.samsung/rdap/": [
+   "samsung",
+   "xn--cg4bki"
+  ],
+  "https://pubapi.registry.google/rdap/": [
+   "ads",
+   "android",
+   "app",
+   "boo",
+   "cal",
+   "channel",
+   "chrome",
+   "dad",
+   "day",
+   "dclk",
+   "dev",
+   "docs",
+   "drive",
+   "eat",
+   "esq",
+   "fly",
+   "foo",
+   "gbiz",
+   "gle",
+   "gmail",
+   "goog",
+   "google",
+   "guge",
+   "hangout",
+   "here",
+   "how",
+   "ing",
+   "map",
+   "meet",
+   "meme",
+   "mov",
+   "new",
+   "nexus",
+   "page",
+   "phd",
+   "play",
+   "prod",
+   "prof",
+   "rsvp",
+   "search",
+   "soy",
+   "xn--flw351e",
+   "xn--q9jyb4c",
+   "xn--qcka1pmc",
+   "youtube",
+   "zip"
+  ],
+  "https://rdap-merck.dns.business/rdap/": [
+   "merck"
+  ],
+  "https://rdap.aliregistry.cn/rdap/": [
+   "alibaba"
+  ],
+  "https://rdap.bhregistry.bh/rdap/": [
+   "bh",
+   "xn--mgbcpq6gpa1a"
+  ],
+  "https://rdap.blog.fury.ca/rdap/": [
+   "blog"
+  ],
+  "https://rdap.ca.fury.ca/rdap/": [
+   "ca"
+  ],
+  "https://rdap.cctld.au/rdap/": [
+   "au"
+  ],
+  "https://rdap.cctld.uz/": [
+   "uz"
+  ],
+  "https://rdap.centralnic.com/allfinanz/": [
+   "allfinanz"
+  ],
+  "https://rdap.centralnic.com/art/": [
+   "art"
+  ],
+  "https://rdap.centralnic.com/audio/": [
+   "audio"
+  ],
+  "https://rdap.centralnic.com/auto/": [
+   "auto"
+  ],
+  "https://rdap.centralnic.com/autos/": [
+   "autos"
+  ],
+  "https://rdap.centralnic.com/baby/": [
+   "baby"
+  ],
+  "https://rdap.centralnic.com/beauty/": [
+   "beauty"
+  ],
+  "https://rdap.centralnic.com/best/": [
+   "best"
+  ],
+  "https://rdap.centralnic.com/bmw/": [
+   "bmw"
+  ],
+  "https://rdap.centralnic.com/boats/": [
+   "boats"
+  ],
+  "https://rdap.centralnic.com/bond/": [
+   "bond"
+  ],
+  "https://rdap.centralnic.com/box/": [
+   "box"
+  ],
+  "https://rdap.centralnic.com/build/": [
+   "build"
+  ],
+  "https://rdap.centralnic.com/cam/": [
+   "cam"
+  ],
+  "https://rdap.centralnic.com/car/": [
+   "car"
+  ],
+  "https://rdap.centralnic.com/cars/": [
+   "cars"
+  ],
+  "https://rdap.centralnic.com/case/": [
+   "case"
+  ],
+  "https://rdap.centralnic.com/ceo/": [
+   "ceo"
+  ],
+  "https://rdap.centralnic.com/cfd/": [
+   "cfd"
+  ],
+  "https://rdap.centralnic.com/christmas/": [
+   "christmas"
+  ],
+  "https://rdap.centralnic.com/college/": [
+   "college"
+  ],
+  "https://rdap.centralnic.com/cyou/": [
+   "cyou"
+  ],
+  "https://rdap.centralnic.com/dealer/": [
+   "dealer"
+  ],
+  "https://rdap.centralnic.com/deloitte/": [
+   "deloitte"
+  ],
+  "https://rdap.centralnic.com/dhl/": [
+   "dhl"
+  ],
+  "https://rdap.centralnic.com/diet/": [
+   "diet"
+  ],
+  "https://rdap.centralnic.com/dvag/": [
+   "dvag"
+  ],
+  "https://rdap.centralnic.com/fans/": [
+   "fans"
+  ],
+  "https://rdap.centralnic.com/flowers/": [
+   "flowers"
+  ],
+  "https://rdap.centralnic.com/fm/": [
+   "fm"
+  ],
+  "https://rdap.centralnic.com/fo/": [
+   "fo"
+  ],
+  "https://rdap.centralnic.com/fresenius/": [
+   "fresenius"
+  ],
+  "https://rdap.centralnic.com/frl/": [
+   "frl"
+  ],
+  "https://rdap.centralnic.com/game/": [
+   "game"
+  ],
+  "https://rdap.centralnic.com/gd/": [
+   "gd"
+  ],
+  "https://rdap.centralnic.com/gent/": [
+   "gent"
+  ],
+  "https://rdap.centralnic.com/guitars/": [
+   "guitars"
+  ],
+  "https://rdap.centralnic.com/hair/": [
+   "hair"
+  ],
+  "https://rdap.centralnic.com/help/": [
+   "help"
+  ],
+  "https://rdap.centralnic.com/homes/": [
+   "homes"
+  ],
+  "https://rdap.centralnic.com/hosting/": [
+   "hosting"
+  ],
+  "https://rdap.centralnic.com/icu/": [
+   "icu"
+  ],
+  "https://rdap.centralnic.com/inc/": [
+   "inc"
+  ],
+  "https://rdap.centralnic.com/kpn/": [
+   "kpn"
+  ],
+  "https://rdap.centralnic.com/kred/": [
+   "kred"
+  ],
+  "https://rdap.centralnic.com/lat/": [
+   "lat"
+  ],
+  "https://rdap.centralnic.com/lidl/": [
+   "lidl"
+  ],
+  "https://rdap.centralnic.com/llp/": [
+   "llp"
+  ],
+  "https://rdap.centralnic.com/lol/": [
+   "lol"
+  ],
+  "https://rdap.centralnic.com/london/": [
+   "london"
+  ],
+  "https://rdap.centralnic.com/lpl/": [
+   "lpl"
+  ],
+  "https://rdap.centralnic.com/lplfinancial/": [
+   "lplfinancial"
+  ],
+  "https://rdap.centralnic.com/luxury/": [
+   "luxury"
+  ],
+  "https://rdap.centralnic.com/makeup/": [
+   "makeup"
+  ],
+  "https://rdap.centralnic.com/mini/": [
+   "mini"
+  ],
+  "https://rdap.centralnic.com/mom/": [
+   "mom"
+  ],
+  "https://rdap.centralnic.com/monster/": [
+   "monster"
+  ],
+  "https://rdap.centralnic.com/motorcycles/": [
+   "motorcycles"
+  ],
+  "https://rdap.centralnic.com/nokia/": [
+   "nokia"
+  ],
+  "https://rdap.centralnic.com/ooo/": [
+   "ooo"
+  ],
+  "https://rdap.centralnic.com/pics/": [
+   "pics"
+  ],
+  "https://rdap.centralnic.com/pohl/": [
+   "pohl"
+  ],
+  "https://rdap.centralnic.com/protection/": [
+   "protection"
+  ],
+  "https://rdap.centralnic.com/qpon/": [
+   "qpon"
+  ],
+  "https://rdap.centralnic.com/quest/": [
+   "quest"
+  ],
+  "https://rdap.centralnic.com/radio/": [
+   "radio"
+  ],
+  "https://rdap.centralnic.com/reit/": [
+   "reit"
+  ],
+  "https://rdap.centralnic.com/rent/": [
+   "rent"
+  ],
+  "https://rdap.centralnic.com/ruhr/": [
+   "ruhr"
+  ],
+  "https://rdap.centralnic.com/saarland/": [
+   "saarland"
+  ],
+  "https://rdap.centralnic.com/sbs/": [
+   "sbs"
+  ],
+  "https://rdap.centralnic.com/schwarz/": [
+   "schwarz"
+  ],
+  "https://rdap.centralnic.com/security/": [
+   "security"
+  ],
+  "https://rdap.centralnic.com/sfr/": [
+   "sfr"
+  ],
+  "https://rdap.centralnic.com/skin/": [
+   "skin"
+  ],
+  "https://rdap.centralnic.com/smart/": [
+   "smart"
+  ],
+  "https://rdap.centralnic.com/stc/": [
+   "stc"
+  ],
+  "https://rdap.centralnic.com/stcgroup/": [
+   "stcgroup"
+  ],
+  "https://rdap.centralnic.com/storage/": [
+   "storage"
+  ],
+  "https://rdap.centralnic.com/theatre/": [
+   "theatre"
+  ],
+  "https://rdap.centralnic.com/tickets/": [
+   "tickets"
+  ],
+  "https://rdap.centralnic.com/tui/": [
+   "tui"
+  ],
+  "https://rdap.centralnic.com/vg/": [
+   "vg"
+  ],
+  "https://rdap.centralnic.com/viva/": [
+   "viva"
+  ],
+  "https://rdap.centralnic.com/wme/": [
+   "wme"
+  ],
+  "https://rdap.centralnic.com/xn--4gbrim/": [
+   "xn--4gbrim"
+  ],
+  "https://rdap.centralnic.com/xn--vermgensberater-ctb/": [
+   "xn--vermgensberater-ctb"
+  ],
+  "https://rdap.centralnic.com/xn--vermgensberatung-pwb/": [
+   "xn--vermgensberatung-pwb"
+  ],
+  "https://rdap.centralnic.com/xyz/": [
+   "xyz"
+  ],
+  "https://rdap.centralnic.com/yachts/": [
+   "yachts"
+  ],
+  "https://rdap.centralnic.com/zuerich/": [
+   "zuerich"
+  ],
+  "https://rdap.centralnicregistry.com/jnj/": [
+   "jnj"
+  ],
+  "https://rdap.crown.fury.ca/rdap/": [
+   "crown"
+  ],
+  "https://rdap.dns.pl/": [
+   "pl"
+  ],
+  "https://rdap.eco.fury.ca/rdap/": [
+   "eco"
+  ],
+  "https://rdap.fi/rdap/rdap/": [
+   "fi"
+  ],
+  "https://rdap.flexireg.net/": [
+   "moscow",
+   "xn--80adxhks"
+  ],
+  "https://rdap.gmoregistry.net/rdap/": [
+   "bridgestone",
+   "brother",
+   "canon",
+   "datsun",
+   "dnp",
+   "epson",
+   "firestone",
+   "fujitsu",
+   "ggee",
+   "gmo",
+   "goldpoint",
+   "hisamitsu",
+   "hitachi",
+   "honda",
+   "hyundai",
+   "infiniti",
+   "jcb",
+   "kddi",
+   "kia",
+   "komatsu",
+   "kyoto",
+   "lexus",
+   "lotte",
+   "mitsubishi",
+   "nagoya",
+   "nec",
+   "nhk",
+   "nico",
+   "nissan",
+   "okinawa",
+   "otsuka",
+   "panasonic",
+   "playstation",
+   "ricoh",
+   "ryukyu",
+   "sharp",
+   "shop",
+   "softbank",
+   "sony",
+   "suzuki",
+   "tokyo",
+   "toray",
+   "toshiba",
+   "toyota",
+   "yodobashi",
+   "yokohama"
+  ],
+  "https://rdap.gtlds.nic.br/": [
+   "bom",
+   "final",
+   "globo",
+   "rio",
+   "uol"
+  ],
+  "https://rdap.hostmaster.ua/": [
+   "ua"
+  ],
+  "https://rdap.iana.org/": [
+   "int"
+  ],
+  "https://rdap.identitydigital.services/rdap/": [
+   "abb",
+   "abbott",
+   "abc",
+   "academy",
+   "accenture",
+   "accountants",
+   "actor",
+   "aeg",
+   "aero",
+   "agakhan",
+   "agency",
+   "ai",
+   "airbus",
+   "airforce",
+   "akdn",
+   "alipay",
+   "allstate",
+   "aol",
+   "apartments",
+   "archi",
+   "army",
+   "arte",
+   "asda",
+   "asia",
+   "associates",
+   "attorney",
+   "auction",
+   "audi",
+   "band",
+   "barclaycard",
+   "barclays",
+   "barefoot",
+   "bargains",
+   "bbt",
+   "bcg",
+   "beats",
+   "bestbuy",
+   "bet",
+   "bike",
+   "bingo",
+   "bio",
+   "black",
+   "bloomberg",
+   "blue",
+   "bm",
+   "bms",
+   "bnpparibas",
+   "boehringer",
+   "bofa",
+   "bosch",
+   "boutique",
+   "bradesco",
+   "broker",
+   "builders",
+   "business",
+   "cab",
+   "cafe",
+   "camera",
+   "camp",
+   "capital",
+   "cards",
+   "care",
+   "careers",
+   "cash",
+   "casino",
+   "catering",
+   "center",
+   "cern",
+   "cfa",
+   "chanel",
+   "chat",
+   "cheap",
+   "church",
+   "cipriani",
+   "circle",
+   "citadel",
+   "city",
+   "claims",
+   "cleaning",
+   "clinic",
+   "clinique",
+   "clothing",
+   "clubmed",
+   "coach",
+   "codes",
+   "coffee",
+   "community",
+   "company",
+   "computer",
+   "condos",
+   "construction",
+   "consulting",
+   "contact",
+   "contractors",
+   "cool",
+   "coupon",
+   "coupons",
+   "credit",
+   "creditcard",
+   "crs",
+   "cruise",
+   "cruises",
+   "dance",
+   "dating",
+   "deals",
+   "degree",
+   "delivery",
+   "delta",
+   "democrat",
+   "dental",
+   "dentist",
+   "diamonds",
+   "digital",
+   "direct",
+   "directory",
+   "discount",
+   "discover",
+   "doctor",
+   "dog",
+   "domains",
+   "edeka",
+   "education",
+   "email",
+   "emerck",
+   "energy",
+   "engineer",
+   "engineering",
+   "enterprises",
+   "equipment",
+   "ericsson",
+   "estate",
+   "events",
+   "exchange",
+   "expert",
+   "exposed",
+   "express",
+   "extraspace",
+   "fage",
+   "fail",
+   "family",
+   "fan",
+   "farm",
+   "fedex",
+   "ferrari",
+   "fidelity",
+   "fido",
+   "finance",
+   "financial",
+   "fish",
+   "fitness",
+   "flights",
+   "florist",
+   "football",
+   "forex",
+   "forsale",
+   "frogans",
+   "fund",
+   "furniture",
+   "futbol",
+   "fyi",
+   "gallery",
+   "gallo",
+   "gallup",
+   "games",
+   "genting",
+   "gifts",
+   "glass",
+   "global",
+   "gmbh",
+   "gold",
+   "golf",
+   "goodyear",
+   "got",
+   "graphics",
+   "gratis",
+   "green",
+   "gripe",
+   "group",
+   "guide",
+   "guru",
+   "haus",
+   "hdfc",
+   "hdfcbank",
+   "healthcare",
+   "hermes",
+   "hkt",
+   "hockey",
+   "holdings",
+   "holiday",
+   "homedepot",
+   "hospital",
+   "house",
+   "hughes",
+   "ice",
+   "imamat",
+   "immo",
+   "immobilien",
+   "industries",
+   "info",
+   "institute",
+   "insure",
+   "international",
+   "investments",
+   "irish",
+   "ismaili",
+   "ist",
+   "istanbul",
+   "itv",
+   "jaguar",
+   "java",
+   "jeep",
+   "jetzt",
+   "jewelry",
+   "jio",
+   "jll",
+   "jot",
+   "juegos",
+   "kaufen",
+   "kerryhotels",
+   "kerryproperties",
+   "kids",
+   "kim",
+   "kitchen",
+   "kosher",
+   "kuokgroup",
+   "lamborghini",
+   "lamer",
+   "land",
+   "landrover",
+   "lasalle",
+   "lawyer",
+   "lds",
+   "lease",
+   "lefrak",
+   "legal",
+   "lego",
+   "lgbt",
+   "life",
+   "lighting",
+   "limited",
+   "limo",
+   "live",
+   "llc",
+   "loans",
+   "lotto",
+   "ltd",
+   "ltda",
+   "lundbeck",
+   "maif",
+   "maison",
+   "management",
+   "market",
+   "marketing",
+   "markets",
+   "marriott",
+   "mba",
+   "mckinsey",
+   "media",
+   "memorial",
+   "mit",
+   "mobi",
+   "moda",
+   "money",
+   "mormon",
+   "mortgage",
+   "movie",
+   "mu",
+   "nab",
+   "navy",
+   "network",
+   "news",
+   "next",
+   "nextdirect",
+   "nikon",
+   "ninja",
+   "nissay",
+   "nowtv",
+   "nra",
+   "obi",
+   "onl",
+   "oracle",
+   "orange",
+   "organic",
+   "origins",
+   "partners",
+   "parts",
+   "pccw",
+   "pet",
+   "photography",
+   "photos",
+   "pictet",
+   "pictures",
+   "pink",
+   "pizza",
+   "place",
+   "plumbing",
+   "plus",
+   "pnc",
+   "poker",
+   "post",
+   "pr",
+   "pro",
+   "productions",
+   "progressive",
+   "promo",
+   "properties",
+   "pub",
+   "pwc",
+   "recipes",
+   "red",
+   "redumbrella",
+   "rehab",
+   "reise",
+   "reisen",
+   "reliance",
+   "rentals",
+   "repair",
+   "report",
+   "republican",
+   "restaurant",
+   "reviews",
+   "rexroth",
+   "rich",
+   "richardli",
+   "ril",
+   "rip",
+   "rocks",
+   "rogers",
+   "run",
+   "rwe",
+   "safety",
+   "sale",
+   "salon",
+   "sanofi",
+   "sarl",
+   "saxo",
+   "sbi",
+   "sc",
+   "scholarships",
+   "school",
+   "schule",
+   "sener",
+   "services",
+   "sew",
+   "shangrila",
+   "shiksha",
+   "shoes",
+   "shopping",
+   "show",
+   "singles",
+   "ski",
+   "soccer",
+   "social",
+   "software",
+   "solar",
+   "solutions",
+   "song",
+   "spa",
+   "srl",
+   "stada",
+   "star",
+   "statebank",
+   "stockholm",
+   "studio",
+   "style",
+   "supplies",
+   "supply",
+   "support",
+   "surgery",
+   "systems",
+   "taobao",
+   "tatamotors",
+   "tax",
+   "taxi",
+   "team",
+   "technology",
+   "temasek",
+   "tennis",
+   "thd",
+   "theater",
+   "tiaa",
+   "tienda",
+   "tips",
+   "tires",
+   "tmall",
+   "today",
+   "tools",
+   "tours",
+   "town",
+   "toys",
+   "trading",
+   "training",
+   "travel",
+   "travelers",
+   "travelersinsurance",
+   "trv",
+   "tvs",
+   "ubank",
+   "ubs",
+   "university",
+   "ups",
+   "vacations",
+   "vanguard",
+   "vegas",
+   "ventures",
+   "vet",
+   "viajes",
+   "video",
+   "vig",
+   "viking",
+   "villas",
+   "vin",
+   "visa",
+   "vision",
+   "volvo",
+   "vote",
+   "voto",
+   "voyage",
+   "watch",
+   "watches",
+   "weber",
+   "weir",
+   "wine",
+   "works",
+   "world",
+   "wtf",
+   "xin",
+   "xn--1ck2e1b",
+   "xn--5su34j936bgsg",
+   "xn--5tzm5g",
+   "xn--6frz82g",
+   "xn--b4w605ferd",
+   "xn--bck1b9a5dre4c",
+   "xn--cck2b3b",
+   "xn--czrs0t",
+   "xn--eckvdtc9d",
+   "xn--fct429k",
+   "xn--fjq720a",
+   "xn--fzys8d69uvgm",
+   "xn--gckr3f0f",
+   "xn--gk3at1e",
+   "xn--jvr189m",
+   "xn--rovu88b",
+   "xn--unup4y",
+   "xn--vhquv",
+   "xn--w4r85el8fhu5dnra",
+   "xn--w4rs40l",
+   "yahoo",
+   "zara",
+   "zero",
+   "zone"
+  ],
+  "https://rdap.isnic.is/rdap/": [
+   "is"
+  ],
+  "https://rdap.kenic.or.ke/": [
+   "ke"
+  ],
+  "https://rdap.kiwi.fury.ca/rdap/": [
+   "kiwi"
+  ],
+  "https://rdap.lbdr.org.lb/": [
+   "lb"
+  ],
+  "https://rdap.mls.fury.ca/rdap/": [
+   "mls"
+  ],
+  "https://rdap.mobile-registry.com/rdap/": [
+   "blockbuster",
+   "data",
+   "dish",
+   "dot",
+   "dtv",
+   "dvr",
+   "latino",
+   "mobile",
+   "ollo",
+   "ott",
+   "phone",
+   "sling"
+  ],
+  "https://rdap.ngtld.cn/": [
+   "sina",
+   "weibo",
+   "xn--55qw42g",
+   "xn--55qx5d",
+   "xn--9krt00a",
+   "xn--io0a7i",
+   "xn--zfr164b"
+  ],
+  "https://rdap.nic.aaa/": [
+   "aaa"
+  ],
+  "https://rdap.nic.aarp/": [
+   "aarp"
+  ],
+  "https://rdap.nic.able/": [
+   "able"
+  ],
+  "https://rdap.nic.abogado/": [
+   "abogado"
+  ],
+  "https://rdap.nic.abudhabi/": [
+   "abudhabi"
+  ],
+  "https://rdap.nic.accountant/": [
+   "accountant"
+  ],
+  "https://rdap.nic.aco/": [
+   "aco"
+  ],
+  "https://rdap.nic.ad/": [
+   "ad"
+  ],
+  "https://rdap.nic.adult/": [
+   "adult"
+  ],
+  "https://rdap.nic.aetna/": [
+   "aetna"
+  ],
+  "https://rdap.nic.afl/": [
+   "afl"
+  ],
+  "https://rdap.nic.africa/rdap/": [
+   "africa"
+  ],
+  "https://rdap.nic.aig/": [
+   "aig"
+  ],
+  "https://rdap.nic.airtel/": [
+   "airtel"
+  ],
+  "https://rdap.nic.ally/": [
+   "ally"
+  ],
+  "https://rdap.nic.alsace/": [
+   "alsace"
+  ],
+  "https://rdap.nic.alstom/": [
+   "alstom"
+  ],
+  "https://rdap.nic.americanexpress/": [
+   "americanexpress"
+  ],
+  "https://rdap.nic.americanfamily/": [
+   "americanfamily"
+  ],
+  "https://rdap.nic.amex/": [
+   "amex"
+  ],
+  "https://rdap.nic.amfam/": [
+   "amfam"
+  ],
+  "https://rdap.nic.amica/": [
+   "amica"
+  ],
+  "https://rdap.nic.amsterdam/": [
+   "amsterdam"
+  ],
+  "https://rdap.nic.analytics/": [
+   "analytics"
+  ],
+  "https://rdap.nic.anz/": [
+   "anz"
+  ],
+  "https://rdap.nic.apple/": [
+   "apple"
+  ],
+  "https://rdap.nic.aquarelle/": [
+   "aquarelle"
+  ],
+  "https://rdap.nic.ar/": [
+   "ar"
+  ],
+  "https://rdap.nic.arab/": [
+   "arab"
+  ],
+  "https://rdap.nic.aramco/": [
+   "aramco"
+  ],
+  "https://rdap.nic.as/": [
+   "as"
+  ],
+  "https://rdap.nic.athleta/": [
+   "athleta"
+  ],
+  "https://rdap.nic.auspost/": [
+   "auspost"
+  ],
+  "https://rdap.nic.axa/": [
+   "axa"
+  ],
+  "https://rdap.nic.banamex/": [
+   "banamex"
+  ],
+  "https://rdap.nic.bank/": [
+   "bank"
+  ],
+  "https://rdap.nic.barcelona/": [
+   "barcelona"
+  ],
+  "https://rdap.nic.baseball/": [
+   "baseball"
+  ],
+  "https://rdap.nic.basketball/": [
+   "basketball"
+  ],
+  "https://rdap.nic.bauhaus/": [
+   "bauhaus"
+  ],
+  "https://rdap.nic.bayern/": [
+   "bayern"
+  ],
+  "https://rdap.nic.bcn/": [
+   "bcn"
+  ],
+  "https://rdap.nic.beer/": [
+   "beer"
+  ],
+  "https://rdap.nic.berlin/v1/": [
+   "berlin"
+  ],
+  "https://rdap.nic.bharti/": [
+   "bharti"
+  ],
+  "https://rdap.nic.bible/": [
+   "bible"
+  ],
+  "https://rdap.nic.bid/": [
+   "bid"
+  ],
+  "https://rdap.nic.biz/": [
+   "biz"
+  ],
+  "https://rdap.nic.blackfriday/": [
+   "blackfriday"
+  ],
+  "https://rdap.nic.booking/": [
+   "booking"
+  ],
+  "https://rdap.nic.bostik/": [
+   "bostik"
+  ],
+  "https://rdap.nic.boston/": [
+   "boston"
+  ],
+  "https://rdap.nic.brussels/": [
+   "brussels"
+  ],
+  "https://rdap.nic.buzz/": [
+   "buzz"
+  ],
+  "https://rdap.nic.bzh/": [
+   "bzh"
+  ],
+  "https://rdap.nic.calvinklein/": [
+   "calvinklein"
+  ],
+  "https://rdap.nic.capetown/rdap/": [
+   "capetown"
+  ],
+  "https://rdap.nic.capitalone/": [
+   "capitalone"
+  ],
+  "https://rdap.nic.caravan/": [
+   "caravan"
+  ],
+  "https://rdap.nic.casa/": [
+   "casa"
+  ],
+  "https://rdap.nic.cat/": [
+   "cat"
+  ],
+  "https://rdap.nic.catholic/": [
+   "catholic"
+  ],
+  "https://rdap.nic.cba/": [
+   "cba"
+  ],
+  "https://rdap.nic.cbn/": [
+   "cbn"
+  ],
+  "https://rdap.nic.cbre/": [
+   "cbre"
+  ],
+  "https://rdap.nic.chase/": [
+   "chase"
+  ],
+  "https://rdap.nic.chintai/": [
+   "chintai"
+  ],
+  "https://rdap.nic.cisco/": [
+   "cisco"
+  ],
+  "https://rdap.nic.citi/": [
+   "citi"
+  ],
+  "https://rdap.nic.club/": [
+   "club"
+  ],
+  "https://rdap.nic.cm/": [
+   "cm"
+  ],
+  "https://rdap.nic.commbank/": [
+   "commbank"
+  ],
+  "https://rdap.nic.compare/": [
+   "compare"
+  ],
+  "https://rdap.nic.cooking/": [
+   "cooking"
+  ],
+  "https://rdap.nic.corsica/": [
+   "corsica"
+  ],
+  "https://rdap.nic.courses/": [
+   "courses"
+  ],
+  "https://rdap.nic.cpa/": [
+   "cpa"
+  ],
+  "https://rdap.nic.cr/": [
+   "cr"
+  ],
+  "https://rdap.nic.cricket/": [
+   "cricket"
+  ],
+  "https://rdap.nic.cuisinella/": [
+   "cuisinella"
+  ],
+  "https://rdap.nic.cv/": [
+   "cv"
+  ],
+  "https://rdap.nic.cx/": [
+   "cx"
+  ],
+  "https://rdap.nic.cz/": [
+   "cz"
+  ],
+  "https://rdap.nic.date/": [
+   "date"
+  ],
+  "https://rdap.nic.dds/": [
+   "dds"
+  ],
+  "https://rdap.nic.dell/": [
+   "dell"
+  ],
+  "https://rdap.nic.design/": [
+   "design"
+  ],
+  "https://rdap.nic.download/": [
+   "download"
+  ],
+  "https://rdap.nic.dubai/": [
+   "dubai"
+  ],
+  "https://rdap.nic.dupont/": [
+   "dupont"
+  ],
+  "https://rdap.nic.durban/rdap/": [
+   "durban"
+  ],
+  "https://rdap.nic.earth/": [
+   "earth"
+  ],
+  "https://rdap.nic.erni/": [
+   "erni"
+  ],
+  "https://rdap.nic.eurovision/": [
+   "eurovision"
+  ],
+  "https://rdap.nic.eus/": [
+   "eus"
+  ],
+  "https://rdap.nic.faith/": [
+   "faith"
+  ],
+  "https://rdap.nic.farmers/": [
+   "farmers"
+  ],
+  "https://rdap.nic.fashion/": [
+   "fashion"
+  ],
+  "https://rdap.nic.ferrero/": [
+   "ferrero"
+  ],
+  "https://rdap.nic.film/": [
+   "film"
+  ],
+  "https://rdap.nic.firmdale/": [
+   "firmdale"
+  ],
+  "https://rdap.nic.fishing/": [
+   "fishing"
+  ],
+  "https://rdap.nic.fit/": [
+   "fit"
+  ],
+  "https://rdap.nic.flickr/": [
+   "flickr"
+  ],
+  "https://rdap.nic.flir/": [
+   "flir"
+  ],
+  "https://rdap.nic.ford/": [
+   "ford"
+  ],
+  "https://rdap.nic.fox/": [
+   "fox"
+  ],
+  "https://rdap.nic.fr/": [
+   "fr"
+  ],
+  "https://rdap.nic.frontier/": [
+   "frontier"
+  ],
+  "https://rdap.nic.ftr/": [
+   "ftr"
+  ],
+  "https://rdap.nic.gal/": [
+   "gal"
+  ],
+  "https://rdap.nic.gap/": [
+   "gap"
+  ],
+  "https://rdap.nic.garden/": [
+   "garden"
+  ],
+  "https://rdap.nic.gay/": [
+   "gay"
+  ],
+  "https://rdap.nic.gdn/": [
+   "gdn"
+  ],
+  "https://rdap.nic.gea/": [
+   "gea"
+  ],
+  "https://rdap.nic.george/": [
+   "george"
+  ],
+  "https://rdap.nic.gf/": [
+   "gf"
+  ],
+  "https://rdap.nic.gmx/": [
+   "gmx"
+  ],
+  "https://rdap.nic.godaddy/": [
+   "godaddy"
+  ],
+  "https://rdap.nic.gov/rdap/": [
+   "gov"
+  ],
+  "https://rdap.nic.grainger/": [
+   "grainger"
+  ],
+  "https://rdap.nic.grocery/": [
+   "grocery"
+  ],
+  "https://rdap.nic.gs/": [
+   "gs"
+  ],
+  "https://rdap.nic.hamburg/v1/": [
+   "hamburg"
+  ],
+  "https://rdap.nic.hbo/": [
+   "hbo"
+  ],
+  "https://rdap.nic.health/": [
+   "health"
+  ],
+  "https://rdap.nic.hn/": [
+   "hn"
+  ],
+  "https://rdap.nic.homegoods/": [
+   "homegoods"
+  ],
+  "https://rdap.nic.homesense/": [
+   "homesense"
+  ],
+  "https://rdap.nic.horse/": [
+   "horse"
+  ],
+  "https://rdap.nic.hotels/": [
+   "hotels"
+  ],
+  "https://rdap.nic.hsbc/": [
+   "hsbc"
+  ],
+  "https://rdap.nic.ht/": [
+   "ht"
+  ],
+  "https://rdap.nic.hyatt/": [
+   "hyatt"
+  ],
+  "https://rdap.nic.ibm/": [
+   "ibm"
+  ],
+  "https://rdap.nic.ifm/": [
+   "ifm"
+  ],
+  "https://rdap.nic.ikano/v1/": [
+   "ikano"
+  ],
+  "https://rdap.nic.ink/": [
+   "ink"
+  ],
+  "https://rdap.nic.insurance/": [
+   "insurance"
+  ],
+  "https://rdap.nic.intuit/": [
+   "intuit"
+  ],
+  "https://rdap.nic.ipiranga/": [
+   "ipiranga"
+  ],
+  "https://rdap.nic.itau/": [
+   "itau"
+  ],
+  "https://rdap.nic.jmp/": [
+   "jmp"
+  ],
+  "https://rdap.nic.joburg/rdap/": [
+   "joburg"
+  ],
+  "https://rdap.nic.jpmorgan/": [
+   "jpmorgan"
+  ],
+  "https://rdap.nic.jprs/rdap/": [
+   "jprs"
+  ],
+  "https://rdap.nic.kpmg/": [
+   "kpmg"
+  ],
+  "https://rdap.nic.krd/": [
+   "krd"
+  ],
+  "https://rdap.nic.lacaixa/": [
+   "lacaixa"
+  ],
+  "https://rdap.nic.lanxess/": [
+   "lanxess"
+  ],
+  "https://rdap.nic.latrobe/": [
+   "latrobe"
+  ],
+  "https://rdap.nic.law/": [
+   "law"
+  ],
+  "https://rdap.nic.leclerc/": [
+   "leclerc"
+  ],
+  "https://rdap.nic.lifeinsurance/": [
+   "lifeinsurance"
+  ],
+  "https://rdap.nic.lilly/": [
+   "lilly"
+  ],
+  "https://rdap.nic.lincoln/": [
+   "lincoln"
+  ],
+  "https://rdap.nic.loan/": [
+   "loan"
+  ],
+  "https://rdap.nic.locker/rdap/": [
+   "locker"
+  ],
+  "https://rdap.nic.luxe/": [
+   "luxe"
+  ],
+  "https://rdap.nic.ly/": [
+   "ly"
+  ],
+  "https://rdap.nic.madrid/": [
+   "madrid"
+  ],
+  "https://rdap.nic.man/": [
+   "man"
+  ],
+  "https://rdap.nic.mango/": [
+   "mango"
+  ],
+  "https://rdap.nic.marshalls/": [
+   "marshalls"
+  ],
+  "https://rdap.nic.mattel/": [
+   "mattel"
+  ],
+  "https://rdap.nic.melbourne/": [
+   "melbourne"
+  ],
+  "https://rdap.nic.men/": [
+   "men"
+  ],
+  "https://rdap.nic.menu/": [
+   "menu"
+  ],
+  "https://rdap.nic.merckmsd/": [
+   "merckmsd"
+  ],
+  "https://rdap.nic.miami/": [
+   "miami"
+  ],
+  "https://rdap.nic.mint/": [
+   "mint"
+  ],
+  "https://rdap.nic.ml/": [
+   "ml"
+  ],
+  "https://rdap.nic.mlb/": [
+   "mlb"
+  ],
+  "https://rdap.nic.mma/": [
+   "mma"
+  ],
+  "https://rdap.nic.moe/": [
+   "moe"
+  ],
+  "https://rdap.nic.monash/": [
+   "monash"
+  ],
+  "https://rdap.nic.moto/": [
+   "moto"
+  ],
+  "https://rdap.nic.mq/": [
+   "mq"
+  ],
+  "https://rdap.nic.ms/": [
+   "ms"
+  ],
+  "https://rdap.nic.msd/": [
+   "msd"
+  ],
+  "https://rdap.nic.museum/": [
+   "museum"
+  ],
+  "https://rdap.nic.nba/": [
+   "nba"
+  ],
+  "https://rdap.nic.net.ng/": [
+   "ng"
+  ],
+  "https://rdap.nic.netbank/": [
+   "netbank"
+  ],
+  "https://rdap.nic.netflix/": [
+   "netflix"
+  ],
+  "https://rdap.nic.neustar/": [
+   "neustar"
+  ],
+  "https://rdap.nic.nf/": [
+   "nf"
+  ],
+  "https://rdap.nic.nfl/": [
+   "nfl"
+  ],
+  "https://rdap.nic.nike/": [
+   "nike"
+  ],
+  "https://rdap.nic.norton/": [
+   "norton"
+  ],
+  "https://rdap.nic.nrw/": [
+   "nrw"
+  ],
+  "https://rdap.nic.ntt/rdap/": [
+   "ntt"
+  ],
+  "https://rdap.nic.nyc/": [
+   "nyc"
+  ],
+  "https://rdap.nic.olayan/": [
+   "olayan"
+  ],
+  "https://rdap.nic.olayangroup/": [
+   "olayangroup"
+  ],
+  "https://rdap.nic.one/": [
+   "one"
+  ],
+  "https://rdap.nic.open/": [
+   "open"
+  ],
+  "https://rdap.nic.or.kr/": [
+   "kr",
+   "xn--3e0b707e"
+  ],
+  "https://rdap.nic.osaka/": [
+   "osaka"
+  ],
+  "https://rdap.nic.ovh/": [
+   "ovh"
+  ],
+  "https://rdap.nic.paris/": [
+   "paris"
+  ],
+  "https://rdap.nic.party/": [
+   "party"
+  ],
+  "https://rdap.nic.pfizer/": [
+   "pfizer"
+  ],
+  "https://rdap.nic.pg/": [
+   "pg"
+  ],
+  "https://rdap.nic.philips/": [
+   "philips"
+  ],
+  "https://rdap.nic.photo/": [
+   "photo"
+  ],
+  "https://rdap.nic.physio/": [
+   "physio"
+  ],
+  "https://rdap.nic.ping/": [
+   "ping"
+  ],
+  "https://rdap.nic.pm/": [
+   "pm"
+  ],
+  "https://rdap.nic.politie/": [
+   "politie"
+  ],
+  "https://rdap.nic.porn/": [
+   "porn"
+  ],
+  "https://rdap.nic.praxi/": [
+   "praxi"
+  ],
+  "https://rdap.nic.pru/": [
+   "pru"
+  ],
+  "https://rdap.nic.prudential/": [
+   "prudential"
+  ],
+  "https://rdap.nic.quebec/": [
+   "quebec"
+  ],
+  "https://rdap.nic.racing/": [
+   "racing"
+  ],
+  "https://rdap.nic.re/": [
+   "re"
+  ],
+  "https://rdap.nic.review/": [
+   "review"
+  ],
+  "https://rdap.nic.rodeo/": [
+   "rodeo"
+  ],
+  "https://rdap.nic.rugby/": [
+   "rugby"
+  ],
+  "https://rdap.nic.sakura/rdap/": [
+   "sakura"
+  ],
+  "https://rdap.nic.samsclub/": [
+   "samsclub"
+  ],
+  "https://rdap.nic.sandvik/": [
+   "sandvik"
+  ],
+  "https://rdap.nic.sandvikcoromant/": [
+   "sandvikcoromant"
+  ],
+  "https://rdap.nic.sap/": [
+   "sap"
+  ],
+  "https://rdap.nic.sas/": [
+   "sas"
+  ],
+  "https://rdap.nic.scb/": [
+   "scb"
+  ],
+  "https://rdap.nic.schaeffler/": [
+   "schaeffler"
+  ],
+  "https://rdap.nic.schmidt/": [
+   "schmidt"
+  ],
+  "https://rdap.nic.science/": [
+   "science"
+  ],
+  "https://rdap.nic.scot/": [
+   "scot"
+  ],
+  "https://rdap.nic.sd/": [
+   "sd"
+  ],
+  "https://rdap.nic.seat/": [
+   "seat"
+  ],
+  "https://rdap.nic.seek/": [
+   "seek"
+  ],
+  "https://rdap.nic.select/": [
+   "select"
+  ],
+  "https://rdap.nic.seven/": [
+   "seven"
+  ],
+  "https://rdap.nic.sex/": [
+   "sex"
+  ],
+  "https://rdap.nic.sn/whois43/": [
+   "sn"
+  ],
+  "https://rdap.nic.sncf/": [
+   "sncf"
+  ],
+  "https://rdap.nic.sport/": [
+   "sport"
+  ],
+  "https://rdap.nic.ss/": [
+   "ss"
+  ],
+  "https://rdap.nic.staples/": [
+   "staples"
+  ],
+  "https://rdap.nic.statefarm/": [
+   "statefarm"
+  ],
+  "https://rdap.nic.stream/": [
+   "stream"
+  ],
+  "https://rdap.nic.study/": [
+   "study"
+  ],
+  "https://rdap.nic.sucks/": [
+   "sucks"
+  ],
+  "https://rdap.nic.surf/": [
+   "surf"
+  ],
+  "https://rdap.nic.swiss/": [
+   "swiss"
+  ],
+  "https://rdap.nic.sydney/": [
+   "sydney"
+  ],
+  "https://rdap.nic.tab/": [
+   "tab"
+  ],
+  "https://rdap.nic.taipei/": [
+   "taipei"
+  ],
+  "https://rdap.nic.target/": [
+   "target"
+  ],
+  "https://rdap.nic.tattoo/": [
+   "tattoo"
+  ],
+  "https://rdap.nic.tdk/": [
+   "tdk"
+  ],
+  "https://rdap.nic.tel/": [
+   "tel"
+  ],
+  "https://rdap.nic.teva/": [
+   "teva"
+  ],
+  "https://rdap.nic.tf/": [
+   "tf"
+  ],
+  "https://rdap.nic.tjmaxx/": [
+   "tjmaxx"
+  ],
+  "https://rdap.nic.tjx/": [
+   "tjx"
+  ],
+  "https://rdap.nic.tkmaxx/": [
+   "tkmaxx"
+  ],
+  "https://rdap.nic.total/": [
+   "total"
+  ],
+  "https://rdap.nic.trade/": [
+   "trade"
+  ],
+  "https://rdap.nic.tube/": [
+   "tube"
+  ],
+  "https://rdap.nic.tv/": [
+   "tv"
+  ],
+  "https://rdap.nic.versicherung/v1/": [
+   "versicherung"
+  ],
+  "https://rdap.nic.vi/": [
+   "vi"
+  ],
+  "https://rdap.nic.vip/": [
+   "vip"
+  ],
+  "https://rdap.nic.vivo/": [
+   "vivo"
+  ],
+  "https://rdap.nic.vlaanderen/": [
+   "vlaanderen"
+  ],
+  "https://rdap.nic.vodka/": [
+   "vodka"
+  ],
+  "https://rdap.nic.voting/": [
+   "voting"
+  ],
+  "https://rdap.nic.walmart/": [
+   "walmart"
+  ],
+  "https://rdap.nic.walter/": [
+   "walter"
+  ],
+  "https://rdap.nic.weather/": [
+   "weather"
+  ],
+  "https://rdap.nic.weatherchannel/": [
+   "weatherchannel"
+  ],
+  "https://rdap.nic.webcam/": [
+   "webcam"
+  ],
+  "https://rdap.nic.wedding/": [
+   "wedding"
+  ],
+  "https://rdap.nic.wf/": [
+   "wf"
+  ],
+  "https://rdap.nic.whoswho/": [
+   "whoswho"
+  ],
+  "https://rdap.nic.wiki/": [
+   "wiki"
+  ],
+  "https://rdap.nic.williamhill/": [
+   "williamhill"
+  ],
+  "https://rdap.nic.win/": [
+   "win"
+  ],
+  "https://rdap.nic.winners/": [
+   "winners"
+  ],
+  "https://rdap.nic.woodside/": [
+   "woodside"
+  ],
+  "https://rdap.nic.work/": [
+   "work"
+  ],
+  "https://rdap.nic.wtc/": [
+   "wtc"
+  ],
+  "https://rdap.nic.xerox/": [
+   "xerox"
+  ],
+  "https://rdap.nic.xn--80aqecdr1a/": [
+   "xn--80aqecdr1a"
+  ],
+  "https://rdap.nic.xn--80asehdb/": [
+   "xn--80asehdb"
+  ],
+  "https://rdap.nic.xn--80aswg/": [
+   "xn--80aswg"
+  ],
+  "https://rdap.nic.xn--g2xx48c/": [
+   "xn--g2xx48c"
+  ],
+  "https://rdap.nic.xn--kcrx77d1x4a/": [
+   "xn--kcrx77d1x4a"
+  ],
+  "https://rdap.nic.xn--mgba3a3ejt/": [
+   "xn--mgba3a3ejt"
+  ],
+  "https://rdap.nic.xn--mgba7c0bbn0a/": [
+   "xn--mgba7c0bbn0a"
+  ],
+  "https://rdap.nic.xn--mgbab2bd/": [
+   "xn--mgbab2bd"
+  ],
+  "https://rdap.nic.xn--mgbca7dzdo/": [
+   "xn--mgbca7dzdo"
+  ],
+  "https://rdap.nic.xn--mgbi4ecexp/": [
+   "xn--mgbi4ecexp"
+  ],
+  "https://rdap.nic.xn--ngbc5azd/": [
+   "xn--ngbc5azd"
+  ],
+  "https://rdap.nic.xn--ngbrx/": [
+   "xn--ngbrx"
+  ],
+  "https://rdap.nic.xn--p1acf/": [
+   "xn--p1acf"
+  ],
+  "https://rdap.nic.xn--tiq49xqyj/": [
+   "xn--tiq49xqyj"
+  ],
+  "https://rdap.nic.xxx/": [
+   "xxx"
+  ],
+  "https://rdap.nic.yandex/rdap/": [
+   "yandex"
+  ],
+  "https://rdap.nic.yoga/": [
+   "yoga"
+  ],
+  "https://rdap.nic.yt/": [
+   "yt"
+  ],
+  "https://rdap.nic.zm/": [
+   "zm"
+  ],
+  "https://rdap.nixiregistry.in/rdap/": [
+   "in"
+  ],
+  "https://rdap.nominet.uk/abbvie/": [
+   "abbvie"
+  ],
+  "https://rdap.nominet.uk/amazon/": [
+   "amazon"
+  ],
+  "https://rdap.nominet.uk/audible/": [
+   "audible"
+  ],
+  "https://rdap.nominet.uk/author/": [
+   "author"
+  ],
+  "https://rdap.nominet.uk/aws/": [
+   "aws"
+  ],
+  "https://rdap.nominet.uk/azure/": [
+   "azure"
+  ],
+  "https://rdap.nominet.uk/bbc/": [
+   "bbc"
+  ],
+  "https://rdap.nominet.uk/bbva/": [
+   "bbva"
+  ],
+  "https://rdap.nominet.uk/bing/": [
+   "bing"
+  ],
+  "https://rdap.nominet.uk/book/": [
+   "book"
+  ],
+  "https://rdap.nominet.uk/bot/": [
+   "bot"
+  ],
+  "https://rdap.nominet.uk/broadway/": [
+   "broadway"
+  ],
+  "https://rdap.nominet.uk/buy/": [
+   "buy"
+  ],
+  "https://rdap.nominet.uk/call/": [
+   "call"
+  ],
+  "https://rdap.nominet.uk/career/": [
+   "career"
+  ],
+  "https://rdap.nominet.uk/cymru/": [
+   "cymru"
+  ],
+  "https://rdap.nominet.uk/deal/": [
+   "deal"
+  ],
+  "https://rdap.nominet.uk/desi/": [
+   "desi"
+  ],
+  "https://rdap.nominet.uk/fairwinds/": [
+   "fairwinds"
+  ],
+  "https://rdap.nominet.uk/fast/": [
+   "fast"
+  ],
+  "https://rdap.nominet.uk/fire/": [
+   "fire"
+  ],
+  "https://rdap.nominet.uk/free/": [
+   "free"
+  ],
+  "https://rdap.nominet.uk/gop/": [
+   "gop"
+  ],
+  "https://rdap.nominet.uk/gucci/": [
+   "gucci"
+  ],
+  "https://rdap.nominet.uk/hot/": [
+   "hot"
+  ],
+  "https://rdap.nominet.uk/hotmail/": [
+   "hotmail"
+  ],
+  "https://rdap.nominet.uk/ieee/": [
+   "ieee"
+  ],
+  "https://rdap.nominet.uk/imdb/": [
+   "imdb"
+  ],
+  "https://rdap.nominet.uk/jobs/": [
+   "jobs"
+  ],
+  "https://rdap.nominet.uk/joy/": [
+   "joy"
+  ],
+  "https://rdap.nominet.uk/kindle/": [
+   "kindle"
+  ],
+  "https://rdap.nominet.uk/like/": [
+   "like"
+  ],
+  "https://rdap.nominet.uk/locus/": [
+   "locus"
+  ],
+  "https://rdap.nominet.uk/med/": [
+   "med"
+  ],
+  "https://rdap.nominet.uk/microsoft/": [
+   "microsoft"
+  ],
+  "https://rdap.nominet.uk/moi/": [
+   "moi"
+  ],
+  "https://rdap.nominet.uk/mtn/": [
+   "mtn"
+  ],
+  "https://rdap.nominet.uk/now/": [
+   "now"
+  ],
+  "https://rdap.nominet.uk/nowruz/": [
+   "nowruz"
+  ],
+  "https://rdap.nominet.uk/office/": [
+   "office"
+  ],
+  "https://rdap.nominet.uk/omega/": [
+   "omega"
+  ],
+  "https://rdap.nominet.uk/pars/": [
+   "pars"
+  ],
+  "https://rdap.nominet.uk/pay/": [
+   "pay"
+  ],
+  "https://rdap.nominet.uk/pharmacy/": [
+   "pharmacy"
+  ],
+  "https://rdap.nominet.uk/pin/": [
+   "pin"
+  ],
+  "https://rdap.nominet.uk/pioneer/": [
+   "pioneer"
+  ],
+  "https://rdap.nominet.uk/pn/": [
+   "pn"
+  ],
+  "https://rdap.nominet.uk/prime/": [
+   "prime"
+  ],
+  "https://rdap.nominet.uk/read/": [
+   "read"
+  ],
+  "https://rdap.nominet.uk/realestate/": [
+   "realestate"
+  ],
+  "https://rdap.nominet.uk/realtor/": [
+   "realtor"
+  ],
+  "https://rdap.nominet.uk/room/": [
+   "room"
+  ],
+  "https://rdap.nominet.uk/safe/": [
+   "safe"
+  ],
+  "https://rdap.nominet.uk/save/": [
+   "save"
+  ],
+  "https://rdap.nominet.uk/secure/": [
+   "secure"
+  ],
+  "https://rdap.nominet.uk/shell/": [
+   "shell"
+  ],
+  "https://rdap.nominet.uk/shia/": [
+   "shia"
+  ],
+  "https://rdap.nominet.uk/silk/": [
+   "silk"
+  ],
+  "https://rdap.nominet.uk/sky/": [
+   "sky"
+  ],
+  "https://rdap.nominet.uk/skype/": [
+   "skype"
+  ],
+  "https://rdap.nominet.uk/smile/": [
+   "smile"
+  ],
+  "https://rdap.nominet.uk/spot/": [
+   "spot"
+  ],
+  "https://rdap.nominet.uk/swatch/": [
+   "swatch"
+  ],
+  "https://rdap.nominet.uk/talk/": [
+   "talk"
+  ],
+  "https://rdap.nominet.uk/tci/": [
+   "tci"
+  ],
+  "https://rdap.nominet.uk/tunes/": [
+   "tunes"
+  ],
+  "https://rdap.nominet.uk/tushu/": [
+   "tushu"
+  ],
+  "https://rdap.nominet.uk/uk/": [
+   "uk"
+  ],
+  "https://rdap.nominet.uk/virgin/": [
+   "virgin"
+  ],
+  "https://rdap.nominet.uk/wales/": [
+   "wales"
+  ],
+  "https://rdap.nominet.uk/wanggou/": [
+   "wanggou"
+  ],
+  "https://rdap.nominet.uk/wed/": [
+   "wed"
+  ],
+  "https://rdap.nominet.uk/windows/": [
+   "windows"
+  ],
+  "https://rdap.nominet.uk/wow/": [
+   "wow"
+  ],
+  "https://rdap.nominet.uk/xbox/": [
+   "xbox"
+  ],
+  "https://rdap.nominet.uk/xn--cckwcxetd/": [
+   "xn--cckwcxetd"
+  ],
+  "https://rdap.nominet.uk/xn--jlq480n2rg/": [
+   "xn--jlq480n2rg"
+  ],
+  "https://rdap.nominet.uk/xn--mgbt3dhd/": [
+   "xn--mgbt3dhd"
+  ],
+  "https://rdap.nominet.uk/yamaxun/": [
+   "yamaxun"
+  ],
+  "https://rdap.nominet.uk/you/": [
+   "you"
+  ],
+  "https://rdap.nominet.uk/zappos/": [
+   "zappos"
+  ],
+  "https://rdap.norid.no/": [
+   "no"
+  ],
+  "https://rdap.pandi.id/rdap/": [
+   "id"
+  ],
+  "https://rdap.publicinterestregistry.org/rdap/": [
+   "charity",
+   "foundation",
+   "gives",
+   "giving",
+   "ngo",
+   "ong",
+   "org",
+   "xn--c1avg",
+   "xn--i1b6b1a6a2e",
+   "xn--nqv7f",
+   "xn--nqv7fs00ema"
+  ],
+  "https://rdap.radix.host/rdap/": [
+   "fun",
+   "host",
+   "online",
+   "press",
+   "pw",
+   "site",
+   "space",
+   "store",
+   "tech",
+   "uno",
+   "website"
+  ],
+  "https://rdap.register.si/": [
+   "si"
+  ],
+  "https://rdap.registro.br/": [
+   "br"
+  ],
+  "https://rdap.registry.bar/rdap/": [
+   "bar",
+   "rest"
+  ],
+  "https://rdap.registry.click/rdap/": [
+   "click",
+   "country",
+   "diy",
+   "feedback",
+   "food",
+   "forum",
+   "hiv",
+   "lifestyle",
+   "living",
+   "observer",
+   "pid",
+   "property",
+   "realty",
+   "sexy",
+   "trust",
+   "vana"
+  ],
+  "https://rdap.registry.cloud/rdap/": [
+   "cloud"
+  ],
+  "https://rdap.registry.coop/rdap/": [
+   "coop",
+   "creditunion"
+  ],
+  "https://rdap.registry.ec/": [
+   "ec"
+  ],
+  "https://rdap.registry.gift/rdap/": [
+   "gift"
+  ],
+  "https://rdap.registry.gy/": [
+   "gy"
+  ],
+  "https://rdap.registry.hiphop/rdap/": [
+   "hiphop"
+  ],
+  "https://rdap.registry.kfh/rdap/": [
+   "kfh",
+   "xn--ngbe9e0a"
+  ],
+  "https://rdap.registry.love/rdap/": [
+   "love"
+  ],
+  "https://rdap.registryservices.music/rdap/": [
+   "music"
+  ],
+  "https://rdap.ricta.org.rw/": [
+   "rw"
+  ],
+  "https://rdap.ryce-rsp.com/rdap/": [
+   "cologne",
+   "koeln",
+   "tirol",
+   "wien"
+  ],
+  "https://rdap.sgnic.sg/rdap/": [
+   "sg"
+  ],
+  "https://rdap.sidn.nl/": [
+   "nl"
+  ],
+  "https://rdap.ta.sgnic.sg/rdap/": [
+   "xn--clchc0ea0b2g2a9gcd"
+  ],
+  "https://rdap.teleinfo.cn/": [
+   "anquan",
+   "shouji",
+   "xn--vuq861b",
+   "yun"
+  ],
+  "https://rdap.teleinfo.cn/xn--3ds443g/": [
+   "xn--3ds443g"
+  ],
+  "https://rdap.teleinfo.cn/xn--fiq228c5hs/": [
+   "xn--fiq228c5hs"
+  ],
+  "https://rdap.teleinfo.cn/xn--kput3i/": [
+   "xn--kput3i"
+  ],
+  "https://rdap.teleinfo.cn/xn--nyqy26a/": [
+   "xn--nyqy26a"
+  ],
+  "https://rdap.teleinfo.cn/xn--rhqv96g/": [
+   "xn--rhqv96g"
+  ],
+  "https://rdap.thains.co.th/": [
+   "th",
+   "xn--o3cw4h"
+  ],
+  "https://rdap.tonicregistry.to/rdap/": [
+   "to"
+  ],
+  "https://rdap.twnic.tw/rdap/": [
+   "xn--mxtq1m"
+  ],
+  "https://rdap.tznic.or.tz/": [
+   "tz"
+  ],
+  "https://rdap.uniregistry.net/rdap/": [
+   "link"
+  ],
+  "https://rdap.verisign.com/com/v1/": [
+   "com"
+  ],
+  "https://rdap.verisign.com/net/v1/": [
+   "net"
+  ],
+  "https://rdap.y.net.ye/": [
+   "ye"
+  ],
+  "https://rdap.zdnsgtld.com/XN--45Q11C/": [
+   "xn--45q11c"
+  ],
+  "https://rdap.zdnsgtld.com/XN--EFVY88H/": [
+   "xn--efvy88h"
+  ],
+  "https://rdap.zdnsgtld.com/baidu/": [
+   "baidu"
+  ],
+  "https://rdap.zdnsgtld.com/citic/": [
+   "citic"
+  ],
+  "https://rdap.zdnsgtld.com/icbc/": [
+   "icbc"
+  ],
+  "https://rdap.zdnsgtld.com/ren/": [
+   "ren"
+  ],
+  "https://rdap.zdnsgtld.com/sohu/": [
+   "sohu"
+  ],
+  "https://rdap.zdnsgtld.com/top/": [
+   "top"
+  ],
+  "https://rdap.zdnsgtld.com/unicom/": [
+   "unicom"
+  ],
+  "https://rdap.zdnsgtld.com/wang/": [
+   "wang"
+  ],
+  "https://rdap.zdnsgtld.com/xn--30rr7y/": [
+   "xn--30rr7y"
+  ],
+  "https://rdap.zdnsgtld.com/xn--3bst00m/": [
+   "xn--3bst00m"
+  ],
+  "https://rdap.zdnsgtld.com/xn--6qq986b3xl/": [
+   "xn--6qq986b3xl"
+  ],
+  "https://rdap.zdnsgtld.com/xn--8y0a063a/": [
+   "xn--8y0a063a"
+  ],
+  "https://rdap.zdnsgtld.com/xn--9et52u/": [
+   "xn--9et52u"
+  ],
+  "https://rdap.zdnsgtld.com/xn--czr694b/": [
+   "xn--czr694b"
+  ],
+  "https://rdap.zdnsgtld.com/xn--czru2d/": [
+   "xn--czru2d"
+  ],
+  "https://rdap.zdnsgtld.com/xn--fiq64b/": [
+   "xn--fiq64b"
+  ],
+  "https://rdap.zdnsgtld.com/xn--hxt814e/": [
+   "xn--hxt814e"
+  ],
+  "https://rdap.zdnsgtld.com/xn--imr513n/": [
+   "xn--imr513n"
+  ],
+  "https://rdap.zdnsgtld.com/xn--otu796d/": [
+   "xn--otu796d"
+  ],
+  "https://rdap.zdnsgtld.com/xn--ses554g/": [
+   "xn--ses554g"
+  ],
+  "https://rdap.zh.sgnic.sg/rdap/": [
+   "xn--yfro4i67o"
+  ],
+  "https://restwhois.ngtld.cn/": [
+   "xn--1qqw23a",
+   "xn--xhq521b"
+  ],
+  "https://tld-rdap.verisign.com/cc/v1/": [
+   "cc"
+  ],
+  "https://tld-rdap.verisign.com/comsec/v1/": [
+   "comsec"
+  ],
+  "https://tld-rdap.verisign.com/name/v1/": [
+   "name"
+  ],
+  "https://tld-rdap.verisign.com/verisign/v1/": [
+   "verisign"
+  ],
+  "https://tld-rdap.verisign.com/web/v1/": [
+   "web"
+  ],
+  "https://tld-rdap.verisign.com/xn--11b4c3d/v1/": [
+   "xn--11b4c3d"
+  ],
+  "https://tld-rdap.verisign.com/xn--3pxu8k/v1/": [
+   "xn--3pxu8k"
+  ],
+  "https://tld-rdap.verisign.com/xn--42c2d9a/v1/": [
+   "xn--42c2d9a"
+  ],
+  "https://tld-rdap.verisign.com/xn--9dbq2a/v1/": [
+   "xn--9dbq2a"
+  ],
+  "https://tld-rdap.verisign.com/xn--c2br7g/v1/": [
+   "xn--c2br7g"
+  ],
+  "https://tld-rdap.verisign.com/xn--fhbei/v1/": [
+   "xn--fhbei"
+  ],
+  "https://tld-rdap.verisign.com/xn--j1aef/v1/": [
+   "xn--j1aef"
+  ],
+  "https://tld-rdap.verisign.com/xn--mk1bu44c/v1/": [
+   "xn--mk1bu44c"
+  ],
+  "https://tld-rdap.verisign.com/xn--pssy2u/v1/": [
+   "xn--pssy2u"
+  ],
+  "https://tld-rdap.verisign.com/xn--t60b56a/v1/": [
+   "xn--t60b56a"
+  ],
+  "https://tld-rdap.verisign.com/xn--tckwe/v1/": [
+   "xn--tckwe"
+  ],
+  "https://whois.kyregistry.ky/rdap/": [
+   "ky"
+  ],
+  "https://whois.nic.mtr/rdap/": [
+   "mtr"
+  ],
+  "https://whois.nic.tatar/rdap/": [
+   "tatar"
+  ],
+  "https://whois.nic.xn--d1acj3b/rdap/": [
+   "xn--d1acj3b"
+  ],
+  "https://whois.sr/rdap/": [
+   "sr"
+  ],
+  "https://www.rdap.fj/": [
+   "fj"
+  ]
+ },
+ "whois": {
+  "ccwhois.verisign-grs.com": [
+   "cc"
+  ],
+  "kero.yachay.pe": [
+   "pe"
+  ],
+  "virgil.nic.vi": [
+   "vi"
+  ],
+  "whois.aeda.net.ae": [
+   "ae",
+   "xn--mgbaam7a8h"
+  ],
+  "whois.aero": [
+   "aero"
+  ],
+  "whois.afilias-srs.net": [
+   "schaeffler"
+  ],
+  "whois.amnic.net": [
+   "am",
+   "xn--y9a3aq"
+  ],
+  "whois.ande.gov.gn": [
+   "gn"
+  ],
+  "whois.ati.tn": [
+   "tn",
+   "xn--pgbs0dh"
+  ],
+  "whois.auda.org.au": [
+   "au"
+  ],
+  "whois.ax": [
+   "ax"
+  ],
+  "whois.bhregistry.bh": [
+   "bh",
+   "xn--mgbcpq6gpa1a"
+  ],
+  "whois.bnnic.bn": [
+   "bn"
+  ],
+  "whois.cctld.by": [
+   "by",
+   "xn--90ais"
+  ],
+  "whois.cctld.uz": [
+   "uz"
+  ],
+  "whois.cira.ca": [
+   "ca"
+  ],
+  "whois.cmc.iq": [
+   "iq",
+   "xn--mgbtx2b"
+  ],
+  "whois.cnnic.cn": [
+   "cn",
+   "xn--fiqs8s",
+   "xn--fiqz9s"
+  ],
+  "whois.co.ug": [
+   "ug"
+  ],
+  "whois.denic.de": [
+   "de"
+  ],
+  "whois.dmdomains.dm": [
+   "dm"
+  ],
+  "whois.dnrs.vu": [
+   "vu"
+  ],
+  "whois.dns.be": [
+   "be"
+  ],
+  "whois.dns.hr": [
+   "hr"
+  ],
+  "whois.dns.lu": [
+   "lu"
+  ],
+  "whois.dns.pl": [
+   "pl"
+  ],
+  "whois.dns.pt": [
+   "pt"
+  ],
+  "whois.domain-registry.nl": [
+   "nl"
+  ],
+  "whois.dominio.gq": [
+   "gq"
+  ],
+  "whois.domreg.lt": [
+   "lt"
+  ],
+  "whois.dot.cf": [
+   "cf"
+  ],
+  "whois.dot.tk": [
+   "tk"
+  ],
+  "whois.dotukr.com": [
+   "xn--j1amh"
+  ],
+  "whois.educause.edu": [
+   "edu"
+  ],
+  "whois.eu": [
+   "eu",
+   "xn--e1a4c",
+   "xn--qxa6a"
+  ],
+  "whois.fi": [
+   "fi"
+  ],
+  "whois.gg": [
+   "gg"
+  ],
+  "whois.gtld.knet.cn": [
+   "baidu"
+  ],
+  "whois.gtld.zdns.cn": [
+   "wang",
+   "xn--30rr7y",
+   "xn--3bst00m",
+   "xn--45q11c",
+   "xn--6qq986b3xl",
+   "xn--9et52u",
+   "xn--czru2d",
+   "xn--efvy88h",
+   "xn--fiq64b",
+   "xn--hxt814e"
+  ],
+  "whois.hkirc.hk": [
+   "hk",
+   "xn--j6w193g"
+  ],
+  "whois.iana.org": [
+   "arpa",
+   "int"
+  ],
+  "whois.id": [
+   "id"
+  ],
+  "whois.identitydigital.services": [
+   "gi",
+   "pr",
+   "vc"
+  ],
+  "whois.iis.nu": [
+   "nu"
+  ],
+  "whois.iis.se": [
+   "se"
+  ],
+  "whois.imena.bg": [
+   "xn--90ae"
+  ],
+  "whois.irs.net.nz": [
+   "nz"
+  ],
+  "whois.isnic.is": [
+   "is"
+  ],
+  "whois.isoc.org.il": [
+   "il",
+   "xn--4dbrk0ce"
+  ],
+  "whois.je": [
+   "je"
+  ],
+  "whois.jprs.jp": [
+   "jp"
+  ],
+  "whois.kenic.or.ke": [
+   "ke"
+  ],
+  "whois.kg": [
+   "kg"
+  ],
+  "whois.kr": [
+   "kr",
+   "xn--3e0b707e",
+   "xn--cg4bki"
+  ],
+  "whois.kyregistry.ky": [
+   "ky"
+  ],
+  "whois.lbdr.org.lb": [
+   "lb"
+  ],
+  "whois.marnet.mk": [
+   "mk",
+   "xn--d1alf"
+  ],
+  "whois.mn": [
+   "xn--l1acc"
+  ],
+  "whois.monic.mo": [
+   "mo",
+   "xn--mix891f"
+  ],
+  "whois.mx": [
+   "mx"
+  ],
+  "whois.mynic.my": [
+   "my",
+   "xn--mgbx4cd0ab"
+  ],
+  "whois.nc": [
+   "nc"
+  ],
+  "whois.ngtld.cn": [
+   "xn--1qqw23a",
+   "xn--55qx5d",
+   "xn--io0a7i",
+   "xn--xhq521b"
+  ],
+  "whois.nic.aaa": [
+   "aaa"
+  ],
+  "whois.nic.aarp": [
+   "aarp"
+  ],
+  "whois.nic.abb": [
+   "abb"
+  ],
+  "whois.nic.abbott": [
+   "abbott"
+  ],
+  "whois.nic.abc": [
+   "abc"
+  ],
+  "whois.nic.abogado": [
+   "abogado"
+  ],
+  "whois.nic.abudhabi": [
+   "abudhabi"
+  ],
+  "whois.nic.ac": [
+   "ac"
+  ],
+  "whois.nic.accenture": [
+   "accenture"
+  ],
+  "whois.nic.accountant": [
+   "accountant"
+  ],
+  "whois.nic.aco": [
+   "aco"
+  ],
+  "whois.nic.ad": [
+   "ad"
+  ],
+  "whois.nic.adult": [
+   "adult"
+  ],
+  "whois.nic.aeg": [
+   "aeg"
+  ],
+  "whois.nic.af": [
+   "af"
+  ],
+  "whois.nic.afl": [
+   "afl"
+  ],
+  "whois.nic.africa": [
+   "africa"
+  ],
+  "whois.nic.ag": [
+   "ag"
+  ],
+  "whois.nic.agakhan": [
+   "agakhan"
+  ],
+  "whois.nic.ai": [
+   "ai"
+  ],
+  "whois.nic.airbus": [
+   "airbus"
+  ],
+  "whois.nic.airtel": [
+   "airtel"
+  ],
+  "whois.nic.akdn": [
+   "akdn"
+  ],
+  "whois.nic.alibaba": [
+   "alibaba"
+  ],
+  "whois.nic.alipay": [
+   "alipay"
+  ],
+  "whois.nic.allfinanz": [
+   "allfinanz"
+  ],
+  "whois.nic.allstate": [
+   "allstate"
+  ],
+  "whois.nic.ally": [
+   "ally"
+  ],
+  "whois.nic.alsace": [
+   "alsace"
+  ],
+  "whois.nic.alstom": [
+   "alstom"
+  ],
+  "whois.nic.americanfamily": [
+   "americanfamily"
+  ],
+  "whois.nic.amfam": [
+   "amfam"
+  ],
+  "whois.nic.amsterdam": [
+   "amsterdam"
+  ],
+  "whois.nic.anz": [
+   "anz"
+  ],
+  "whois.nic.aol": [
+   "aol"
+  ],
+  "whois.nic.aquarelle": [
+   "aquarelle"
+  ],
+  "whois.nic.ar": [
+   "ar"
+  ],
+  "whois.nic.arab": [
+   "arab"
+  ],
+  "whois.nic.art": [
+   "art"
+  ],
+  "whois.nic.arte": [
+   "arte"
+  ],
+  "whois.nic.as": [
+   "as"
+  ],
+  "whois.nic.asda": [
+   "asda"
+  ],
+  "whois.nic.asia": [
+   "asia"
+  ],
+  "whois.nic.at": [
+   "at"
+  ],
+  "whois.nic.audi": [
+   "audi"
+  ],
+  "whois.nic.audio": [
+   "audio"
+  ],
+  "whois.nic.auspost": [
+   "auspost"
+  ],
+  "whois.nic.auto": [
+   "auto"
+  ],
+  "whois.nic.autos": [
+   "autos"
+  ],
+  "whois.nic.aw": [
+   "aw"
+  ],
+  "whois.nic.baby": [
+   "baby"
+  ],
+  "whois.nic.bank": [
+   "bank"
+  ],
+  "whois.nic.bar": [
+   "bar"
+  ],
+  "whois.nic.barcelona": [
+   "barcelona"
+  ],
+  "whois.nic.barclaycard": [
+   "barclaycard"
+  ],
+  "whois.nic.barclays": [
+   "barclays"
+  ],
+  "whois.nic.barefoot": [
+   "barefoot"
+  ],
+  "whois.nic.baseball": [
+   "baseball"
+  ],
+  "whois.nic.basketball": [
+   "basketball"
+  ],
+  "whois.nic.bauhaus": [
+   "bauhaus"
+  ],
+  "whois.nic.bayern": [
+   "bayern"
+  ],
+  "whois.nic.bbc": [
+   "bbc"
+  ],
+  "whois.nic.bbt": [
+   "bbt"
+  ],
+  "whois.nic.bcg": [
+   "bcg"
+  ],
+  "whois.nic.bcn": [
+   "bcn"
+  ],
+  "whois.nic.beats": [
+   "beats"
+  ],
+  "whois.nic.beauty": [
+   "beauty"
+  ],
+  "whois.nic.beer": [
+   "beer"
+  ],
+  "whois.nic.berlin": [
+   "berlin"
+  ],
+  "whois.nic.best": [
+   "best"
+  ],
+  "whois.nic.bestbuy": [
+   "bestbuy"
+  ],
+  "whois.nic.bharti": [
+   "bharti"
+  ],
+  "whois.nic.bible": [
+   "bible"
+  ],
+  "whois.nic.bid": [
+   "bid"
+  ],
+  "whois.nic.biz": [
+   "biz"
+  ],
+  "whois.nic.bj": [
+   "bj"
+  ],
+  "whois.nic.blackfriday": [
+   "blackfriday"
+  ],
+  "whois.nic.blockbuster": [
+   "blockbuster"
+  ],
+  "whois.nic.blog": [
+   "blog"
+  ],
+  "whois.nic.bloomberg": [
+   "bloomberg"
+  ],
+  "whois.nic.bm": [
+   "bm"
+  ],
+  "whois.nic.bms": [
+   "bms"
+  ],
+  "whois.nic.bmw": [
+   "bmw"
+  ],
+  "whois.nic.bnpparibas": [
+   "bnpparibas"
+  ],
+  "whois.nic.bo": [
+   "bo"
+  ],
+  "whois.nic.boats": [
+   "boats"
+  ],
+  "whois.nic.boehringer": [
+   "boehringer"
+  ],
+  "whois.nic.bofa": [
+   "bofa"
+  ],
+  "whois.nic.bond": [
+   "bond"
+  ],
+  "whois.nic.bosch": [
+   "bosch"
+  ],
+  "whois.nic.bostik": [
+   "bostik"
+  ],
+  "whois.nic.boston": [
+   "boston"
+  ],
+  "whois.nic.box": [
+   "box"
+  ],
+  "whois.nic.bradesco": [
+   "bradesco"
+  ],
+  "whois.nic.build": [
+   "build"
+  ],
+  "whois.nic.buzz": [
+   "buzz"
+  ],
+  "whois.nic.bzh": [
+   "bzh"
+  ],
+  "whois.nic.cam": [
+   "cam"
+  ],
+  "whois.nic.capetown": [
+   "capetown"
+  ],
+  "whois.nic.capitalone": [
+   "capitalone"
+  ],
+  "whois.nic.car": [
+   "car"
+  ],
+  "whois.nic.cars": [
+   "cars"
+  ],
+  "whois.nic.casa": [
+   "casa"
+  ],
+  "whois.nic.case": [
+   "case"
+  ],
+  "whois.nic.cat": [
+   "cat"
+  ],
+  "whois.nic.catholic": [
+   "catholic"
+  ],
+  "whois.nic.cba": [
+   "cba"
+  ],
+  "whois.nic.ceo": [
+   "ceo"
+  ],
+  "whois.nic.cern": [
+   "cern"
+  ],
+  "whois.nic.cfa": [
+   "cfa"
+  ],
+  "whois.nic.cfd": [
+   "cfd"
+  ],
+  "whois.nic.ch": [
+   "ch"
+  ],
+  "whois.nic.chanel": [
+   "chanel"
+  ],
+  "whois.nic.charity": [
+   "charity"
+  ],
+  "whois.nic.chintai": [
+   "chintai"
+  ],
+  "whois.nic.christmas": [
+   "christmas"
+  ],
+  "whois.nic.ci": [
+   "ci"
+  ],
+  "whois.nic.cipriani": [
+   "cipriani"
+  ],
+  "whois.nic.citadel": [
+   "citadel"
+  ],
+  "whois.nic.cl": [
+   "cl"
+  ],
+  "whois.nic.clinique": [
+   "clinique"
+  ],
+  "whois.nic.cloud": [
+   "cloud"
+  ],
+  "whois.nic.club": [
+   "club"
+  ],
+  "whois.nic.clubmed": [
+   "clubmed"
+  ],
+  "whois.nic.cm": [
+   "cm"
+  ],
+  "whois.nic.college": [
+   "college"
+  ],
+  "whois.nic.commbank": [
+   "commbank"
+  ],
+  "whois.nic.compare": [
+   "compare"
+  ],
+  "whois.nic.comsec": [
+   "comsec"
+  ],
+  "whois.nic.cooking": [
+   "cooking"
+  ],
+  "whois.nic.coop": [
+   "coop"
+  ],
+  "whois.nic.corsica": [
+   "corsica"
+  ],
+  "whois.nic.coupon": [
+   "coupon"
+  ],
+  "whois.nic.courses": [
+   "courses"
+  ],
+  "whois.nic.cpa": [
+   "cpa"
+  ],
+  "whois.nic.cr": [
+   "cr"
+  ],
+  "whois.nic.creditunion": [
+   "creditunion"
+  ],
+  "whois.nic.cricket": [
+   "cricket"
+  ],
+  "whois.nic.crown": [
+   "crown"
+  ],
+  "whois.nic.crs": [
+   "crs"
+  ],
+  "whois.nic.cruise": [
+   "cruise"
+  ],
+  "whois.nic.cuisinella": [
+   "cuisinella"
+  ],
+  "whois.nic.cv": [
+   "cv"
+  ],
+  "whois.nic.cx": [
+   "cx"
+  ],
+  "whois.nic.cyou": [
+   "cyou"
+  ],
+  "whois.nic.cz": [
+   "cz"
+  ],
+  "whois.nic.data": [
+   "data"
+  ],
+  "whois.nic.date": [
+   "date"
+  ],
+  "whois.nic.dds": [
+   "dds"
+  ],
+  "whois.nic.dealer": [
+   "dealer"
+  ],
+  "whois.nic.deloitte": [
+   "deloitte"
+  ],
+  "whois.nic.delta": [
+   "delta"
+  ],
+  "whois.nic.design": [
+   "design"
+  ],
+  "whois.nic.diet": [
+   "diet"
+  ],
+  "whois.nic.discover": [
+   "discover"
+  ],
+  "whois.nic.dish": [
+   "dish"
+  ],
+  "whois.nic.do": [
+   "do"
+  ],
+  "whois.nic.dot": [
+   "dot"
+  ],
+  "whois.nic.download": [
+   "download"
+  ],
+  "whois.nic.dtv": [
+   "dtv"
+  ],
+  "whois.nic.dubai": [
+   "dubai"
+  ],
+  "whois.nic.durban": [
+   "durban"
+  ],
+  "whois.nic.dvag": [
+   "dvag"
+  ],
+  "whois.nic.dvr": [
+   "dvr"
+  ],
+  "whois.nic.dz": [
+   "dz",
+   "xn--lgbbat1ad8j"
+  ],
+  "whois.nic.earth": [
+   "earth"
+  ],
+  "whois.nic.ec": [
+   "ec"
+  ],
+  "whois.nic.eco": [
+   "eco"
+  ],
+  "whois.nic.edeka": [
+   "edeka"
+  ],
+  "whois.nic.emerck": [
+   "emerck"
+  ],
+  "whois.nic.ericsson": [
+   "ericsson"
+  ],
+  "whois.nic.erni": [
+   "erni"
+  ],
+  "whois.nic.es": [
+   "es"
+  ],
+  "whois.nic.eurovision": [
+   "eurovision"
+  ],
+  "whois.nic.eus": [
+   "eus"
+  ],
+  "whois.nic.extraspace": [
+   "extraspace"
+  ],
+  "whois.nic.fage": [
+   "fage"
+  ],
+  "whois.nic.faith": [
+   "faith"
+  ],
+  "whois.nic.fans": [
+   "fans"
+  ],
+  "whois.nic.fashion": [
+   "fashion"
+  ],
+  "whois.nic.fedex": [
+   "fedex"
+  ],
+  "whois.nic.ferrari": [
+   "ferrari"
+  ],
+  "whois.nic.fidelity": [
+   "fidelity"
+  ],
+  "whois.nic.fido": [
+   "fido"
+  ],
+  "whois.nic.film": [
+   "film"
+  ],
+  "whois.nic.firmdale": [
+   "firmdale"
+  ],
+  "whois.nic.fishing": [
+   "fishing"
+  ],
+  "whois.nic.fit": [
+   "fit"
+  ],
+  "whois.nic.flowers": [
+   "flowers"
+  ],
+  "whois.nic.fm": [
+   "fm"
+  ],
+  "whois.nic.fo": [
+   "fo"
+  ],
+  "whois.nic.foundation": [
+   "foundation"
+  ],
+  "whois.nic.fox": [
+   "fox"
+  ],
+  "whois.nic.fr": [
+   "fr"
+  ],
+  "whois.nic.fresenius": [
+   "fresenius"
+  ],
+  "whois.nic.frl": [
+   "frl"
+  ],
+  "whois.nic.frogans": [
+   "frogans"
+  ],
+  "whois.nic.fun": [
+   "fun"
+  ],
+  "whois.nic.gal": [
+   "gal"
+  ],
+  "whois.nic.gallo": [
+   "gallo"
+  ],
+  "whois.nic.gallup": [
+   "gallup"
+  ],
+  "whois.nic.game": [
+   "game"
+  ],
+  "whois.nic.garden": [
+   "garden"
+  ],
+  "whois.nic.gay": [
+   "gay"
+  ],
+  "whois.nic.gd": [
+   "gd"
+  ],
+  "whois.nic.gdn": [
+   "gdn"
+  ],
+  "whois.nic.ge": [
+   "ge"
+  ],
+  "whois.nic.gea": [
+   "gea"
+  ],
+  "whois.nic.gent": [
+   "gent"
+  ],
+  "whois.nic.genting": [
+   "genting"
+  ],
+  "whois.nic.george": [
+   "george"
+  ],
+  "whois.nic.gf": [
+   "gf"
+  ],
+  "whois.nic.gh": [
+   "gh"
+  ],
+  "whois.nic.gives": [
+   "gives"
+  ],
+  "whois.nic.giving": [
+   "giving"
+  ],
+  "whois.nic.gl": [
+   "gl"
+  ],
+  "whois.nic.gmx": [
+   "gmx"
+  ],
+  "whois.nic.godaddy": [
+   "godaddy"
+  ],
+  "whois.nic.goodyear": [
+   "goodyear"
+  ],
+  "whois.nic.gop": [
+   "gop"
+  ],
+  "whois.nic.gov": [
+   "gov"
+  ],
+  "whois.nic.gp": [
+   "gp"
+  ],
+  "whois.nic.grocery": [
+   "grocery"
+  ],
+  "whois.nic.gs": [
+   "gs"
+  ],
+  "whois.nic.guitars": [
+   "guitars"
+  ],
+  "whois.nic.hair": [
+   "hair"
+  ],
+  "whois.nic.hamburg": [
+   "hamburg"
+  ],
+  "whois.nic.hdfc": [
+   "hdfc"
+  ],
+  "whois.nic.hdfcbank": [
+   "hdfcbank"
+  ],
+  "whois.nic.help": [
+   "help"
+  ],
+  "whois.nic.hermes": [
+   "hermes"
+  ],
+  "whois.nic.hiphop": [
+   "hiphop"
+  ],
+  "whois.nic.hkt": [
+   "hkt"
+  ],
+  "whois.nic.hn": [
+   "hn"
+  ],
+  "whois.nic.homedepot": [
+   "homedepot"
+  ],
+  "whois.nic.homes": [
+   "homes"
+  ],
+  "whois.nic.horse": [
+   "horse"
+  ],
+  "whois.nic.host": [
+   "host"
+  ],
+  "whois.nic.hosting": [
+   "hosting"
+  ],
+  "whois.nic.hotels": [
+   "hotels"
+  ],
+  "whois.nic.ht": [
+   "ht"
+  ],
+  "whois.nic.hu": [
+   "hu"
+  ],
+  "whois.nic.hughes": [
+   "hughes"
+  ],
+  "whois.nic.ibm": [
+   "ibm"
+  ],
+  "whois.nic.icbc": [
+   "icbc"
+  ],
+  "whois.nic.ice": [
+   "ice"
+  ],
+  "whois.nic.icu": [
+   "icu"
+  ],
+  "whois.nic.ifm": [
+   "ifm"
+  ],
+  "whois.nic.ikano": [
+   "ikano"
+  ],
+  "whois.nic.im": [
+   "im"
+  ],
+  "whois.nic.imamat": [
+   "imamat"
+  ],
+  "whois.nic.inc": [
+   "inc"
+  ],
+  "whois.nic.ink": [
+   "ink"
+  ],
+  "whois.nic.insurance": [
+   "insurance"
+  ],
+  "whois.nic.io": [
+   "io"
+  ],
+  "whois.nic.ir": [
+   "ir",
+   "xn--mgba3a4f16a"
+  ],
+  "whois.nic.ismaili": [
+   "ismaili"
+  ],
+  "whois.nic.ist": [
+   "ist"
+  ],
+  "whois.nic.istanbul": [
+   "istanbul"
+  ],
+  "whois.nic.it": [
+   "it"
+  ],
+  "whois.nic.itv": [
+   "itv"
+  ],
+  "whois.nic.jaguar": [
+   "jaguar"
+  ],
+  "whois.nic.java": [
+   "java"
+  ],
+  "whois.nic.jeep": [
+   "jeep"
+  ],
+  "whois.nic.jio": [
+   "jio"
+  ],
+  "whois.nic.jll": [
+   "jll"
+  ],
+  "whois.nic.joburg": [
+   "joburg"
+  ],
+  "whois.nic.jprs": [
+   "jprs"
+  ],
+  "whois.nic.kerryhotels": [
+   "kerryhotels"
+  ],
+  "whois.nic.kerryproperties": [
+   "kerryproperties"
+  ],
+  "whois.nic.kfh": [
+   "kfh"
+  ],
+  "whois.nic.ki": [
+   "ki"
+  ],
+  "whois.nic.kids": [
+   "kids"
+  ],
+  "whois.nic.kiwi": [
+   "kiwi"
+  ],
+  "whois.nic.kn": [
+   "kn"
+  ],
+  "whois.nic.kosher": [
+   "kosher"
+  ],
+  "whois.nic.krd": [
+   "krd"
+  ],
+  "whois.nic.kuokgroup": [
+   "kuokgroup"
+  ],
+  "whois.nic.kz": [
+   "kz",
+   "xn--80ao21a"
+  ],
+  "whois.nic.la": [
+   "la",
+   "xn--q7ce6a"
+  ],
+  "whois.nic.lacaixa": [
+   "lacaixa"
+  ],
+  "whois.nic.lamborghini": [
+   "lamborghini"
+  ],
+  "whois.nic.lamer": [
+   "lamer"
+  ],
+  "whois.nic.landrover": [
+   "landrover"
+  ],
+  "whois.nic.lasalle": [
+   "lasalle"
+  ],
+  "whois.nic.lat": [
+   "lat"
+  ],
+  "whois.nic.latino": [
+   "latino"
+  ],
+  "whois.nic.latrobe": [
+   "latrobe"
+  ],
+  "whois.nic.law": [
+   "law"
+  ],
+  "whois.nic.lds": [
+   "lds"
+  ],
+  "whois.nic.leclerc": [
+   "leclerc"
+  ],
+  "whois.nic.lefrak": [
+   "lefrak"
+  ],
+  "whois.nic.lego": [
+   "lego"
+  ],
+  "whois.nic.li": [
+   "li"
+  ],
+  "whois.nic.lidl": [
+   "lidl"
+  ],
+  "whois.nic.lifeinsurance": [
+   "lifeinsurance"
+  ],
+  "whois.nic.llp": [
+   "llp"
+  ],
+  "whois.nic.loan": [
+   "loan"
+  ],
+  "whois.nic.locker": [
+   "locker"
+  ],
+  "whois.nic.lol": [
+   "lol"
+  ],
+  "whois.nic.london": [
+   "london"
+  ],
+  "whois.nic.love": [
+   "love"
+  ],
+  "whois.nic.lpl": [
+   "lpl"
+  ],
+  "whois.nic.lplfinancial": [
+   "lplfinancial"
+  ],
+  "whois.nic.ls": [
+   "ls"
+  ],
+  "whois.nic.ltda": [
+   "ltda"
+  ],
+  "whois.nic.lundbeck": [
+   "lundbeck"
+  ],
+  "whois.nic.luxe": [
+   "luxe"
+  ],
+  "whois.nic.luxury": [
+   "luxury"
+  ],
+  "whois.nic.lv": [
+   "lv"
+  ],
+  "whois.nic.ly": [
+   "ly"
+  ],
+  "whois.nic.madrid": [
+   "madrid"
+  ],
+  "whois.nic.maif": [
+   "maif"
+  ],
+  "whois.nic.makeup": [
+   "makeup"
+  ],
+  "whois.nic.man": [
+   "man"
+  ],
+  "whois.nic.mango": [
+   "mango"
+  ],
+  "whois.nic.marriott": [
+   "marriott"
+  ],
+  "whois.nic.mc": [
+   "mc"
+  ],
+  "whois.nic.mckinsey": [
+   "mckinsey"
+  ],
+  "whois.nic.md": [
+   "md"
+  ],
+  "whois.nic.me": [
+   "me"
+  ],
+  "whois.nic.melbourne": [
+   "melbourne"
+  ],
+  "whois.nic.men": [
+   "men"
+  ],
+  "whois.nic.menu": [
+   "menu"
+  ],
+  "whois.nic.merck": [
+   "merck"
+  ],
+  "whois.nic.merckmsd": [
+   "merckmsd"
+  ],
+  "whois.nic.mg": [
+   "mg"
+  ],
+  "whois.nic.miami": [
+   "miami"
+  ],
+  "whois.nic.mini": [
+   "mini"
+  ],
+  "whois.nic.mit": [
+   "mit"
+  ],
+  "whois.nic.ml": [
+   "ml"
+  ],
+  "whois.nic.mls": [
+   "mls"
+  ],
+  "whois.nic.mma": [
+   "mma"
+  ],
+  "whois.nic.mn": [
+   "mn"
+  ],
+  "whois.nic.mobile": [
+   "mobile"
+  ],
+  "whois.nic.moe": [
+   "moe"
+  ],
+  "whois.nic.mom": [
+   "mom"
+  ],
+  "whois.nic.monash": [
+   "monash"
+  ],
+  "whois.nic.monster": [
+   "monster"
+  ],
+  "whois.nic.mormon": [
+   "mormon"
+  ],
+  "whois.nic.moscow": [
+   "moscow"
+  ],
+  "whois.nic.moto": [
+   "moto"
+  ],
+  "whois.nic.motorcycles": [
+   "motorcycles"
+  ],
+  "whois.nic.mq": [
+   "mq"
+  ],
+  "whois.nic.mr": [
+   "mr",
+   "xn--mgbah1a3hjkrd"
+  ],
+  "whois.nic.ms": [
+   "ms"
+  ],
+  "whois.nic.msd": [
+   "msd"
+  ],
+  "whois.nic.mtr": [
+   "mtr"
+  ],
+  "whois.nic.museum": [
+   "museum"
+  ],
+  "whois.nic.mw": [
+   "mw"
+  ],
+  "whois.nic.mz": [
+   "mz"
+  ],
+  "whois.nic.nab": [
+   "nab"
+  ],
+  "whois.nic.name": [
+   "name"
+  ],
+  "whois.nic.net.bw": [
+   "bw"
+  ],
+  "whois.nic.net.jo": [
+   "jo"
+  ],
+  "whois.nic.net.ng": [
+   "ng"
+  ],
+  "whois.nic.net.sa": [
+   "sa",
+   "xn--mgberp4a5d4ar"
+  ],
+  "whois.nic.net.sb": [
+   "sb"
+  ],
+  "whois.nic.netbank": [
+   "netbank"
+  ],
+  "whois.nic.next": [
+   "next"
+  ],
+  "whois.nic.nextdirect": [
+   "nextdirect"
+  ],
+  "whois.nic.nf": [
+   "nf"
+  ],
+  "whois.nic.ngo": [
+   "ngo"
+  ],
+  "whois.nic.nikon": [
+   "nikon"
+  ],
+  "whois.nic.nissay": [
+   "nissay"
+  ],
+  "whois.nic.nokia": [
+   "nokia"
+  ],
+  "whois.nic.norton": [
+   "norton"
+  ],
+  "whois.nic.nowtv": [
+   "nowtv"
+  ],
+  "whois.nic.nra": [
+   "nra"
+  ],
+  "whois.nic.nrw": [
+   "nrw"
+  ],
+  "whois.nic.ntt": [
+   "ntt"
+  ],
+  "whois.nic.nyc": [
+   "nyc"
+  ],
+  "whois.nic.obi": [
+   "obi"
+  ],
+  "whois.nic.observer": [
+   "observer"
+  ],
+  "whois.nic.olayan": [
+   "olayan"
+  ],
+  "whois.nic.olayangroup": [
+   "olayangroup"
+  ],
+  "whois.nic.ollo": [
+   "ollo"
+  ],
+  "whois.nic.one": [
+   "one"
+  ],
+  "whois.nic.ong": [
+   "ong"
+  ],
+  "whois.nic.online": [
+   "online"
+  ],
+  "whois.nic.ooo": [
+   "ooo"
+  ],
+  "whois.nic.open": [
+   "open"
+  ],
+  "whois.nic.oracle": [
+   "oracle"
+  ],
+  "whois.nic.orange": [
+   "orange"
+  ],
+  "whois.nic.org.uy": [
+   "uy"
+  ],
+  "whois.nic.origins": [
+   "origins"
+  ],
+  "whois.nic.osaka": [
+   "osaka"
+  ],
+  "whois.nic.ott": [
+   "ott"
+  ],
+  "whois.nic.ovh": [
+   "ovh"
+  ],
+  "whois.nic.paris": [
+   "paris"
+  ],
+  "whois.nic.party": [
+   "party"
+  ],
+  "whois.nic.pccw": [
+   "pccw"
+  ],
+  "whois.nic.pg": [
+   "pg"
+  ],
+  "whois.nic.philips": [
+   "philips"
+  ],
+  "whois.nic.phone": [
+   "phone"
+  ],
+  "whois.nic.photo": [
+   "photo"
+  ],
+  "whois.nic.physio": [
+   "physio"
+  ],
+  "whois.nic.pics": [
+   "pics"
+  ],
+  "whois.nic.pictet": [
+   "pictet"
+  ],
+  "whois.nic.ping": [
+   "ping"
+  ],
+  "whois.nic.pm": [
+   "pm"
+  ],
+  "whois.nic.pnc": [
+   "pnc"
+  ],
+  "whois.nic.pohl": [
+   "pohl"
+  ],
+  "whois.nic.politie": [
+   "politie"
+  ],
+  "whois.nic.porn": [
+   "porn"
+  ],
+  "whois.nic.post": [
+   "post"
+  ],
+  "whois.nic.press": [
+   "press"
+  ],
+  "whois.nic.progressive": [
+   "progressive"
+  ],
+  "whois.nic.protection": [
+   "protection"
+  ],
+  "whois.nic.pw": [
+   "pw"
+  ],
+  "whois.nic.pwc": [
+   "pwc"
+  ],
+  "whois.nic.qpon": [
+   "qpon"
+  ],
+  "whois.nic.quebec": [
+   "quebec"
+  ],
+  "whois.nic.quest": [
+   "quest"
+  ],
+  "whois.nic.racing": [
+   "racing"
+  ],
+  "whois.nic.radio": [
+   "radio"
+  ],
+  "whois.nic.re": [
+   "re"
+  ],
+  "whois.nic.realty": [
+   "realty"
+  ],
+  "whois.nic.redumbrella": [
+   "redumbrella"
+  ],
+  "whois.nic.reit": [
+   "reit"
+  ],
+  "whois.nic.reliance": [
+   "reliance"
+  ],
+  "whois.nic.ren": [
+   "ren"
+  ],
+  "whois.nic.rent": [
+   "rent"
+  ],
+  "whois.nic.rest": [
+   "rest"
+  ],
+  "whois.nic.review": [
+   "review"
+  ],
+  "whois.nic.rexroth": [
+   "rexroth"
+  ],
+  "whois.nic.rich": [
+   "rich"
+  ],
+  "whois.nic.richardli": [
+   "richardli"
+  ],
+  "whois.nic.ril": [
+   "ril"
+  ],
+  "whois.nic.rodeo": [
+   "rodeo"
+  ],
+  "whois.nic.rogers": [
+   "rogers"
+  ],
+  "whois.nic.rugby": [
+   "rugby"
+  ],
+  "whois.nic.ruhr": [
+   "ruhr"
+  ],
+  "whois.nic.rwe": [
+   "rwe",
+   "sener"
+  ],
+  "whois.nic.saarland": [
+   "saarland"
+  ],
+  "whois.nic.sakura": [
+   "sakura"
+  ],
+  "whois.nic.samsclub": [
+   "samsclub"
+  ],
+  "whois.nic.samsung": [
+   "samsung"
+  ],
+  "whois.nic.sandvik": [
+   "sandvik"
+  ],
+  "whois.nic.sandvikcoromant": [
+   "sandvikcoromant"
+  ],
+  "whois.nic.sanofi": [
+   "sanofi"
+  ],
+  "whois.nic.sap": [
+   "sap"
+  ],
+  "whois.nic.saxo": [
+   "saxo"
+  ],
+  "whois.nic.sbi": [
+   "sbi"
+  ],
+  "whois.nic.sbs": [
+   "sbs"
+  ],
+  "whois.nic.sc": [
+   "sc"
+  ],
+  "whois.nic.scb": [
+   "scb"
+  ],
+  "whois.nic.schmidt": [
+   "schmidt"
+  ],
+  "whois.nic.scholarships": [
+   "scholarships"
+  ],
+  "whois.nic.schwarz": [
+   "schwarz"
+  ],
+  "whois.nic.science": [
+   "science"
+  ],
+  "whois.nic.scot": [
+   "scot"
+  ],
+  "whois.nic.sd": [
+   "sd"
+  ],
+  "whois.nic.seat": [
+   "seat"
+  ],
+  "whois.nic.security": [
+   "security"
+  ],
+  "whois.nic.seek": [
+   "seek"
+  ],
+  "whois.nic.select": [
+   "select"
+  ],
+  "whois.nic.seven": [
+   "seven"
+  ],
+  "whois.nic.sew": [
+   "sew"
+  ],
+  "whois.nic.sex": [
+   "sex"
+  ],
+  "whois.nic.sfr": [
+   "sfr"
+  ],
+  "whois.nic.sh": [
+   "sh"
+  ],
+  "whois.nic.shangrila": [
+   "shangrila"
+  ],
+  "whois.nic.sina": [
+   "sina"
+  ],
+  "whois.nic.site": [
+   "site"
+  ],
+  "whois.nic.skin": [
+   "skin"
+  ],
+  "whois.nic.sling": [
+   "sling"
+  ],
+  "whois.nic.sm": [
+   "sm"
+  ],
+  "whois.nic.smart": [
+   "smart"
+  ],
+  "whois.nic.sn": [
+   "sn"
+  ],
+  "whois.nic.sncf": [
+   "sncf"
+  ],
+  "whois.nic.so": [
+   "so"
+  ],
+  "whois.nic.song": [
+   "song"
+  ],
+  "whois.nic.spa": [
+   "spa"
+  ],
+  "whois.nic.space": [
+   "space"
+  ],
+  "whois.nic.sport": [
+   "sport"
+  ],
+  "whois.nic.srl": [
+   "srl"
+  ],
+  "whois.nic.ss": [
+   "ss"
+  ],
+  "whois.nic.st": [
+   "st"
+  ],
+  "whois.nic.stada": [
+   "stada"
+  ],
+  "whois.nic.star": [
+   "star"
+  ],
+  "whois.nic.statebank": [
+   "statebank"
+  ],
+  "whois.nic.stc": [
+   "stc"
+  ],
+  "whois.nic.stcgroup": [
+   "stcgroup"
+  ],
+  "whois.nic.stockholm": [
+   "stockholm"
+  ],
+  "whois.nic.storage": [
+   "storage"
+  ],
+  "whois.nic.store": [
+   "store"
+  ],
+  "whois.nic.stream": [
+   "stream"
+  ],
+  "whois.nic.study": [
+   "study"
+  ],
+  "whois.nic.sucks": [
+   "sucks"
+  ],
+  "whois.nic.surf": [
+   "surf"
+  ],
+  "whois.nic.swiss": [
+   "swiss"
+  ],
+  "whois.nic.sydney": [
+   "sydney"
+  ],
+  "whois.nic.tab": [
+   "tab"
+  ],
+  "whois.nic.taipei": [
+   "taipei"
+  ],
+  "whois.nic.taobao": [
+   "taobao"
+  ],
+  "whois.nic.tatamotors": [
+   "tatamotors"
+  ],
+  "whois.nic.tatar": [
+   "tatar"
+  ],
+  "whois.nic.tattoo": [
+   "tattoo"
+  ],
+  "whois.nic.tc": [
+   "tc"
+  ],
+  "whois.nic.td": [
+   "td"
+  ],
+  "whois.nic.tdk": [
+   "tdk"
+  ],
+  "whois.nic.tech": [
+   "tech"
+  ],
+  "whois.nic.tel": [
+   "tel"
+  ],
+  "whois.nic.temasek": [
+   "temasek"
+  ],
+  "whois.nic.teva": [
+   "teva"
+  ],
+  "whois.nic.tf": [
+   "tf"
+  ],
+  "whois.nic.tg": [
+   "tg"
+  ],
+  "whois.nic.thd": [
+   "thd"
+  ],
+  "whois.nic.theatre": [
+   "theatre"
+  ],
+  "whois.nic.tiaa": [
+   "tiaa"
+  ],
+  "whois.nic.tickets": [
+   "tickets"
+  ],
+  "whois.nic.tirol": [
+   "tirol"
+  ],
+  "whois.nic.tl": [
+   "tl"
+  ],
+  "whois.nic.tm": [
+   "tm"
+  ],
+  "whois.nic.tmall": [
+   "tmall"
+  ],
+  "whois.nic.top": [
+   "top"
+  ],
+  "whois.nic.total": [
+   "total"
+  ],
+  "whois.nic.trade": [
+   "trade"
+  ],
+  "whois.nic.travelers": [
+   "travelers"
+  ],
+  "whois.nic.travelersinsurance": [
+   "travelersinsurance"
+  ],
+  "whois.nic.trv": [
+   "trv"
+  ],
+  "whois.nic.tube": [
+   "tube"
+  ],
+  "whois.nic.tui": [
+   "tui"
+  ],
+  "whois.nic.tv": [
+   "tv"
+  ],
+  "whois.nic.tvs": [
+   "tvs"
+  ],
+  "whois.nic.ubank": [
+   "ubank"
+  ],
+  "whois.nic.ubs": [
+   "ubs"
+  ],
+  "whois.nic.unicom": [
+   "unicom"
+  ],
+  "whois.nic.uno": [
+   "uno"
+  ],
+  "whois.nic.ups": [
+   "ups"
+  ],
+  "whois.nic.us": [
+   "us"
+  ],
+  "whois.nic.vanguard": [
+   "vanguard"
+  ],
+  "whois.nic.ve": [
+   "ve"
+  ],
+  "whois.nic.vegas": [
+   "vegas"
+  ],
+  "whois.nic.verisign": [
+   "verisign"
+  ],
+  "whois.nic.vg": [
+   "vg"
+  ],
+  "whois.nic.vig": [
+   "vig"
+  ],
+  "whois.nic.viking": [
+   "viking"
+  ],
+  "whois.nic.vip": [
+   "vip"
+  ],
+  "whois.nic.visa": [
+   "visa"
+  ],
+  "whois.nic.viva": [
+   "viva"
+  ],
+  "whois.nic.vodka": [
+   "vodka"
+  ],
+  "whois.nic.volvo": [
+   "volvo"
+  ],
+  "whois.nic.voting": [
+   "voting"
+  ],
+  "whois.nic.walmart": [
+   "walmart"
+  ],
+  "whois.nic.walter": [
+   "walter"
+  ],
+  "whois.nic.webcam": [
+   "webcam"
+  ],
+  "whois.nic.weber": [
+   "weber"
+  ],
+  "whois.nic.website": [
+   "website"
+  ],
+  "whois.nic.wedding": [
+   "wedding"
+  ],
+  "whois.nic.weibo": [
+   "weibo"
+  ],
+  "whois.nic.weir": [
+   "weir"
+  ],
+  "whois.nic.wf": [
+   "wf"
+  ],
+  "whois.nic.whoswho": [
+   "whoswho"
+  ],
+  "whois.nic.wien": [
+   "wien"
+  ],
+  "whois.nic.wiki": [
+   "wiki"
+  ],
+  "whois.nic.win": [
+   "win"
+  ],
+  "whois.nic.wme": [
+   "wme"
+  ],
+  "whois.nic.woodside": [
+   "woodside"
+  ],
+  "whois.nic.work": [
+   "work"
+  ],
+  "whois.nic.wtc": [
+   "wtc"
+  ],
+  "whois.nic.xerox": [
+   "xerox"
+  ],
+  "whois.nic.xin": [
+   "xin"
+  ],
+  "whois.nic.xn--11b4c3d": [
+   "xn--11b4c3d"
+  ],
+  "whois.nic.xn--1ck2e1b": [
+   "xn--1ck2e1b"
+  ],
+  "whois.nic.xn--3pxu8k": [
+   "xn--3pxu8k"
+  ],
+  "whois.nic.xn--42c2d9a": [
+   "xn--42c2d9a"
+  ],
+  "whois.nic.xn--4gbrim": [
+   "xn--4gbrim"
+  ],
+  "whois.nic.xn--55qw42g": [
+   "xn--55qw42g"
+  ],
+  "whois.nic.xn--5su34j936bgsg": [
+   "xn--5su34j936bgsg"
+  ],
+  "whois.nic.xn--80adxhks": [
+   "xn--80adxhks"
+  ],
+  "whois.nic.xn--80aqecdr1a": [
+   "xn--80aqecdr1a"
+  ],
+  "whois.nic.xn--80asehdb": [
+   "xn--80asehdb"
+  ],
+  "whois.nic.xn--80aswg": [
+   "xn--80aswg"
+  ],
+  "whois.nic.xn--8y0a063a": [
+   "xn--8y0a063a"
+  ],
+  "whois.nic.xn--9dbq2a": [
+   "xn--9dbq2a"
+  ],
+  "whois.nic.xn--9krt00a": [
+   "xn--9krt00a"
+  ],
+  "whois.nic.xn--b4w605ferd": [
+   "xn--b4w605ferd"
+  ],
+  "whois.nic.xn--bck1b9a5dre4c": [
+   "xn--bck1b9a5dre4c"
+  ],
+  "whois.nic.xn--c1avg": [
+   "xn--c1avg"
+  ],
+  "whois.nic.xn--c2br7g": [
+   "xn--c2br7g"
+  ],
+  "whois.nic.xn--cck2b3b": [
+   "xn--cck2b3b"
+  ],
+  "whois.nic.xn--d1acj3b": [
+   "xn--d1acj3b"
+  ],
+  "whois.nic.xn--eckvdtc9d": [
+   "xn--eckvdtc9d"
+  ],
+  "whois.nic.xn--fct429k": [
+   "xn--fct429k"
+  ],
+  "whois.nic.xn--fhbei": [
+   "xn--fhbei"
+  ],
+  "whois.nic.xn--fzys8d69uvgm": [
+   "xn--fzys8d69uvgm"
+  ],
+  "whois.nic.xn--g2xx48c": [
+   "xn--g2xx48c"
+  ],
+  "whois.nic.xn--gckr3f0f": [
+   "xn--gckr3f0f"
+  ],
+  "whois.nic.xn--gk3at1e": [
+   "xn--gk3at1e"
+  ],
+  "whois.nic.xn--i1b6b1a6a2e": [
+   "xn--i1b6b1a6a2e"
+  ],
+  "whois.nic.xn--j1aef": [
+   "xn--j1aef"
+  ],
+  "whois.nic.xn--jvr189m": [
+   "xn--jvr189m"
+  ],
+  "whois.nic.xn--kcrx77d1x4a": [
+   "xn--kcrx77d1x4a"
+  ],
+  "whois.nic.xn--kput3i": [
+   "xn--kput3i"
+  ],
+  "whois.nic.xn--mgba7c0bbn0a": [
+   "xn--mgba7c0bbn0a"
+  ],
+  "whois.nic.xn--mgbab2bd": [
+   "xn--mgbab2bd"
+  ],
+  "whois.nic.xn--mgbca7dzdo": [
+   "xn--mgbca7dzdo"
+  ],
+  "whois.nic.xn--mgbi4ecexp": [
+   "xn--mgbi4ecexp"
+  ],
+  "whois.nic.xn--mk1bu44c": [
+   "xn--mk1bu44c"
+  ],
+  "whois.nic.xn--mxtq1m": [
+   "xn--mxtq1m"
+  ],
+  "whois.nic.xn--ngbc5azd": [
+   "xn--ngbc5azd"
+  ],
+  "whois.nic.xn--ngbe9e0a": [
+   "xn--ngbe9e0a"
+  ],
+  "whois.nic.xn--ngbrx": [
+   "xn--ngbrx"
+  ],
+  "whois.nic.xn--nqv7f": [
+   "xn--nqv7f"
+  ],
+  "whois.nic.xn--nqv7fs00ema": [
+   "xn--nqv7fs00ema"
+  ],
+  "whois.nic.xn--pssy2u": [
+   "xn--pssy2u"
+  ],
+  "whois.nic.xn--rovu88b": [
+   "xn--rovu88b"
+  ],
+  "whois.nic.xn--ses554g": [
+   "xn--ses554g"
+  ],
+  "whois.nic.xn--t60b56a": [
+   "xn--t60b56a"
+  ],
+  "whois.nic.xn--tckwe": [
+   "xn--tckwe"
+  ],
+  "whois.nic.xn--tiq49xqyj": [
+   "xn--tiq49xqyj"
+  ],
+  "whois.nic.xn--vermgensberater-ctb": [
+   "xn--vermgensberater-ctb"
+  ],
+  "whois.nic.xn--vermgensberatung-pwb": [
+   "xn--vermgensberatung-pwb"
+  ],
+  "whois.nic.xn--w4r85el8fhu5dnra": [
+   "xn--w4r85el8fhu5dnra"
+  ],
+  "whois.nic.xn--w4rs40l": [
+   "xn--w4rs40l"
+  ],
+  "whois.nic.xn--zfr164b": [
+   "xn--zfr164b"
+  ],
+  "whois.nic.xxx": [
+   "xxx"
+  ],
+  "whois.nic.xyz": [
+   "xyz"
+  ],
+  "whois.nic.yachts": [
+   "yachts"
+  ],
+  "whois.nic.yahoo": [
+   "yahoo"
+  ],
+  "whois.nic.yandex": [
+   "yandex"
+  ],
+  "whois.nic.yoga": [
+   "yoga"
+  ],
+  "whois.nic.yt": [
+   "yt"
+  ],
+  "whois.nic.zero": [
+   "zero"
+  ],
+  "whois.nic.zuerich": [
+   "zuerich"
+  ],
+  "whois.nixiregistry.in": [
+   "in",
+   "xn--2scrj9c",
+   "xn--3hcrj9c",
+   "xn--45br5cyl",
+   "xn--45brj9c",
+   "xn--fpcrj9c3d",
+   "xn--gecrj9c",
+   "xn--h2breg3eve",
+   "xn--h2brj9c",
+   "xn--h2brj9c8c",
+   "xn--mgbbh1a",
+   "xn--mgbbh1a71e",
+   "xn--mgbgu82a",
+   "xn--rvc1e0am3e",
+   "xn--s9brj9c",
+   "xn--xkc2dl3a5ee0h"
+  ],
+  "whois.norid.no": [
+   "no"
+  ],
+  "whois.pknic.net.pk": [
+   "pk"
+  ],
+  "whois.pnina.ps": [
+   "xn--ygbi2ammx"
+  ],
+  "whois.publicinterestregistry.org": [
+   "org"
+  ],
+  "whois.punktum.dk": [
+   "dk"
+  ],
+  "whois.register.bg": [
+   "bg"
+  ],
+  "whois.register.si": [
+   "si"
+  ],
+  "whois.registre.bf": [
+   "bf"
+  ],
+  "whois.registre.ma": [
+   "ma"
+  ],
+  "whois.registro.br": [
+   "br"
+  ],
+  "whois.registry.click": [
+   "click",
+   "country",
+   "diy",
+   "feedback",
+   "food",
+   "forum",
+   "hiv",
+   "lifestyle",
+   "living",
+   "pid",
+   "property",
+   "sexy",
+   "trust",
+   "vana"
+  ],
+  "whois.registry.co": [
+   "co"
+  ],
+  "whois.registry.gift": [
+   "gift"
+  ],
+  "whois.registry.gov.mm": [
+   "mm"
+  ],
+  "whois.registry.gy": [
+   "gy"
+  ],
+  "whois.registry.hm": [
+   "hm"
+  ],
+  "whois.registry.om": [
+   "om",
+   "xn--mgb9awbf"
+  ],
+  "whois.registry.pf": [
+   "pf"
+  ],
+  "whois.registry.qa": [
+   "qa",
+   "xn--wgbl6a"
+  ],
+  "whois.registryservices.music": [
+   "music"
+  ],
+  "whois.ricta.org.rw": [
+   "rw"
+  ],
+  "whois.rnids.rs": [
+   "rs",
+   "xn--90a3ac"
+  ],
+  "whois.rotld.ro": [
+   "ro"
+  ],
+  "whois.ryce-rsp.com": [
+   "cologne",
+   "koeln"
+  ],
+  "whois.sgnic.sg": [
+   "sg"
+  ],
+  "whois.sk-nic.sk": [
+   "sk"
+  ],
+  "whois.sr": [
+   "sr"
+  ],
+  "whois.sx": [
+   "sx"
+  ],
+  "whois.ta.sgnic.sg": [
+   "xn--clchc0ea0b2g2a9gcd"
+  ],
+  "whois.tcinet.ru": [
+   "ru",
+   "su",
+   "xn--p1ai"
+  ],
+  "whois.teleinfo.cn": [
+   "anquan",
+   "shouji",
+   "xn--3ds443g",
+   "xn--fiq228c5hs",
+   "xn--vuq861b",
+   "yun"
+  ],
+  "whois.thnic.co.th": [
+   "th",
+   "xn--o3cw4h"
+  ],
+  "whois.tld.ee": [
+   "ee"
+  ],
+  "whois.tld.mu": [
+   "mu"
+  ],
+  "whois.tld.sy": [
+   "sy",
+   "xn--ogbpf8fl"
+  ],
+  "whois.tonicregistry.to": [
+   "to"
+  ],
+  "whois.trabis.gov.tr": [
+   "tr"
+  ],
+  "whois.twnic.net.tw": [
+   "tw",
+   "xn--kprw13d",
+   "xn--kpry57d"
+  ],
+  "whois.tznic.or.tz": [
+   "tz"
+  ],
+  "whois.ua": [
+   "ua"
+  ],
+  "whois.uniregistry.net": [
+   "link"
+  ],
+  "whois.verisign-grs.com": [
+   "com",
+   "net"
+  ],
+  "whois.weare.ie": [
+   "ie"
+  ],
+  "whois.website.ws": [
+   "ws"
+  ],
+  "whois.y.net.ye": [
+   "ye"
+  ],
+  "whois.zh.sgnic.sg": [
+   "xn--yfro4i67o"
+  ],
+  "whois.zicta.zm": [
+   "zm"
+  ],
+  "whois1.nic.bi": [
+   "bi"
+  ],
+  "www.whois.fj": [
+   "fj"
+  ]
+ },
+ "none": [
+  "al",
+  "ao",
+  "aq",
+  "az",
+  "ba",
+  "bb",
+  "bd",
+  "bs",
+  "bt",
+  "bv",
+  "bz",
+  "cd",
+  "cg",
+  "ck",
+  "cu",
+  "cw",
+  "cy",
+  "dj",
+  "eg",
+  "er",
+  "et",
+  "fk",
+  "ga",
+  "gb",
+  "gm",
+  "gr",
+  "gt",
+  "gu",
+  "gw",
+  "jm",
+  "kh",
+  "km",
+  "kp",
+  "kw",
+  "lc",
+  "lk",
+  "lr",
+  "mh",
+  "mil",
+  "mp",
+  "mt",
+  "mv",
+  "ne",
+  "ni",
+  "np",
+  "nr",
+  "pa",
+  "ph",
+  "ps",
+  "py",
+  "sj",
+  "sl",
+  "sv",
+  "sz",
+  "tj",
+  "tt",
+  "va",
+  "vn",
+  "xn--54b7fta0cc",
+  "xn--fzc2c9e2c",
+  "xn--mgbai9azgqp6j",
+  "xn--mgbayh7gpa",
+  "xn--mgbc0a9azcg",
+  "xn--mgbpl2fh",
+  "xn--node",
+  "xn--qxam",
+  "xn--wgbh1c",
+  "xn--xkc2al3hye2a",
+  "za",
+  "zw"
+ ],
+ "backends": {
+  "107.154.248.139": [
+   "rdap.nic.brussels",
+   "rdap.nic.vlaanderen"
+  ],
+  "122.155.23.55": [
+   "rdap.nic.scb",
+   "whois.nic.scb"
+  ],
+  "144.120.141.63": [
+   "www.rdap.fj",
+   "www.whois.fj"
+  ],
+  "150.242.159.30": [
+   "rdap.zdnsgtld.com",
+   "whois.gtld.knet.cn",
+   "whois.gtld.zdns.cn",
+   "whois.nic.icbc"
+  ],
+  "152.70.248.228": [
+   "nic.samsung",
+   "whois.nic.samsung"
+  ],
+  "170.238.3.17": [
+   "rdap.registry.ec",
+   "whois.nic.ec"
+  ],
+  "176.121.20.12": [
+   "whois.nic.moscow",
+   "whois.nic.xn--80adxhks"
+  ],
+  "185.17.236.10": [
+   "rdap.nic.sd",
+   "whois.nic.sd"
+  ],
+  "185.17.236.14": [
+   "rdap.nic.zm",
+   "whois.zicta.zm"
+  ],
+  "185.17.236.26": [
+   "rdap.nic.cm",
+   "whois.nic.cm"
+  ],
+  "185.17.236.36": [
+   "rdap.nic.cx",
+   "rdap.nic.gs",
+   "rdap.nic.hn",
+   "rdap.nic.ht",
+   "rdap.nic.nf",
+   "rdap.registry.gy",
+   "whois.nic.af",
+   "whois.nic.cx",
+   "whois.nic.gs",
+   "whois.nic.hn",
+   "whois.nic.ht",
+   "whois.nic.ki",
+   "whois.nic.nf",
+   "whois.registry.gy"
+  ],
+  "185.17.237.203": [
+   "rdap.lbdr.org.lb",
+   "whois.lbdr.org.lb"
+  ],
+  "185.17.237.207": [
+   "rdap.nic.ss",
+   "whois.nic.ss"
+  ],
+  "185.17.238.227": [
+   "rdap.nic.pg",
+   "whois.nic.pg"
+  ],
+  "185.17.239.9": [
+   "rdap.nic.ms",
+   "whois.nic.ms"
+  ],
+  "192.68.126.30": [
+   "ccwhois.verisign-grs.com",
+   "whois.nic.comsec",
+   "whois.nic.verisign",
+   "whois.nic.xn--11b4c3d",
+   "whois.nic.xn--3pxu8k",
+   "whois.nic.xn--42c2d9a",
+   "whois.nic.xn--9dbq2a",
+   "whois.nic.xn--c2br7g",
+   "whois.nic.xn--fhbei",
+   "whois.nic.xn--j1aef",
+   "whois.nic.xn--mk1bu44c",
+   "whois.nic.xn--pssy2u",
+   "whois.nic.xn--t60b56a",
+   "whois.nic.xn--tckwe"
+  ],
+  "193.56.204.46": [
+   "rdap.ryce-rsp.com",
+   "whois.ryce-rsp.com"
+  ],
+  "195.38.160.60": [
+   "rdap.cctld.kg",
+   "whois.kg"
+  ],
+  "196.1.4.60": [
+   "rdap.kenic.or.ke",
+   "whois.kenic.or.ke"
+  ],
+  "196.10.217.165": [
+   "rdap.nic.ml",
+   "whois.nic.ml"
+  ],
+  "196.216.162.76": [
+   "rdap.tznic.or.tz",
+   "whois.tznic.or.tz"
+  ],
+  "196.29.59.234": [
+   "rdap.nic.capetown",
+   "rdap.nic.durban",
+   "rdap.nic.joburg",
+   "whois.nic.capetown",
+   "whois.nic.durban",
+   "whois.nic.joburg"
+  ],
+  "196.29.59.245": [
+   "rdap.nic.africa",
+   "whois.nic.africa"
+  ],
+  "196.29.59.251": [
+   "rdap-merck.dns.business",
+   "whois.nic.merck"
+  ],
+  "196.43.214.23": [
+   "rdap.nic.mg",
+   "whois.nic.mg"
+  ],
+  "196.49.7.180": [
+   "rdap.ricta.org.rw",
+   "whois.ricta.org.rw"
+  ],
+  "200.107.82.36": [
+   "rdap.nic.cr",
+   "whois.nic.cr"
+  ],
+  "2409:8700:6c01::2470:1907": [
+   "whois.nic.xn--kput3i",
+   "whois.teleinfo.cn"
+  ],
+  "2a02:850:12::12": [
+   "rdap.nic.ikano",
+   "whois.nic.ikano"
+  ],
+  "2a02:850:12::6": [
+   "rdap.nic.berlin",
+   "whois.nic.berlin"
+  ],
+  "2a02:850:12::8": [
+   "rdap.nic.hamburg",
+   "whois.nic.hamburg"
+  ],
+  "2a05:d014:df2:6c00:5e4:11bf:85ae:d75": [
+   "rdap.nic.aco",
+   "rdap.nic.gea",
+   "rdap.nic.schaeffler"
+  ],
+  "3.131.63.203": [
+   "rdap.nic.cv",
+   "whois.nic.cv"
+  ],
+  "62.68.40.234": [
+   "rdap.nic.ly",
+   "whois.nic.ly"
+  ],
+  "95.179.219.63": [
+   "whois.gg",
+   "whois.je"
+  ],
+  "aws.mobile-registry.com": [
+   "rdap.mobile-registry.com",
+   "whois.nic.blockbuster",
+   "whois.nic.data",
+   "whois.nic.dish",
+   "whois.nic.dot",
+   "whois.nic.dtv",
+   "whois.nic.dvr",
+   "whois.nic.latino",
+   "whois.nic.mobile",
+   "whois.nic.ollo",
+   "whois.nic.ott",
+   "whois.nic.phone",
+   "whois.nic.sling"
+  ],
+  "aws.nic.yandex": [
+   "rdap.nic.yandex",
+   "whois.nic.yandex"
+  ],
+  "aws.nixiregistry.in": [
+   "rdap.nixiregistry.in",
+   "whois.nixiregistry.in"
+  ],
+  "aws.odregistry.com": [
+   "rdap.nic.locker",
+   "whois.nic.locker"
+  ],
+  "aws.radix.host": [
+   "rdap.radix.host",
+   "whois.nic.fun",
+   "whois.nic.host",
+   "whois.nic.online",
+   "whois.nic.press",
+   "whois.nic.pw",
+   "whois.nic.site",
+   "whois.nic.space",
+   "whois.nic.store",
+   "whois.nic.tech",
+   "whois.nic.uno",
+   "whois.nic.website"
+  ],
+  "aws.registry.bar": [
+   "rdap.registry.bar",
+   "whois.nic.bar",
+   "whois.nic.rest"
+  ],
+  "aws.registry.click": [
+   "rdap.registry.click",
+   "whois.nic.observer",
+   "whois.nic.realty",
+   "whois.registry.click"
+  ],
+  "aws.registry.cloud": [
+   "rdap.registry.cloud",
+   "whois.nic.cloud"
+  ],
+  "aws.registry.coop": [
+   "rdap.registry.coop",
+   "whois.nic.coop",
+   "whois.nic.creditunion"
+  ],
+  "aws.registry.gift": [
+   "rdap.registry.gift",
+   "whois.registry.gift"
+  ],
+  "aws.registry.hiphop": [
+   "rdap.registry.hiphop",
+   "whois.nic.hiphop"
+  ],
+  "aws.registry.kfh": [
+   "rdap.registry.kfh",
+   "whois.nic.kfh",
+   "whois.nic.xn--ngbe9e0a"
+  ],
+  "aws.registry.love": [
+   "rdap.registry.love",
+   "whois.nic.love"
+  ],
+  "aws.registryservices.music": [
+   "rdap.registryservices.music",
+   "whois.registryservices.music"
+  ],
+  "aws.tonicregistry.to": [
+   "rdap.tonicregistry.to",
+   "whois.tonicregistry.to"
+  ],
+  "front-1m.nic.bostik": [
+   "rdap.nic.bostik",
+   "whois.nic.bostik"
+  ],
+  "front-1m.nic.mma": [
+   "rdap.nic.mma",
+   "whois.nic.mma"
+  ],
+  "front-1m.nic.museum": [
+   "rdap.nic.museum",
+   "whois.nic.museum"
+  ],
+  "front-1m.nic.sn": [
+   "rdap.nic.sn",
+   "whois.nic.sn"
+  ],
+  "front-1m.nic.sncf": [
+   "rdap.nic.sncf",
+   "whois.nic.sncf"
+  ],
+  "front-1m.nic.total": [
+   "rdap.nic.total",
+   "whois.nic.total"
+  ],
+  "front-1t.nic.fr": [
+   "rdap.nic.fr",
+   "whois.nic.fr"
+  ],
+  "front-1t.nic.pm": [
+   "rdap.nic.pm",
+   "whois.nic.pm"
+  ],
+  "front-1t.nic.re": [
+   "rdap.nic.re",
+   "whois.nic.re"
+  ],
+  "front-1t.nic.tf": [
+   "rdap.nic.tf",
+   "whois.nic.tf"
+  ],
+  "front-1t.nic.wf": [
+   "rdap.nic.wf",
+   "whois.nic.wf"
+  ],
+  "front-1t.nic.yt": [
+   "rdap.nic.yt",
+   "whois.nic.yt"
+  ],
+  "front-3t.nic.alsace": [
+   "rdap.nic.alsace",
+   "whois.nic.alsace"
+  ],
+  "front-3t.nic.bzh": [
+   "rdap.nic.bzh",
+   "whois.nic.bzh"
+  ],
+  "front-3t.nic.corsica": [
+   "rdap.nic.corsica",
+   "whois.nic.corsica"
+  ],
+  "front-3t.nic.gf": [
+   "rdap.nic.gf",
+   "whois.nic.gf"
+  ],
+  "front-3t.nic.leclerc": [
+   "rdap.nic.leclerc",
+   "whois.nic.leclerc"
+  ],
+  "front-3t.nic.mq": [
+   "rdap.nic.mq",
+   "whois.nic.mq"
+  ],
+  "front-3t.nic.ovh": [
+   "rdap.nic.ovh",
+   "whois.nic.ovh"
+  ],
+  "front-3t.nic.paris": [
+   "rdap.nic.paris",
+   "whois.nic.paris"
+  ],
+  "lb-regser.register.si": [
+   "rdap.register.si",
+   "whois.register.si"
+  ],
+  "prod-lbapp-aws.bhregistry.bh": [
+   "rdap.bhregistry.bh",
+   "whois.bhregistry.bh"
+  ],
+  "rdap.aeda.net.ae": [
+   "rdap.nic.abudhabi",
+   "rdap.nic.arab",
+   "rdap.nic.dubai",
+   "rdap.nic.xn--mgbca7dzdo",
+   "rdap.nic.xn--ngbrx"
+  ],
+  "rdap.prod.us-west-2.aws.dnrs.godaddy": [
+   "rdap.nic.aaa",
+   "rdap.nic.aarp",
+   "rdap.nic.able",
+   "rdap.nic.abogado",
+   "rdap.nic.accountant",
+   "rdap.nic.adult",
+   "rdap.nic.aetna",
+   "rdap.nic.afl",
+   "rdap.nic.aig",
+   "rdap.nic.airtel",
+   "rdap.nic.ally",
+   "rdap.nic.americanexpress",
+   "rdap.nic.americanfamily",
+   "rdap.nic.amex",
+   "rdap.nic.amfam",
+   "rdap.nic.amica",
+   "rdap.nic.analytics",
+   "rdap.nic.anz",
+   "rdap.nic.aramco",
+   "rdap.nic.athleta",
+   "rdap.nic.auspost",
+   "rdap.nic.axa",
+   "rdap.nic.banamex",
+   "rdap.nic.bank",
+   "rdap.nic.baseball",
+   "rdap.nic.basketball",
+   "rdap.nic.beer",
+   "rdap.nic.bharti",
+   "rdap.nic.bible",
+   "rdap.nic.bid",
+   "rdap.nic.biz",
+   "rdap.nic.blackfriday",
+   "rdap.nic.booking",
+   "rdap.nic.boston",
+   "rdap.nic.buzz",
+   "rdap.nic.calvinklein",
+   "rdap.nic.capitalone",
+   "rdap.nic.caravan",
+   "rdap.nic.casa",
+   "rdap.nic.catholic",
+   "rdap.nic.cba",
+   "rdap.nic.cbn",
+   "rdap.nic.cbre",
+   "rdap.nic.chase",
+   "rdap.nic.chintai",
+   "rdap.nic.cisco",
+   "rdap.nic.citi",
+   "rdap.nic.club",
+   "rdap.nic.commbank",
+   "rdap.nic.compare",
+   "rdap.nic.cooking",
+   "rdap.nic.courses",
+   "rdap.nic.cpa",
+   "rdap.nic.cricket",
+   "rdap.nic.cuisinella",
+   "rdap.nic.date",
+   "rdap.nic.dds",
+   "rdap.nic.dell",
+   "rdap.nic.design",
+   "rdap.nic.download",
+   "rdap.nic.dupont",
+   "rdap.nic.earth",
+   "rdap.nic.faith",
+   "rdap.nic.farmers",
+   "rdap.nic.fashion",
+   "rdap.nic.ferrero",
+   "rdap.nic.film",
+   "rdap.nic.fishing",
+   "rdap.nic.fit",
+   "rdap.nic.flickr",
+   "rdap.nic.flir",
+   "rdap.nic.ford",
+   "rdap.nic.fox",
+   "rdap.nic.frontier",
+   "rdap.nic.ftr",
+   "rdap.nic.gap",
+   "rdap.nic.garden",
+   "rdap.nic.gay",
+   "rdap.nic.george",
+   "rdap.nic.godaddy",
+   "rdap.nic.grainger",
+   "rdap.nic.grocery",
+   "rdap.nic.hbo",
+   "rdap.nic.health",
+   "rdap.nic.homegoods",
+   "rdap.nic.homesense",
+   "rdap.nic.horse",
+   "rdap.nic.hotels",
+   "rdap.nic.hsbc",
+   "rdap.nic.hyatt",
+   "rdap.nic.ibm",
+   "rdap.nic.ink",
+   "rdap.nic.insurance",
+   "rdap.nic.intuit",
+   "rdap.nic.ipiranga",
+   "rdap.nic.itau",
+   "rdap.nic.jmp",
+   "rdap.nic.jpmorgan",
+   "rdap.nic.kpmg",
+   "rdap.nic.krd",
+   "rdap.nic.lanxess",
+   "rdap.nic.latrobe",
+   "rdap.nic.law",
+   "rdap.nic.lifeinsurance",
+   "rdap.nic.lilly",
+   "rdap.nic.lincoln",
+   "rdap.nic.loan",
+   "rdap.nic.luxe",
+   "rdap.nic.marshalls",
+   "rdap.nic.mattel",
+   "rdap.nic.melbourne",
+   "rdap.nic.men",
+   "rdap.nic.menu",
+   "rdap.nic.merckmsd",
+   "rdap.nic.miami",
+   "rdap.nic.mint",
+   "rdap.nic.mlb",
+   "rdap.nic.moe",
+   "rdap.nic.monash",
+   "rdap.nic.moto",
+   "rdap.nic.msd",
+   "rdap.nic.nba",
+   "rdap.nic.netbank",
+   "rdap.nic.netflix",
+   "rdap.nic.neustar",
+   "rdap.nic.nfl",
+   "rdap.nic.nike",
+   "rdap.nic.norton",
+   "rdap.nic.nyc",
+   "rdap.nic.olayan",
+   "rdap.nic.olayangroup",
+   "rdap.nic.one",
+   "rdap.nic.open",
+   "rdap.nic.osaka",
+   "rdap.nic.party",
+   "rdap.nic.pfizer",
+   "rdap.nic.philips",
+   "rdap.nic.photo",
+   "rdap.nic.physio",
+   "rdap.nic.ping",
+   "rdap.nic.porn",
+   "rdap.nic.praxi",
+   "rdap.nic.pru",
+   "rdap.nic.prudential",
+   "rdap.nic.racing",
+   "rdap.nic.review",
+   "rdap.nic.rodeo",
+   "rdap.nic.rugby",
+   "rdap.nic.samsclub",
+   "rdap.nic.sandvik",
+   "rdap.nic.sandvikcoromant",
+   "rdap.nic.sas",
+   "rdap.nic.schmidt",
+   "rdap.nic.science",
+   "rdap.nic.seek",
+   "rdap.nic.select",
+   "rdap.nic.seven",
+   "rdap.nic.sex",
+   "rdap.nic.staples",
+   "rdap.nic.statefarm",
+   "rdap.nic.stream",
+   "rdap.nic.study",
+   "rdap.nic.sucks",
+   "rdap.nic.surf",
+   "rdap.nic.sydney",
+   "rdap.nic.tab",
+   "rdap.nic.taipei",
+   "rdap.nic.target",
+   "rdap.nic.tattoo",
+   "rdap.nic.tdk",
+   "rdap.nic.teva",
+   "rdap.nic.tjmaxx",
+   "rdap.nic.tjx",
+   "rdap.nic.tkmaxx",
+   "rdap.nic.trade",
+   "rdap.nic.tv",
+   "rdap.nic.vip",
+   "rdap.nic.vivo",
+   "rdap.nic.vodka",
+   "rdap.nic.voting",
+   "rdap.nic.walmart",
+   "rdap.nic.walter",
+   "rdap.nic.weather",
+   "rdap.nic.weatherchannel",
+   "rdap.nic.webcam",
+   "rdap.nic.wedding",
+   "rdap.nic.wiki",
+   "rdap.nic.williamhill",
+   "rdap.nic.win",
+   "rdap.nic.winners",
+   "rdap.nic.woodside",
+   "rdap.nic.work",
+   "rdap.nic.wtc",
+   "rdap.nic.xerox",
+   "rdap.nic.xn--80aqecdr1a",
+   "rdap.nic.xn--g2xx48c",
+   "rdap.nic.xn--kcrx77d1x4a",
+   "rdap.nic.xn--mgba3a3ejt",
+   "rdap.nic.xn--mgba7c0bbn0a",
+   "rdap.nic.xn--mgbi4ecexp",
+   "rdap.nic.xn--ngbc5azd",
+   "rdap.nic.xn--tiq49xqyj",
+   "rdap.nic.xxx",
+   "rdap.nic.yoga"
+  ],
+  "unr-aws.uniregistry.net": [
+   "rdap.uniregistry.net",
+   "whois.uniregistry.net"
+  ],
+  "vmwhoisfe1.whoswho.tango.dtm.knipp.de": [
+   "rdap.nic.whoswho",
+   "whois.nic.whoswho"
+  ],
+  "whois-fe1.prod.alstom.tango.dtm.knipp.de": [
+   "rdap.nic.alstom",
+   "whois.nic.alstom"
+  ],
+  "whois-fe1.prod.bauhaus.tango.dtm.knipp.de": [
+   "rdap.nic.bauhaus",
+   "whois.nic.bauhaus"
+  ],
+  "whois-fe1.prod.bayern.tango.dtm.knipp.de": [
+   "rdap.nic.bayern",
+   "whois.nic.bayern"
+  ],
+  "whois-fe1.prod.bazaar.tango.dtm.knipp.de": [
+   "rdap.nic.xn--mgbab2bd",
+   "whois.nic.xn--mgbab2bd"
+  ],
+  "whois-fe1.prod.cat.tango.dtm.knipp.de": [
+   "rdap.nic.cat",
+   "whois.nic.cat"
+  ],
+  "whois-fe1.prod.erni.tango.dtm.knipp.de": [
+   "rdap.nic.erni",
+   "whois.nic.erni"
+  ],
+  "whois-fe1.prod.eurovision.tango.dtm.knipp.de": [
+   "rdap.nic.eurovision",
+   "whois.nic.eurovision"
+  ],
+  "whois-fe1.prod.eus.tango.dtm.knipp.de": [
+   "rdap.nic.eus",
+   "whois.nic.eus"
+  ],
+  "whois-fe1.prod.kyronline.tango.dtm.knipp.de": [
+   "rdap.nic.xn--80asehdb",
+   "whois.nic.xn--80asehdb"
+  ],
+  "whois-fe1.prod.kyrsite.tango.dtm.knipp.de": [
+   "rdap.nic.xn--80aswg",
+   "whois.nic.xn--80aswg"
+  ],
+  "whois-fe1.prod.man.tango.dtm.knipp.de": [
+   "rdap.nic.man",
+   "whois.nic.man"
+  ],
+  "whois-fe1.prod.quebec.tango.dtm.knipp.de": [
+   "rdap.nic.quebec",
+   "whois.nic.quebec"
+  ],
+  "whois-fe1.prod.scot.tango.dtm.knipp.de": [
+   "rdap.nic.scot",
+   "whois.nic.scot"
+  ],
+  "whois-fe1.prod.sport.tango.dtm.knipp.de": [
+   "rdap.nic.sport",
+   "whois.nic.sport"
+  ],
+  "whois-fe1.prod.swiss.tango.dtm.knipp.de": [
+   "rdap.nic.swiss",
+   "whois.nic.swiss"
+  ],
+  "whois-fe1.prod.tube.tango.dtm.knipp.de": [
+   "rdap.nic.tube",
+   "whois.nic.tube"
+  ],
+  "whois-fe2.prod.ad.tango.dtm.knipp.de": [
+   "rdap.nic.ad",
+   "whois.nic.ad"
+  ],
+  "whois-fe2.prod.barcelona.tango.dtm.knipp.de": [
+   "rdap.nic.barcelona",
+   "whois.nic.barcelona"
+  ],
+  "whois-fe2.prod.bcn.tango.dtm.knipp.de": [
+   "rdap.nic.bcn",
+   "whois.nic.bcn"
+  ],
+  "whois-fe2.prod.gal.tango.dtm.knipp.de": [
+   "rdap.nic.gal",
+   "whois.nic.gal"
+  ],
+  "whois-fe2.prod.gmx.tango.dtm.knipp.de": [
+   "rdap.nic.gmx",
+   "whois.nic.gmx"
+  ],
+  "whois-fe2.prod.ifm.tango.dtm.knipp.de": [
+   "rdap.nic.ifm",
+   "whois.nic.ifm"
+  ],
+  "whois-fe2.prod.lacaixa.tango.dtm.knipp.de": [
+   "rdap.nic.lacaixa",
+   "whois.nic.lacaixa"
+  ],
+  "whois-fe2.prod.madrid.tango.dtm.knipp.de": [
+   "rdap.nic.madrid",
+   "whois.nic.madrid"
+  ],
+  "whois-fe2.prod.mango.tango.dtm.knipp.de": [
+   "rdap.nic.mango",
+   "whois.nic.mango"
+  ],
+  "whois-fe2.prod.nrw.tango.dtm.knipp.de": [
+   "rdap.nic.nrw",
+   "whois.nic.nrw"
+  ],
+  "whois-fe2.prod.sap.tango.dtm.dtm.knipp.de": [
+   "rdap.nic.sap",
+   "whois.nic.sap"
+  ],
+  "whois-fe2.prod.seat.tango.dtm.knipp.de": [
+   "rdap.nic.seat",
+   "whois.nic.seat"
+  ],
+  "whois-fe2.prod.tel.tango.dtm.knipp.de": [
+   "rdap.nic.tel",
+   "whois.nic.tel"
+  ],
+  "whois.centralnicregistry.com": [
+   "whois.nic.allfinanz",
+   "whois.nic.aquarelle",
+   "whois.nic.art",
+   "whois.nic.audio",
+   "whois.nic.auto",
+   "whois.nic.autos",
+   "whois.nic.baby",
+   "whois.nic.beauty",
+   "whois.nic.best",
+   "whois.nic.bmw",
+   "whois.nic.boats",
+   "whois.nic.bond",
+   "whois.nic.box",
+   "whois.nic.build",
+   "whois.nic.cam",
+   "whois.nic.car",
+   "whois.nic.cars",
+   "whois.nic.case",
+   "whois.nic.ceo",
+   "whois.nic.cfd",
+   "whois.nic.christmas",
+   "whois.nic.college",
+   "whois.nic.cyou",
+   "whois.nic.dealer",
+   "whois.nic.deloitte",
+   "whois.nic.diet",
+   "whois.nic.dvag",
+   "whois.nic.fans",
+   "whois.nic.flowers",
+   "whois.nic.fm",
+   "whois.nic.fo",
+   "whois.nic.fresenius",
+   "whois.nic.frl",
+   "whois.nic.game",
+   "whois.nic.gd",
+   "whois.nic.gent",
+   "whois.nic.gl",
+   "whois.nic.guitars",
+   "whois.nic.hair",
+   "whois.nic.help",
+   "whois.nic.homes",
+   "whois.nic.hosting",
+   "whois.nic.icu",
+   "whois.nic.inc",
+   "whois.nic.lat",
+   "whois.nic.lidl",
+   "whois.nic.llp",
+   "whois.nic.lol",
+   "whois.nic.london",
+   "whois.nic.lpl",
+   "whois.nic.lplfinancial",
+   "whois.nic.luxury",
+   "whois.nic.makeup",
+   "whois.nic.mini",
+   "whois.nic.mom",
+   "whois.nic.monster",
+   "whois.nic.motorcycles",
+   "whois.nic.nokia",
+   "whois.nic.ooo",
+   "whois.nic.pics",
+   "whois.nic.pohl",
+   "whois.nic.protection",
+   "whois.nic.qpon",
+   "whois.nic.quest",
+   "whois.nic.radio",
+   "whois.nic.reit",
+   "whois.nic.rent",
+   "whois.nic.ruhr",
+   "whois.nic.saarland",
+   "whois.nic.sbs",
+   "whois.nic.schwarz",
+   "whois.nic.security",
+   "whois.nic.sfr",
+   "whois.nic.skin",
+   "whois.nic.smart",
+   "whois.nic.stc",
+   "whois.nic.stcgroup",
+   "whois.nic.storage",
+   "whois.nic.theatre",
+   "whois.nic.tickets",
+   "whois.nic.tui",
+   "whois.nic.vg",
+   "whois.nic.viva",
+   "whois.nic.wme",
+   "whois.nic.xn--4gbrim",
+   "whois.nic.xn--vermgensberater-ctb",
+   "whois.nic.xn--vermgensberatung-pwb",
+   "whois.nic.xyz",
+   "whois.nic.yachts",
+   "whois.nic.zuerich"
+  ],
+  "whois.gtld.knet.cn": [
+   "whois.nic.ren",
+   "whois.nic.top",
+   "whois.nic.unicom",
+   "whois.nic.xn--8y0a063a"
+  ],
+  "whois.identitydigital.gtm.iddg.io": [
+   "whois.afilias-srs.net",
+   "whois.identitydigital.services",
+   "whois.nic.abb",
+   "whois.nic.abbott",
+   "whois.nic.abc",
+   "whois.nic.ac",
+   "whois.nic.accenture",
+   "whois.nic.aeg",
+   "whois.nic.ag",
+   "whois.nic.agakhan",
+   "whois.nic.ai",
+   "whois.nic.airbus",
+   "whois.nic.akdn",
+   "whois.nic.alipay",
+   "whois.nic.allstate",
+   "whois.nic.aol",
+   "whois.nic.arte",
+   "whois.nic.asda",
+   "whois.nic.asia",
+   "whois.nic.audi",
+   "whois.nic.barclaycard",
+   "whois.nic.barclays",
+   "whois.nic.barefoot",
+   "whois.nic.bbt",
+   "whois.nic.bcg",
+   "whois.nic.beats",
+   "whois.nic.bestbuy",
+   "whois.nic.bloomberg",
+   "whois.nic.bm",
+   "whois.nic.bms",
+   "whois.nic.bnpparibas",
+   "whois.nic.boehringer",
+   "whois.nic.bofa",
+   "whois.nic.bosch",
+   "whois.nic.bradesco",
+   "whois.nic.cern",
+   "whois.nic.cfa",
+   "whois.nic.chanel",
+   "whois.nic.cipriani",
+   "whois.nic.citadel",
+   "whois.nic.clinique",
+   "whois.nic.clubmed",
+   "whois.nic.coupon",
+   "whois.nic.crs",
+   "whois.nic.cruise",
+   "whois.nic.delta",
+   "whois.nic.discover",
+   "whois.nic.edeka",
+   "whois.nic.emerck",
+   "whois.nic.ericsson",
+   "whois.nic.extraspace",
+   "whois.nic.fage",
+   "whois.nic.fedex",
+   "whois.nic.ferrari",
+   "whois.nic.fidelity",
+   "whois.nic.fido",
+   "whois.nic.frogans",
+   "whois.nic.gallo",
+   "whois.nic.gallup",
+   "whois.nic.genting",
+   "whois.nic.goodyear",
+   "whois.nic.hdfc",
+   "whois.nic.hdfcbank",
+   "whois.nic.hermes",
+   "whois.nic.hkt",
+   "whois.nic.homedepot",
+   "whois.nic.hughes",
+   "whois.nic.ice",
+   "whois.nic.imamat",
+   "whois.nic.io",
+   "whois.nic.ismaili",
+   "whois.nic.ist",
+   "whois.nic.istanbul",
+   "whois.nic.itv",
+   "whois.nic.jaguar",
+   "whois.nic.java",
+   "whois.nic.jeep",
+   "whois.nic.jio",
+   "whois.nic.jll",
+   "whois.nic.kerryhotels",
+   "whois.nic.kerryproperties",
+   "whois.nic.kids",
+   "whois.nic.kosher",
+   "whois.nic.kuokgroup",
+   "whois.nic.lamborghini",
+   "whois.nic.lamer",
+   "whois.nic.landrover",
+   "whois.nic.lasalle",
+   "whois.nic.lds",
+   "whois.nic.lefrak",
+   "whois.nic.lego",
+   "whois.nic.ltda",
+   "whois.nic.lundbeck",
+   "whois.nic.maif",
+   "whois.nic.marriott",
+   "whois.nic.mckinsey",
+   "whois.nic.me",
+   "whois.nic.mit",
+   "whois.nic.mn",
+   "whois.nic.mormon",
+   "whois.nic.nab",
+   "whois.nic.next",
+   "whois.nic.nextdirect",
+   "whois.nic.nikon",
+   "whois.nic.nissay",
+   "whois.nic.nowtv",
+   "whois.nic.nra",
+   "whois.nic.obi",
+   "whois.nic.oracle",
+   "whois.nic.orange",
+   "whois.nic.origins",
+   "whois.nic.pccw",
+   "whois.nic.pictet",
+   "whois.nic.pnc",
+   "whois.nic.post",
+   "whois.nic.progressive",
+   "whois.nic.pwc",
+   "whois.nic.redumbrella",
+   "whois.nic.reliance",
+   "whois.nic.rexroth",
+   "whois.nic.rich",
+   "whois.nic.richardli",
+   "whois.nic.ril",
+   "whois.nic.rogers",
+   "whois.nic.rwe",
+   "whois.nic.sanofi",
+   "whois.nic.saxo",
+   "whois.nic.sbi",
+   "whois.nic.sc",
+   "whois.nic.scholarships",
+   "whois.nic.sew",
+   "whois.nic.sh",
+   "whois.nic.shangrila",
+   "whois.nic.song",
+   "whois.nic.spa",
+   "whois.nic.srl",
+   "whois.nic.stada",
+   "whois.nic.star",
+   "whois.nic.statebank",
+   "whois.nic.stockholm",
+   "whois.nic.taobao",
+   "whois.nic.tatamotors",
+   "whois.nic.temasek",
+   "whois.nic.thd",
+   "whois.nic.tiaa",
+   "whois.nic.tmall",
+   "whois.nic.travelers",
+   "whois.nic.travelersinsurance",
+   "whois.nic.trv",
+   "whois.nic.tvs",
+   "whois.nic.ubank",
+   "whois.nic.ubs",
+   "whois.nic.ups",
+   "whois.nic.vanguard",
+   "whois.nic.vegas",
+   "whois.nic.vig",
+   "whois.nic.viking",
+   "whois.nic.visa",
+   "whois.nic.volvo",
+   "whois.nic.weber",
+   "whois.nic.weir",
+   "whois.nic.xin",
+   "whois.nic.xn--1ck2e1b",
+   "whois.nic.xn--5su34j936bgsg",
+   "whois.nic.xn--b4w605ferd",
+   "whois.nic.xn--bck1b9a5dre4c",
+   "whois.nic.xn--cck2b3b",
+   "whois.nic.xn--eckvdtc9d",
+   "whois.nic.xn--fct429k",
+   "whois.nic.xn--fzys8d69uvgm",
+   "whois.nic.xn--gckr3f0f",
+   "whois.nic.xn--gk3at1e",
+   "whois.nic.xn--jvr189m",
+   "whois.nic.xn--rovu88b",
+   "whois.nic.xn--w4r85el8fhu5dnra",
+   "whois.nic.xn--w4rs40l",
+   "whois.nic.yahoo",
+   "whois.nic.zero",
+   "whois.tld.mu"
+  ],
+  "whois.ngtld.cn": [
+   "whois.nic.sina",
+   "whois.nic.weibo",
+   "whois.nic.xn--55qw42g",
+   "whois.nic.xn--9krt00a",
+   "whois.nic.xn--zfr164b"
+  ],
+  "whois.pir.gtm.iddg.io": [
+   "whois.nic.charity",
+   "whois.nic.foundation",
+   "whois.nic.gives",
+   "whois.nic.giving",
+   "whois.nic.ngo",
+   "whois.nic.ong",
+   "whois.nic.xn--c1avg",
+   "whois.nic.xn--i1b6b1a6a2e",
+   "whois.nic.xn--nqv7f",
+   "whois.nic.xn--nqv7fs00ema",
+   "whois.publicinterestregistry.org"
+  ],
+  "whois1.prod.us-west-2.aws.dnrs.godaddy": [
+   "whois.nic.aarp",
+   "whois.nic.abogado",
+   "whois.nic.accountant",
+   "whois.nic.adult",
+   "whois.nic.airtel",
+   "whois.nic.americanfamily",
+   "whois.nic.amfam",
+   "whois.nic.basketball",
+   "whois.nic.beer",
+   "whois.nic.bharti",
+   "whois.nic.bible",
+   "whois.nic.bid",
+   "whois.nic.biz",
+   "whois.nic.blackfriday",
+   "whois.nic.boston",
+   "whois.nic.buzz",
+   "whois.nic.casa",
+   "whois.nic.chintai",
+   "whois.nic.club",
+   "whois.nic.compare",
+   "whois.nic.cooking",
+   "whois.nic.courses",
+   "whois.nic.cpa",
+   "whois.nic.cricket",
+   "whois.nic.date",
+   "whois.nic.dds",
+   "whois.nic.design",
+   "whois.nic.download",
+   "whois.nic.earth",
+   "whois.nic.faith",
+   "whois.nic.fashion",
+   "whois.nic.film",
+   "whois.nic.fishing",
+   "whois.nic.fit",
+   "whois.nic.garden",
+   "whois.nic.gay",
+   "whois.nic.grocery",
+   "whois.nic.horse",
+   "whois.nic.hotels",
+   "whois.nic.ink",
+   "whois.nic.krd",
+   "whois.nic.law",
+   "whois.nic.loan",
+   "whois.nic.luxe",
+   "whois.nic.melbourne",
+   "whois.nic.men",
+   "whois.nic.menu",
+   "whois.nic.miami",
+   "whois.nic.moe",
+   "whois.nic.monash",
+   "whois.nic.moto",
+   "whois.nic.nyc",
+   "whois.nic.olayan",
+   "whois.nic.olayangroup",
+   "whois.nic.one",
+   "whois.nic.osaka",
+   "whois.nic.party",
+   "whois.nic.photo",
+   "whois.nic.physio",
+   "whois.nic.ping",
+   "whois.nic.porn",
+   "whois.nic.racing",
+   "whois.nic.review",
+   "whois.nic.rodeo",
+   "whois.nic.rugby",
+   "whois.nic.science",
+   "whois.nic.select",
+   "whois.nic.sex",
+   "whois.nic.stream",
+   "whois.nic.study",
+   "whois.nic.sucks",
+   "whois.nic.surf",
+   "whois.nic.sydney",
+   "whois.nic.taipei",
+   "whois.nic.tattoo",
+   "whois.nic.tdk",
+   "whois.nic.teva",
+   "whois.nic.trade",
+   "whois.nic.tv",
+   "whois.nic.vip",
+   "whois.nic.vodka",
+   "whois.nic.voting",
+   "whois.nic.webcam",
+   "whois.nic.wedding",
+   "whois.nic.wiki",
+   "whois.nic.win",
+   "whois.nic.work",
+   "whois.nic.wtc",
+   "whois.nic.xn--g2xx48c",
+   "whois.nic.xn--mgba7c0bbn0a",
+   "whois.nic.xn--ngbc5azd",
+   "whois.nic.xxx",
+   "whois.nic.yoga"
+  ],
+  "whois2.prod.us-west-2.aws.dnrs.godaddy": [
+   "whois.nic.bank",
+   "whois.nic.insurance"
+  ],
+  "whois3.prod.us-west-2.aws.dnrs.godaddy": [
+   "whois.dnrs.vu",
+   "whois.nic.aaa",
+   "whois.nic.afl",
+   "whois.nic.ally",
+   "whois.nic.anz",
+   "whois.nic.auspost",
+   "whois.nic.baseball",
+   "whois.nic.capitalone",
+   "whois.nic.catholic",
+   "whois.nic.cba",
+   "whois.nic.commbank",
+   "whois.nic.cuisinella",
+   "whois.nic.fox",
+   "whois.nic.george",
+   "whois.nic.godaddy",
+   "whois.nic.ibm",
+   "whois.nic.latrobe",
+   "whois.nic.lifeinsurance",
+   "whois.nic.merckmsd",
+   "whois.nic.msd",
+   "whois.nic.netbank",
+   "whois.nic.norton",
+   "whois.nic.open",
+   "whois.nic.philips",
+   "whois.nic.samsclub",
+   "whois.nic.sandvik",
+   "whois.nic.sandvikcoromant",
+   "whois.nic.schmidt",
+   "whois.nic.seek",
+   "whois.nic.seven",
+   "whois.nic.tab",
+   "whois.nic.walmart",
+   "whois.nic.walter",
+   "whois.nic.woodside",
+   "whois.nic.xerox",
+   "whois.nic.xn--80aqecdr1a",
+   "whois.nic.xn--kcrx77d1x4a",
+   "whois.nic.xn--mgbi4ecexp",
+   "whois.nic.xn--tiq49xqyj"
+  ]
+ },
+ "closed": {
+  "brand": [
+   "aaa",
+   "aarp",
+   "abb",
+   "abbott",
+   "abbvie",
+   "abc",
+   "accenture",
+   "aco",
+   "aeg",
+   "aetna",
+   "afl",
+   "aig",
+   "airbus",
+   "airtel",
+   "alibaba",
+   "alipay",
+   "allstate",
+   "ally",
+   "alstom",
+   "amazon",
+   "americanexpress",
+   "americanfamily",
+   "amex",
+   "amfam",
+   "amica",
+   "android",
+   "anz",
+   "aol",
+   "apple",
+   "aquarelle",
+   "arte",
+   "asda",
+   "athleta",
+   "audi",
+   "audible",
+   "auspost",
+   "aws",
+   "axa",
+   "azure",
+   "baidu",
+   "banamex",
+   "barclaycard",
+   "barclays",
+   "barefoot",
+   "bauhaus",
+   "bbc",
+   "bbt",
+   "bbva",
+   "bcg",
+   "beats",
+   "bestbuy",
+   "bharti",
+   "bing",
+   "blockbuster",
+   "bloomberg",
+   "bms",
+   "bmw",
+   "bnpparibas",
+   "boehringer",
+   "bofa",
+   "bosch",
+   "bostik",
+   "bradesco",
+   "bridgestone",
+   "brother",
+   "calvinklein",
+   "canon",
+   "capitalone",
+   "caravan",
+   "cba",
+   "cbn",
+   "cbre",
+   "cern",
+   "cfa",
+   "chanel",
+   "chase",
+   "chintai",
+   "chrome",
+   "cipriani",
+   "cisco",
+   "citadel",
+   "citi",
+   "citic",
+   "clinique",
+   "clubmed",
+   "commbank",
+   "crown",
+   "cuisinella",
+   "datsun",
+   "dell",
+   "deloitte",
+   "delta",
+   "dhl",
+   "discover",
+   "dish",
+   "dnp",
+   "dupont",
+   "dvag",
+   "edeka",
+   "emerck",
+   "epson",
+   "ericsson",
+   "eurovision",
+   "extraspace",
+   "fage",
+   "fairwinds",
+   "farmers",
+   "fedex",
+   "ferrari",
+   "ferrero",
+   "fidelity",
+   "fido",
+   "fire",
+   "firestone",
+   "flickr",
+   "flir",
+   "ford",
+   "fox",
+   "fresenius",
+   "frogans",
+   "frontier",
+   "fujitsu",
+   "gallo",
+   "gallup",
+   "gap",
+   "gea",
+   "genting",
+   "george",
+   "gmail",
+   "gmx",
+   "godaddy",
+   "goldpoint",
+   "goodyear",
+   "google",
+   "grainger",
+   "gucci",
+   "hbo",
+   "hdfc",
+   "hdfcbank",
+   "hermes",
+   "hisamitsu",
+   "hitachi",
+   "hkt",
+   "homedepot",
+   "homegoods",
+   "homesense",
+   "honda",
+   "hotmail",
+   "hsbc",
+   "hughes",
+   "hyatt",
+   "hyundai",
+   "ibm",
+   "icbc",
+   "ice",
+   "ieee",
+   "ifm",
+   "ikano",
+   "imdb",
+   "infiniti",
+   "intuit",
+   "ipiranga",
+   "itau",
+   "itv",
+   "jaguar",
+   "java",
+   "jcb",
+   "jeep",
+   "jio",
+   "jll",
+   "jmp",
+   "jnj",
+   "jpmorgan",
+   "kddi",
+   "kia",
+   "kindle",
+   "komatsu",
+   "kpmg",
+   "kpn",
+   "lamborghini",
+   "lamer",
+   "landrover",
+   "lanxess",
+   "latrobe",
+   "lds",
+   "leclerc",
+   "lefrak",
+   "lego",
+   "lexus",
+   "lidl",
+   "lilly",
+   "lincoln",
+   "locus",
+   "lotte",
+   "lpl",
+   "lplfinancial",
+   "lundbeck",
+   "maif",
+   "man",
+   "marriott",
+   "marshalls",
+   "mattel",
+   "mckinsey",
+   "microsoft",
+   "mini",
+   "mint",
+   "mit",
+   "mitsubishi",
+   "mlb",
+   "monash",
+   "mormon",
+   "moto",
+   "msd",
+   "mtn",
+   "mtr",
+   "nab",
+   "nba",
+   "nec",
+   "netbank",
+   "netflix",
+   "neustar",
+   "next",
+   "nextdirect",
+   "nfl",
+   "nhk",
+   "nico",
+   "nike",
+   "nikon",
+   "nissan",
+   "nissay",
+   "nokia",
+   "norton",
+   "nowtv",
+   "nra",
+   "ntt",
+   "obi",
+   "omega",
+   "open",
+   "oracle",
+   "orange",
+   "origins",
+   "otsuka",
+   "panasonic",
+   "pccw",
+   "pfizer",
+   "philips",
+   "pictet",
+   "ping",
+   "pioneer",
+   "playstation",
+   "pnc",
+   "praxi",
+   "prime",
+   "progressive",
+   "pru",
+   "prudential",
+   "pwc",
+   "reliance",
+   "rexroth",
+   "ricoh",
+   "ril",
+   "rogers",
+   "rwe",
+   "samsclub",
+   "sandvik",
+   "sandvikcoromant",
+   "sanofi",
+   "sap",
+   "sas",
+   "saxo",
+   "sbi",
+   "scb",
+   "schaeffler",
+   "schmidt",
+   "schwarz",
+   "seat",
+   "seek",
+   "sener",
+   "seven",
+   "sew",
+   "sfr",
+   "shangrila",
+   "sharp",
+   "shell",
+   "silk",
+   "sina",
+   "sky",
+   "skype",
+   "sling",
+   "smart",
+   "sncf",
+   "softbank",
+   "sony",
+   "stada",
+   "staples",
+   "statebank",
+   "statefarm",
+   "suzuki",
+   "swatch",
+   "tab",
+   "taobao",
+   "target",
+   "tatamotors",
+   "tdk",
+   "temasek",
+   "teva",
+   "tiaa",
+   "tjmaxx",
+   "tjx",
+   "tkmaxx",
+   "tmall",
+   "toray",
+   "toshiba",
+   "total",
+   "toyota",
+   "travelers",
+   "tui",
+   "ubank",
+   "ubs",
+   "unicom",
+   "uol",
+   "ups",
+   "vanguard",
+   "verisign",
+   "vig",
+   "viking",
+   "virgin",
+   "visa",
+   "vivo",
+   "volvo",
+   "walmart",
+   "walter",
+   "weatherchannel",
+   "weber",
+   "weir",
+   "williamhill",
+   "windows",
+   "winners",
+   "wme",
+   "woodside",
+   "wtc",
+   "xbox",
+   "xerox",
+   "xn--5su34j936bgsg",
+   "xn--8y0a063a",
+   "xn--9krt00a",
+   "xn--b4w605ferd",
+   "xn--cckwcxetd",
+   "xn--fiq64b",
+   "xn--flw351e",
+   "xn--fzys8d69uvgm",
+   "xn--jlq480n2rg",
+   "xn--kcrx77d1x4a",
+   "xn--w4rs40l",
+   "yahoo",
+   "yandex",
+   "yodobashi",
+   "youtube",
+   "zappos",
+   "zara"
+  ],
+  "unopened": [
+   "able",
+   "ads",
+   "agakhan",
+   "akdn",
+   "analytics",
+   "anquan",
+   "arab",
+   "aramco",
+   "author",
+   "baseball",
+   "bcn",
+   "bom",
+   "book",
+   "booking",
+   "buy",
+   "cal",
+   "call",
+   "catholic",
+   "circle",
+   "comsec",
+   "coupon",
+   "cruise",
+   "data",
+   "dclk",
+   "dds",
+   "docs",
+   "drive",
+   "dtv",
+   "dubai",
+   "dvr",
+   "erni",
+   "final",
+   "firmdale",
+   "ftr",
+   "gbiz",
+   "ggee",
+   "gle",
+   "grocery",
+   "guge",
+   "hangout",
+   "hotels",
+   "imamat",
+   "ismaili",
+   "joy",
+   "jprs",
+   "kerryhotels",
+   "kerryproperties",
+   "kfh",
+   "kosher",
+   "kuokgroup",
+   "lacaixa",
+   "lasalle",
+   "lifeinsurance",
+   "like",
+   "llp",
+   "mango",
+   "map",
+   "meet",
+   "merck",
+   "merckmsd",
+   "mls",
+   "office",
+   "olayan",
+   "olayangroup",
+   "ollo",
+   "ott",
+   "phone",
+   "pid",
+   "pin",
+   "play",
+   "pohl",
+   "politie",
+   "prod",
+   "read",
+   "redumbrella",
+   "richardli",
+   "room",
+   "safe",
+   "sakura",
+   "samsung",
+   "save",
+   "scholarships",
+   "search",
+   "secure",
+   "shouji",
+   "smile",
+   "sohu",
+   "song",
+   "star",
+   "stc",
+   "stcgroup",
+   "thd",
+   "travelersinsurance",
+   "trust",
+   "trv",
+   "tunes",
+   "tushu",
+   "tvs",
+   "viva",
+   "wanggou",
+   "weather",
+   "wed",
+   "weibo",
+   "wow",
+   "xn--11b4c3d",
+   "xn--30rr7y",
+   "xn--3pxu8k",
+   "xn--42c2d9a",
+   "xn--55qw42g",
+   "xn--80aqecdr1a",
+   "xn--9et52u",
+   "xn--c2br7g",
+   "xn--cg4bki",
+   "xn--eckvdtc9d",
+   "xn--efvy88h",
+   "xn--fhbei",
+   "xn--gk3at1e",
+   "xn--j1aef",
+   "xn--mgba3a3ejt",
+   "xn--mgba7c0bbn0a",
+   "xn--mgbca7dzdo",
+   "xn--mgbi4ecexp",
+   "xn--mxtq1m",
+   "xn--ngbe9e0a",
+   "xn--ngbrx",
+   "xn--nqv7fs00ema",
+   "xn--pssy2u",
+   "xn--qcka1pmc",
+   "xn--tiq49xqyj",
+   "xn--vermgensberater-ctb",
+   "xn--vermgensberatung-pwb",
+   "xn--w4r85el8fhu5dnra",
+   "xn--zfr164b",
+   "yamaxun",
+   "zero"
+  ],
+  "as_of": "2026-08"
+ }
+}

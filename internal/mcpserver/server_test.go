@@ -13,12 +13,14 @@ import (
 
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/mcpserver"
+	"github.com/brandonyoungdev/tldx/internal/registrar"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/openrdap/rdap"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/zalando/go-keyring"
 )
 
 // isolateConfig points TLDX_CONFIG at a scratch file so a test never touches
@@ -46,7 +48,7 @@ func (m *mockRDAP) Do(_ *rdap.Request) (*rdap.Response, error) {
 }
 
 // What RDAP returns for an unregistered domain.
-var errNotFound = fmt.Errorf("object does not exist.")
+var errNotFound error = &rdap.ClientError{Type: rdap.ObjectDoesNotExist, Text: "object does not exist."}
 
 // newClient starts an in-process MCP client against a real server, so tests go
 // through the tools as registered rather than calling handlers directly.
@@ -363,7 +365,15 @@ func TestGenerateAndCheck_LimitBuysAWideSweep(t *testing.T) {
 
 	out := decode(t, res)
 	assert.Equal(t, 3, out.Available)
-	assert.Len(t, out.Results, 3)
+	available := 0
+	for _, r := range out.Results {
+		if r.Status == mcpserver.StatusAvailable {
+			available++
+		} else {
+			assert.Equal(t, mcpserver.StatusUnknown, r.Status)
+		}
+	}
+	assert.Equal(t, 3, available)
 	assert.True(t, out.Truncated)
 	assert.Contains(t, out.Note, "limit")
 }
@@ -435,7 +445,7 @@ func TestCheckDomains_ReportsAvailability(t *testing.T) {
 	isolateConfig(t, "")
 
 	res := callTool(t, newClient(t, withRDAP(&mockRDAP{err: errNotFound})), "check_domains", map[string]any{
-		"domains": []any{"free1.com", "free2.io"},
+		"domains": []any{"free1.com", "free2.net"},
 	})
 
 	out := decode(t, res)
@@ -557,7 +567,7 @@ func TestGenerateAndCheck_OnlyAvailableFiltersResultsButNotCounts(t *testing.T) 
 
 	res := callTool(t, newClient(t, withRDAP(&mockRDAP{})), "generate_and_check", map[string]any{
 		"keywords":       []any{"taken"},
-		"tlds":           []any{"com", "io"},
+		"tlds":           []any{"com", "net"},
 		"only_available": true,
 	})
 
@@ -631,4 +641,71 @@ func TestGenerateAndCheck_OnlyForSaleFiltersOutPlainTakenDomains(t *testing.T) {
 	out := decode(t, res)
 	assert.Empty(t, out.Results)
 	assert.Equal(t, 1, out.Checked)
+}
+
+func TestCheckDomains_ReservedAndUnknown(t *testing.T) {
+	isolateConfig(t, "")
+	reserved := mcpserver.WithResolverFactory(
+		func(app *config.TldxContext, opts ...resolver.ResolverOption) *resolver.ResolverService {
+			return resolver.NewResolverService(app, append(opts, resolver.WithWhoisFetcher(
+				func(domain string, _ ...string) (string, error) {
+					if strings.HasPrefix(domain, "held") {
+						return "This name is reserved by the registry.", nil
+					}
+					return "", nil
+				}))...)
+		})
+	out := decode(t, callTool(t, newClient(t, reserved), "check_domains",
+		map[string]any{"domains": []any{"held.io", "broken.io"}}))
+
+	assert.Equal(t, []int{0, 0, 1, 1}, []int{out.Available, out.Taken, out.Reserved, out.Errored})
+	for _, r := range out.Results {
+		if r.Domain == "held.io" {
+			assert.Equal(t, mcpserver.StatusReserved, r.Status)
+			require.NotNil(t, r.Available)
+			assert.False(t, *r.Available)
+		} else {
+			assert.Equal(t, mcpserver.StatusUnknown, r.Status)
+			assert.Nil(t, r.Available)
+			assert.NotEmpty(t, r.Error)
+		}
+	}
+}
+
+func TestCheckDomains_ReportsOutages(t *testing.T) {
+	isolateConfig(t, "[defaults]\n")
+	dead := &mockRDAP{err: fmt.Errorf("connection refused")}
+	noRetries := mcpserver.WithResolverFactory(
+		func(app *config.TldxContext, opts ...resolver.ResolverOption) *resolver.ResolverService {
+			app.Config.MaxRetries = 0
+			return resolver.NewResolverService(app, append(opts, resolver.WithRDAPQuerier(dead))...)
+		})
+	domains := make([]any, 60)
+	for i := range domains {
+		domains[i] = fmt.Sprintf("name%d.fr", i)
+	}
+	out := decode(t, callTool(t, newClient(t, noRetries), "check_domains", map[string]any{"domains": domains}))
+
+	require.Len(t, out.Outages, 1)
+	assert.Equal(t, "rdap.nic.fr", out.Outages[0].Registry)
+	assert.Equal(t, []string{"fr"}, out.Outages[0].TLDs)
+	assert.False(t, out.Outages[0].Blocked)
+	assert.Contains(t, out.Note, "rdap.nic.fr is not responding")
+}
+
+func TestVerifyFromConfig(t *testing.T) {
+	keyring.MockInit()
+	isolateConfig(t, "[defaults]\nverify = true\n")
+	t.Setenv(registrar.AccountEnv, "account")
+	for token, want := range map[string]int{"": 1, "token": 2} {
+		t.Setenv(registrar.TokenEnv, token)
+		var got int
+		c := newClient(t, mcpserver.WithResolverFactory(
+			func(app *config.TldxContext, opts ...resolver.ResolverOption) *resolver.ResolverService {
+				got = len(opts)
+				return resolver.NewResolverService(app, resolver.WithRDAPQuerier(&mockRDAP{}))
+			}))
+		callTool(t, c, "check_domains", map[string]any{"domains": []any{"example.com"}})
+		assert.Equal(t, want, got, "token %q", token)
+	}
 }

@@ -1,6 +1,7 @@
 package output
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -9,6 +10,7 @@ import (
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/forsale"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
+	"github.com/charmbracelet/x/ansi"
 )
 
 type StyleService struct {
@@ -37,10 +39,40 @@ func NewStyleServiceDirect(app *config.TldxContext, noColor bool) *StyleService 
 
 func (s *StyleService) Available(domain resolver.DomainResult) string {
 	text := fmt.Sprintf("✅ %s is available", domain.Domain)
+	switch {
+	case domain.Price != nil && domain.Premium:
+		text += " at a premium price: " + s.link(domain.Price.String(), domain.RegisterURL)
+	case domain.Price != nil:
+		text += ": " + s.link(domain.Price.String(), domain.RegisterURL)
+	case domain.Premium:
+		text += " " + s.link("at a premium price", domain.RegisterURL)
+	}
+	if domain.Eligibility != "" {
+		text += fmt.Sprintf(" (%s only)", domain.Eligibility)
+	}
 	if s.app.Config.Verbose {
 		text = fmt.Sprintf("%s - %v", text, domain.Details)
 	}
 	return s.Styled(text, "10") // green
+}
+
+// link makes text a terminal hyperlink when colors are on.
+func (s *StyleService) link(text, url string) string {
+	if url == "" || s.IsNoColor() {
+		return text
+	}
+	return ansi.SetHyperlink(url) + text + ansi.ResetHyperlink()
+}
+
+func (s *StyleService) Reserved(domain resolver.DomainResult) string {
+	if domain.Source == resolver.SourceTLD {
+		return s.Styled(fmt.Sprintf("🔒 %s cannot be registered: %s", domain.Domain, domain.Details), "8")
+	}
+	text := fmt.Sprintf("🔒 %s is reserved and cannot be registered", domain.Domain)
+	if s.app.Config.Verbose {
+		text = fmt.Sprintf("%s - %v", text, domain.Details)
+	}
+	return s.Styled(text, "8") // gray
 }
 
 func (s *StyleService) NotAvailable(domain resolver.DomainResult) string {
@@ -55,7 +87,7 @@ func (s *StyleService) ForSale(domain resolver.DomainResult) string {
 	text := fmt.Sprintf("💰 %s is taken but for sale", domain.Domain)
 
 	if details := s.forSaleDetails(domain.ForSale); details != "" {
-		text = fmt.Sprintf("%s — %s", text, details)
+		text = fmt.Sprintf("%s: %s", text, details)
 	}
 
 	return s.Styled(text, "13") // magenta
@@ -100,12 +132,18 @@ func (s *StyleService) Render(result resolver.DomainResult) (string, bool) {
 		if s.app.Config.OnlyAvailable || s.app.Config.OnlyForSale {
 			return "", false
 		}
+		if result.Status == resolver.StatusReserved {
+			return s.Reserved(result), true
+		}
 		return s.NotAvailable(result), true
 	}
 }
 
 func (s *StyleService) Errored(domain string, err error) string {
 	text := fmt.Sprintf("🟡 %s errored", domain)
+	if _, ok := errors.AsType[*resolver.NoLookupError](err); ok {
+		text = fmt.Sprintf("🟡 %s cannot be checked", domain)
+	}
 	if s.app.Config.Verbose {
 		text = fmt.Sprintf("%s - %s", text, err)
 	}

@@ -1,0 +1,59 @@
+name: Registry Check
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: registry-check
+
+jobs:
+  check:
+    if: github.repository == 'brandonyoungdev/tldx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+
+      - name: Ask the registries
+        env:
+          TLDX_LIVE_REPORT: ${{ runner.temp }}/report.md
+        run: go test -tags live -run TestLiveRegistries -timeout 40m ./internal/resolver
+
+      - name: Show the report
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/report.md" ]; then
+            cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open or update an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Registry check found wrong answers"
+          body="$RUNNER_TEMP/issue.md"
+          echo "From $RUN_URL" > "$body"
+          echo >> "$body"
+          head -c 60000 "$RUNNER_TEMP/report.md" >> "$body" || echo "The check ended without a report." >> "$body"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$body"
+          else
+            gh issue create --title "$title" --body-file "$body"
+          fi

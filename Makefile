@@ -1,11 +1,11 @@
-.PHONY: modernize modernize-fix modernize-check tapes coverage coverage-html packages
+.PHONY: modernize modernize-fix modernize-check tapes coverage coverage-html bench registries packages
 
-MODERNIZE_CMD = go run golang.org/x/tools/gopls/internal/analysis/modernize/cmd/modernize@v0.18.1
+MODERNIZE_CMD = go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@v0.54.0
 
 modernize: modernize-fix
 
 modernize-fix:
-	@echo "Running gopls modernize with -fix..."
+	@echo "Running modernize with -fix..."
 	$(MODERNIZE_CMD) -test -fix ./...
 
 modernize-check:
@@ -24,6 +24,14 @@ coverage:
 
 coverage-html: coverage
 	go tool cover -html=coverage.out
+
+BENCH_REPORT ?=
+bench:
+	TLDX_BENCH_REPORT="$(BENCH_REPORT)" go test ./internal/resolver -run TestSimulatedSpeed -count=1 -v
+
+# Takes over ten minutes.
+registries:
+	go generate ./internal/registry
 
 packages:
 	@test -n "$(VERSION)" || { echo "usage: make packages VERSION=1.6.1"; exit 1; }

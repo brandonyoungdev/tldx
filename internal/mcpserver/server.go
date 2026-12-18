@@ -11,6 +11,7 @@ import (
 
 	"github.com/brandonyoungdev/tldx/internal/config"
 	"github.com/brandonyoungdev/tldx/internal/presets"
+	"github.com/brandonyoungdev/tldx/internal/registrar"
 	"github.com/brandonyoungdev/tldx/internal/resolver"
 	"github.com/brandonyoungdev/tldx/internal/userconfig"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -38,10 +39,11 @@ func WithResolverFactory(f ResolverFactory) Option {
 }
 
 type Service struct {
-	base        *config.TldxConfigOptions
-	newResolver ResolverFactory
-	presetNames []string
-	presetsHelp string
+	base         *config.TldxConfigOptions
+	newResolver  ResolverFactory
+	resolverOpts []resolver.ResolverOption
+	presetNames  []string
+	presetsHelp  string
 }
 
 // NewService reads the user config file the same way cmd/root.go does, so a
@@ -67,6 +69,15 @@ func NewService(opts ...Option) *Service {
 	s := &Service{
 		base:        base,
 		newResolver: resolver.NewResolverService,
+
+		resolverOpts: []resolver.ResolverOption{resolver.WithQueues(resolver.NewQueues())},
+	}
+	if base.Verify {
+		if cloudflare, err := registrar.LoadCloudflare(); err != nil {
+			slog.Warn("Not verifying available domains", "error", err)
+		} else {
+			s.resolverOpts = append(s.resolverOpts, resolver.WithVerifier(cloudflare))
+		}
 	}
 	for _, opt := range opts {
 		opt(s)
@@ -90,22 +101,23 @@ func New(version string, opts ...Option) *server.MCPServer {
 	return s
 }
 
-const instructions = `tldx checks domain-name availability over RDAP, with WHOIS and DNS fallbacks.
+const instructions = `tldx checks domain-name availability using DNS, RDAP and WHOIS.
 
 Two tools:
   check_domains       you already know the exact names to test
   generate_and_check  build names from keywords x prefixes x suffixes x TLDs, then test them
 
-Both are read-only and make no changes to anything.
+Both are read-only.
 
 One call resolves at most ` + maxDomainsLiteral + ` domains. To search a space larger than that,
 set only_available=true together with limit=N: the sweep stops as soon as N
-available domains are found, so a wide search costs little. Use dry_run=true on
-generate_and_check to see exactly which domains a set of arguments would produce
-before spending any network requests.
+available domains are found. Use dry_run=true on generate_and_check to list the
+domains a set of arguments would produce without any network requests.
 
-A result whose status is "unknown" means the lookup failed. It does not mean the
-domain is free. Only status "available" means available.`
+A result whose status is "unknown" means there was no answer. It does not mean
+the domain is free. "reserved" means the public cannot register it. Only status
+"available" means available. With premium=true it costs more than usual, and with
+eligibility set only those registrants can have it.`
 
 const maxDomainsLiteral = "1000"
 
@@ -160,8 +172,9 @@ Pass the exact names you want tested, one or many; they are checked in parallel.
 Use this when you already know the names. To invent names from keywords, use
 generate_and_check instead.
 
-Each result carries a status: "available", "taken", or "unknown" (the lookup
-failed, which is NOT the same as available).`),
+Each result carries a status: "available", "taken", "reserved" (the public
+cannot register it), or "unknown" (no answer, which is NOT the same as available).
+An available domain with "eligibility" set is only open to those registrants.`),
 		mcp.WithArray("domains",
 			mcp.Required(),
 			mcp.Description(`Fully-qualified domain names, e.g. ["stripe.com","stripe.io"]. Checked exactly as given, with no permutation.`),
@@ -192,10 +205,9 @@ One call resolves at most ` + maxDomainsLiteral + ` domains and is rejected abov
 lookup happens. Two ways to stay inside the budget:
 
   1. Set only_available=true and limit=N. The sweep stops as soon as N available
-     domains are found, so a broad search is cheap. This is the best option when
-     you just want good names rather than a complete report.
-  2. Set dry_run=true first. It returns the exact count and domain list for free,
-     with no network requests, so you can size a call before making it.
+     domains are found. Prefer this unless you need a complete report.
+  2. Set dry_run=true first. It returns the exact count and domain list without
+     any network requests.
 
 All parameters are named. Do NOT pass them as positional array items.`),
 		mcp.WithArray("keywords",
@@ -225,13 +237,13 @@ All parameters are named. Do NOT pass them as positional array items.`),
 			mcp.Enum(s.presetNames...),
 		),
 		mcp.WithBoolean("dry_run",
-			mcp.Description(`When true, return the exact domain list and count these arguments would produce WITHOUT making any network request. Free. Use it to size a call, or to see which TLDs a tld_preset expands to.`),
+			mcp.Description(`When true, return the exact domain list and count these arguments would produce WITHOUT making any network request. It also shows which TLDs a tld_preset expands to.`),
 		),
 		mcp.WithBoolean("only_available",
-			mcp.Description(`When true, omit taken domains from the results. Pair with limit for a cheap wide search. Default false.`),
+			mcp.Description(`When true, omit taken domains from the results. Use with limit for a wide search. Default false.`),
 		),
 		mcp.WithNumber("limit",
-			mcp.Description(`Stop the whole sweep once this many available domains are found, or for-sale domains when only_for_sale is true. 0 means no limit. Setting this is how you afford a large keyword/TLD space.`),
+			mcp.Description(`Stop the whole sweep once this many available domains are found, or for-sale domains when only_for_sale is true. 0 means no limit. With a limit, a call may cover more than `+maxDomainsLiteral+` domains.`),
 		),
 		mcp.WithNumber("max_domain_length",
 			mcp.Description(`Skip candidates longer than this many characters, including the TLD. Applied before checking, so it lowers the domain count. Default 64.`),

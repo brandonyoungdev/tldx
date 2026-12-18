@@ -52,7 +52,7 @@ changelog:
 brews:
   - name: tldx
 
-    description: "tldx is a fast, developer-first CLI tool for researching available domains across multiple TLDs with permutations"
+    description: "Check domain availability across many TLDs, with prefix, suffix and regex permutations"
 
     directory: Formula
     license: Apache-2.0
