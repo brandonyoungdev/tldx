@@ -255,3 +255,14 @@ func TestCloudflare_RateLimit(t *testing.T) {
 		})
 	})
 }
+
+func TestRateLimit_UnreadableHeader(t *testing.T) {
+	c := NewCloudflare("token", "account")
+	c.rateLimit(&http.Response{StatusCode: http.StatusOK, Header: http.Header{"Ratelimit": {`"check";r=0;t=soon`}}})
+	assert.False(t, c.waitUntil.After(time.Now()), "an unreadable reset time means no wait")
+}
+
+func TestCall_UnsendableBody(t *testing.T) {
+	err := NewCloudflare("token", "account").call(context.Background(), http.MethodPost, "/x", make(chan int), nil)
+	assert.ErrorContains(t, err, "unsupported type")
+}

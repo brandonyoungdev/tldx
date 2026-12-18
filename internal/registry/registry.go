@@ -52,16 +52,18 @@ type Table struct {
 	closed  map[string]string
 }
 
-var Default = sync.OnceValue(func() *Table {
+var Default = sync.OnceValue(func() *Table { return load(embedded) })
+
+func load(data []byte) *Table {
 	var s Servers
-	if err := json.Unmarshal(embedded, &s); err != nil {
+	if err := json.Unmarshal(data, &s); err != nil {
 		panic("registry: embedded servers.json is invalid: " + err.Error())
 	}
 	if cached, ok := readCache(); ok && cached.Published > s.Published {
 		s.Published, s.RDAP = cached.Published, cached.RDAP
 	}
 	return NewTable(s)
-})
+}
 
 func NewTable(s Servers) *Table {
 	t := &Table{

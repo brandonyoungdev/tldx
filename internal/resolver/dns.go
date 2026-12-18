@@ -21,16 +21,19 @@ const (
 type lookupFunc func(context.Context, string) ([]string, error)
 
 func lookupNS(ctx context.Context, name string) ([]string, error) {
-	records, err := net.DefaultResolver.LookupNS(ctx, name)
-	hosts := make([]string, 0, len(records))
-	for _, r := range records {
-		hosts = append(hosts, r.Host)
+	return nsHosts(net.DefaultResolver.LookupNS(ctx, name))
+}
+
+// LookupNS can return records along with an error.
+func nsHosts(records []*net.NS, err error) ([]string, error) {
+	if len(records) == 0 {
+		return nil, err
 	}
-	// LookupNS can return records along with an error.
-	if len(hosts) > 0 {
-		return hosts, nil
+	hosts := make([]string, len(records))
+	for i, r := range records {
+		hosts[i] = r.Host
 	}
-	return nil, err
+	return hosts, nil
 }
 
 func isNotFound(err error) bool {

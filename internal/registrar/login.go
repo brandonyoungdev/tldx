@@ -19,10 +19,7 @@ type Login struct {
 }
 
 func SaveLogin(l Login) error {
-	data, err := json.Marshal(l)
-	if err != nil {
-		return err
-	}
+	data, _ := json.Marshal(l)
 	if err := keyring.Set(keyringService, keyringUser, string(data)); err != nil {
 		return fmt.Errorf("could not save to the system password store (%w): set %s and %s instead", err, TokenEnv, AccountEnv)
 	}

@@ -62,10 +62,7 @@ func refresh(ctx context.Context, client *http.Client, url, path string) error {
 	if err != nil {
 		return err
 	}
-	data, err := json.Marshal(s)
-	if err != nil {
-		return err
-	}
+	data, _ := json.Marshal(s)
 	return writeFile(path, data)
 }
 
@@ -83,10 +80,10 @@ func writeFile(path string, data []byte) error {
 	if closeErr := tmp.Close(); err == nil {
 		err = closeErr
 	}
-	if err != nil {
-		return err
+	if err == nil {
+		err = os.Rename(tmp.Name(), path)
 	}
-	return os.Rename(tmp.Name(), path)
+	return err
 }
 
 func FetchBootstrap(ctx context.Context, client *http.Client, url string) (Servers, error) {

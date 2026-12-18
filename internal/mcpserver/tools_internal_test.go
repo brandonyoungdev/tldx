@@ -95,6 +95,14 @@ func TestCollect_ListsWhatTheDeadlineCutOff(t *testing.T) {
 		assert.Equal(t, 1, resp.Checked)
 		assert.Equal(t, []string{"slow1.com", "slow2.com"}, resp.Unchecked)
 		assert.Contains(t, resp.Note, "Send the domains in unchecked in another call")
+
+		many := make([]resolver.DomainSpec, MaxDomainsPerCall+5)
+		for i := range many {
+			many[i] = resolver.DomainSpec{Domain: fmt.Sprintf("slow%d.com", i)}
+		}
+		resp = s.collect(context.Background(), app, many, 1)
+		require.True(t, resp.Truncated)
+		assert.Len(t, resp.Unchecked, MaxDomainsPerCall, "the list is capped")
 	})
 }
 

@@ -2,16 +2,19 @@ package cmd_test
 
 import (
 	"bytes"
+	"errors"
 	"io"
 	"net/http"
 	"strings"
 	"testing"
+	"testing/iotest"
 
 	"github.com/brandonyoungdev/tldx/cmd"
 	"github.com/brandonyoungdev/tldx/internal/registrar"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/zalando/go-keyring"
 )
 
 type roundTrip func(*http.Request) (*http.Response, error)
@@ -127,4 +130,32 @@ func TestLogin_AsksForTheAccount(t *testing.T) {
 	assert.Contains(t, out, "Logged in to Cloudflare for acc7.")
 	l, _, _ := registrar.LoadLogin()
 	assert.Equal(t, "acc7", l.Account)
+}
+
+func TestLogin_InputFails(t *testing.T) {
+	fakeCloudflare(t, `[{"id":"acc1","name":"One"},{"id":"acc2","name":"Two"}]`)
+	broken := errors.New("stdin closed")
+	for name, in := range map[string]io.Reader{
+		"token":   iotest.ErrReader(broken),
+		"account": io.MultiReader(strings.NewReader("good\n"), iotest.ErrReader(broken)),
+	} {
+		c := cmd.NewLoginCmd()
+		c.SetOut(io.Discard)
+		c.SetErr(io.Discard)
+		c.SetIn(in)
+		c.SetArgs(nil)
+		assert.ErrorIs(t, c.Execute(), broken, name)
+	}
+}
+
+func TestLogin_PasswordStoreFails(t *testing.T) {
+	t.Setenv(registrar.TokenEnv, "")
+	fakeCloudflare(t, `[{"id":"acc1","name":"One"}]`)
+	keyring.MockInitWithError(errors.New("locked"))
+	t.Cleanup(keyring.MockInit)
+
+	_, err := run(t, cmd.NewLoginCmd(), "good\n")
+	assert.ErrorContains(t, err, "locked")
+	_, err = run(t, cmd.NewLogoutCmd(), "")
+	assert.ErrorContains(t, err, "remove the saved token")
 }

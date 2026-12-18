@@ -118,7 +118,7 @@ func TestLimits(t *testing.T) {
 }
 
 func TestRefresh(t *testing.T) {
-	reply := `{"publication":"2030-01-01T00:00:00Z","services":[[["COM","net"],["http://a.example/","https://a.example/"]],[["bad"]]]}`
+	reply := `{"publication":"2030-01-01T00:00:00Z","services":[[["COM","net"],["http://a.example/","https://a.example/"]],[["bad"]],[["org"],[]]]}`
 	code := http.StatusOK
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(code)
@@ -241,6 +241,24 @@ func TestWriteFile_Errors(t *testing.T) {
 	require.NoError(t, os.WriteFile(file, nil, 0o600))
 	assert.Error(t, writeFile(filepath.Join(file, "rdap.json"), nil), "the parent is a file")
 	assert.Error(t, writeFile(dir, nil), "the target is a directory")
+
+	locked := filepath.Join(dir, "locked")
+	require.NoError(t, os.Mkdir(locked, 0o500))
+	if os.Geteuid() != 0 {
+		assert.Error(t, writeFile(filepath.Join(locked, "rdap.json"), nil), "the folder is read-only")
+	}
+}
+
+func TestLoad(t *testing.T) {
+	assert.Panics(t, func() { load([]byte("{half")) })
+
+	path := filepath.Join(t.TempDir(), "rdap.json")
+	t.Setenv("TLDX_CACHE", path)
+	newer := Servers{Published: "2999-01-01T00:00:00Z", RDAP: map[string][]string{"https://rdap.example/": {"zz"}}}
+	data, err := json.Marshal(newer)
+	require.NoError(t, err)
+	require.NoError(t, os.WriteFile(path, data, 0o600))
+	assert.Equal(t, "https://rdap.example/", load(embedded).Lookup("x.zz").RDAP, "a newer cache replaces the embedded RDAP list")
 }
 
 func TestPickHTTPS(t *testing.T) {
@@ -273,6 +291,12 @@ func TestActiveCooldowns(t *testing.T) {
 	bad := filepath.Join(filepath.Dir(path), "cooldowns.json")
 	require.NoError(t, os.WriteFile(bad, []byte("{half"), 0o600))
 	assert.Empty(t, LoadCooldowns().Active(table))
+
+	stale := map[string]Block{"no-space": {Until: time.Now().Add(time.Hour)}, key: {Until: time.Now().Add(-time.Hour)}}
+	data, err := json.Marshal(stale)
+	require.NoError(t, err)
+	require.NoError(t, os.WriteFile(bad, data, 0o600))
+	assert.Empty(t, LoadCooldowns().Active(table), "expired and malformed entries are skipped")
 
 	blocked := loadCooldowns(filepath.Dir(path))
 	assert.Error(t, blocked.Clear(), "the path is a directory with files in it")

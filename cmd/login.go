@@ -19,6 +19,11 @@ const tokenPage = "https://dash.cloudflare.com/?to=/:account/api-tokens"
 
 var providerArgs = cobra.MatchAll(cobra.MaximumNArgs(1), cobra.OnlyValidArgs)
 
+var (
+	isTerminal   = term.IsTerminal
+	readPassword = term.ReadPassword
+)
+
 func NewLoginCmd() *cobra.Command {
 	var account string
 
@@ -93,9 +98,9 @@ func NewLogoutCmd() *cobra.Command {
 }
 
 func readToken(cmd *cobra.Command, in *bufio.Reader) (string, error) {
-	if f, ok := cmd.InOrStdin().(*os.File); ok && term.IsTerminal(int(f.Fd())) {
+	if f, ok := cmd.InOrStdin().(*os.File); ok && isTerminal(int(f.Fd())) {
 		cmd.Print("Token: ")
-		token, err := term.ReadPassword(int(f.Fd()))
+		token, err := readPassword(int(f.Fd()))
 		cmd.Println()
 		return strings.TrimSpace(string(token)), err
 	}
