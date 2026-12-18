@@ -117,3 +117,10 @@ func TestLane_CancelledBeforeItRuns(t *testing.T) {
 	assert.ErrorIs(t, got, context.Canceled)
 	assert.Zero(t, l.active)
 }
+
+func TestClock(t *testing.T) {
+	now := time.Now()
+	today := time.Date(now.Year(), now.Month(), now.Day(), 12, 0, 0, 0, time.Local)
+	assert.Equal(t, "12:00", clock(today))
+	assert.Equal(t, "12:00 on "+today.AddDate(0, 0, 3).Format("2 Jan"), clock(today.AddDate(0, 0, 3)))
+}
