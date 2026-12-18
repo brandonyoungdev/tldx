@@ -97,9 +97,32 @@ func TestMultiError(t *testing.T) {
 
 func TestOutage_String(t *testing.T) {
 	until := time.Now().Add(time.Hour)
-	o := Outage{
-		Registry: "Verisign", Service: SourceRDAP, Blocked: true, Until: &until,
-		TLDs: []string{"a", "b", "c", "d", "e", "f", "g"}, Names: 10, Unknown: 4,
+	tlds := []string{"a", "b", "c", "d", "e", "f", "g"}
+	for _, c := range []struct {
+		o    Outage
+		want string
+	}{
+		{Outage{Registry: "Verisign", Service: SourceRDAP, TLDs: []string{"com"}, Names: 3},
+			"Verisign is not responding to RDAP lookups. Affects .com: 3 name(s) were answered another way."},
+		{Outage{Registry: "Verisign", Service: SourceWHOIS, Blocked: true, Estimated: true, Until: &until, TLDs: []string{"com"}, Names: 2, Unknown: 2},
+			"It did not say for how long; tldx will try again after " + clock(until) + ". Affects .com: 2 name(s) could not be checked."},
+		{Outage{Registry: "Verisign", Service: SourceRDAP, Blocked: true, Until: &until, TLDs: tlds, Names: 10, Unknown: 4},
+			"Affects .a, .b, .c, .d, .e and 2 more: 4 name(s) could not be checked, 6 were answered another way."},
+	} {
+		assert.Contains(t, c.o.String(), c.want)
 	}
-	assert.Contains(t, o.String(), "Affects .a, .b, .c, .d, .e and 2 more: 4 name(s) could not be checked, 6 were answered another way.")
+}
+
+func TestOutages_Order(t *testing.T) {
+	s := NewResolverService(config.NewTldxContext())
+	s.outages.all = map[string]*Outage{
+		"1": {Registry: "B", Service: SourceRDAP, Unknown: 1},
+		"2": {Registry: "A", Service: SourceRDAP, Unknown: 1},
+		"3": {Registry: "C", Service: SourceRDAP, Unknown: 5},
+	}
+	var order []string
+	for _, o := range s.Outages() {
+		order = append(order, o.Registry)
+	}
+	assert.Equal(t, []string{"C", "A", "B"}, order, "most unknown names first, then by name")
 }
