@@ -104,3 +104,16 @@ func TestVerifyStage_CloseStopsTheTimer(t *testing.T) {
 		assert.Empty(t, f.batches, "a closed stage sends nothing")
 	})
 }
+
+func TestLane_CancelledBeforeItRuns(t *testing.T) {
+	l := newTestLane()
+	l.active = 1
+	var got error
+	l.exec(&task{
+		ctx:     canceledContext(),
+		run:     func() reply { t.Error("a cancelled task ran"); return reply{} },
+		abandon: func(err error) { got = err },
+	}, time.Now())
+	assert.ErrorIs(t, got, context.Canceled)
+	assert.Zero(t, l.active)
+}
