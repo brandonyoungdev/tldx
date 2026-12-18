@@ -1,3 +1,16 @@
+# [1.7.0](https://github.com/brandonyoungdev/tldx/compare/v1.6.1...v1.7.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* --limit counts for-sale hits under --only-for-sale ([#175](https://github.com/brandonyoungdev/tldx/issues/175)) ([43572a5](https://github.com/brandonyoungdev/tldx/commit/43572a5e61a1fc052dca687ddb4fdf7e46be8ad4))
+* --only-for-sale no longer counts an available domain as a match ([#174](https://github.com/brandonyoungdev/tldx/issues/174)) ([8efa5cd](https://github.com/brandonyoungdev/tldx/commit/8efa5cd783a62177703a4744d1c14c5b6ddefe69))
+
+
+### Features
+
+* faster and more accurate domain lookups ([#180](https://github.com/brandonyoungdev/tldx/issues/180)) ([1621d79](https://github.com/brandonyoungdev/tldx/commit/1621d797ea3f7da8af81781de0fb481358e7d829))
+
 ## [1.6.1](https://github.com/brandonyoungdev/tldx/compare/v1.6.0...v1.6.1) (2026-11-15)
 
 
