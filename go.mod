@@ -8,7 +8,7 @@ require (
 	github.com/charmbracelet/fang v1.0.1
 	github.com/charmbracelet/x/ansi v0.12.1
 	github.com/likexian/whois v1.15.7
-	github.com/mark3labs/mcp-go v1.9.0
+	github.com/mark3labs/mcp-go v1.10.0
 	github.com/openrdap/rdap v0.10.2
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
