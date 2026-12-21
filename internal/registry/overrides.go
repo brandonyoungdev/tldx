@@ -25,7 +25,6 @@ var overrides = map[string]override{
 	"kz": {RDAP: "https://rdap.nic.kz"},
 	"li": {RDAP: "https://rdap.nic.li", BrokenWHOIS: true},
 	"mr": {RDAP: "https://rdap.nic.mr"},
-	"my": {RDAP: "https://rdap.centralnic.com/my"},
 	"mz": {RDAP: "https://rdap.nic.mz"},
 	"sb": {RDAP: "https://rdap.nic.sb"},
 	"so": {RDAP: "https://rdap.nic.so"},
