@@ -1,0 +1,114 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  text: string;
+  label: string;
+  solid?: boolean;
+}
+
+const { text, label, solid = false } = Astro.props;
+---
+
+<button type="button" class:list={["copy", { solid }]} data-copy={text} data-label={label} aria-label={label}>
+  <span class="icon idle"><Icon name="copy" /></span>
+  <span class="icon done"><Icon name="check" /></span>
+  <span class="icon fail"><Icon name="cross" /></span>
+  {solid && <span class="word" aria-hidden="true">Copy</span>}
+</button>
+
+<style>
+  .copy {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--muted);
+    transition:
+      background-color 140ms,
+      color 140ms,
+      transform 140ms var(--ease);
+  }
+
+  .copy:hover {
+    background: light-dark(#e6e9ee, #34363c);
+    color: var(--ink);
+  }
+
+  .copy:active {
+    transform: scale(0.96);
+  }
+
+  .copy:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .solid,
+  .solid:hover {
+    color: var(--on-action);
+  }
+
+  .solid {
+    padding: 0 0.5rem 0 0.875rem;
+    background: var(--action-fill);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .solid:hover {
+    background: var(--action-hover);
+  }
+
+  .word {
+    min-width: 3.25rem;
+    text-align: left;
+  }
+
+  .icon {
+    display: grid;
+    width: 1rem;
+    transition:
+      opacity 140ms,
+      transform 200ms var(--ease);
+  }
+
+  .done,
+  .fail {
+    position: absolute;
+    left: calc(50% - 0.5rem);
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  .solid .done,
+  .solid .fail {
+    left: 0.875rem;
+  }
+
+  .copy[data-state] .idle {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  .copy[data-state="copied"] .done,
+  .copy[data-state="failed"] .fail {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (pointer: coarse) {
+    .copy {
+      min-width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+</style>

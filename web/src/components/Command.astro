@@ -1,0 +1,17 @@
+---
+import { words } from "../lib/names";
+
+interface Props {
+  text: string;
+}
+---
+
+{
+  words(Astro.props.text).map((word) =>
+    word.trim() ? (
+      <span class="word-box">{word.split(/(?<=\/)/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
+    ) : (
+      word
+    ),
+  )
+}
