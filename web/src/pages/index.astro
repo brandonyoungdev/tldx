@@ -10,7 +10,7 @@ import "../styles/global.css";
 const repo = "https://github.com/brandonyoungdev/tldx";
 const title = "tldx: check domain name availability from the terminal";
 const description =
-  "tldx builds domain names from your keywords, prefixes, suffixes and TLDs, then checks which ones you can register. Open source, with an MCP server.";
+  "tldx is an open source CLI and MCP server that builds domain names from your keywords and checks which ones you can register.";
 const image = new URL("/og.png", Astro.site).href;
 
 const answers = [
@@ -41,17 +41,45 @@ const script = `tldx teapot -p get -t com,dev,io -f json-stream |
   jq -r 'select(.available) | .domain'`;
 const claude = "claude mcp add tldx -- tldx mcp";
 
+const site = Astro.site!.href;
+const author = {
+  "@type": "Person",
+  "@id": "https://brandonyoung.dev/#person",
+  name: "Brandon Young",
+  url: "https://brandonyoung.dev",
+  sameAs: "https://github.com/brandonyoungdev",
+};
 const schema = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "tldx",
-  description,
-  url: Astro.site?.href,
-  applicationCategory: "DeveloperApplication",
-  operatingSystem: "macOS, Linux, Windows",
-  license: "https://www.apache.org/licenses/LICENSE-2.0",
-  sameAs: repo,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site}#website`,
+      name: "tldx",
+      url: site,
+      description,
+      inLanguage: "en",
+      publisher: { "@id": author["@id"] },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${site}#software`,
+      name: "tldx",
+      description,
+      url: site,
+      image,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Linux, Windows",
+      downloadUrl: `${repo}/releases`,
+      softwareHelp: `${repo}#readme`,
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@id": author["@id"] },
+      sameAs: [repo, "https://www.npmjs.com/package/tldx-cli", "https://pypi.org/project/tldx-cli/"],
+    },
+    author,
+  ],
 };
 ---
 
@@ -62,11 +90,14 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1c1d20" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content="tldx" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.site} />
     <meta property="og:title" content={title} />
@@ -94,7 +125,7 @@ const schema = {
       <div class="wrap hero">
         <h1>Find a domain name you can register</h1>
         <p class="lede">
-          tldx puts prefixes, suffixes and TLDs around your keywords, then checks every name from your terminal.
+          tldx is an open source CLI. It puts prefixes, suffixes and TLDs around your keywords, then checks every name.
         </p>
         <div class="start">
           <div class="get">
@@ -179,7 +210,7 @@ getteapot.io</span></code></pre>
 
       <section class="wrap section mcp" id="mcp" aria-labelledby="mcp-title">
         <div>
-          <h2 id="mcp-title">Let an agent do the search</h2>
+          <h2 id="mcp-title">Check domains from an AI agent</h2>
           <p class="lede">
             <code>tldx mcp</code> starts an MCP server. Its two tools are read-only and use your config file.
           </p>
