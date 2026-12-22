@@ -1,0 +1,200 @@
+@import "@fontsource-variable/mona-sans/wdth.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#ffffff, #1c1d20);
+  --surface: light-dark(#f5f6f8, #25262a);
+  --field: light-dark(#ffffff, #1c1d20);
+  --line: light-dark(#dfe2e7, #3a3c42);
+  --line-strong: light-dark(#858c98, #7b808b);
+  --ink: light-dark(#17191d, #f1f2f4);
+  --muted: light-dark(#59606c, #a9aeb8);
+  --action: light-dark(#0069cc, #5cb8ff);
+  --action-fill: light-dark(#0069cc, #0a99ff);
+  --action-hover: light-dark(#0059ad, #3dafff);
+  --on-action: light-dark(#ffffff, #0b1a28);
+  --free: light-dark(#23791f, #a6f22b);
+
+  --sans: "Mona Sans Variable", system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, monospace;
+  --radius: 0.625rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-stretch: 112%;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 620;
+  line-height: 1.35;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--action);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-variant-ligatures: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: light-dark(#cde6ff, #0b4f85);
+}
+
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-top: clamp(5rem, 3.5rem + 6vw, 8rem);
+  scroll-margin-top: -2rem;
+}
+
+.lede {
+  max-width: 38rem;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.code {
+  overflow-x: auto;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  line-height: 1.7;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.word-box {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.code .free {
+  color: var(--free);
+}
+
+.code .out {
+  color: var(--muted);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 56rem) {
+  .code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--ink);
+    --line: var(--line-strong);
+  }
+}

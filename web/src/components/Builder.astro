@@ -1,0 +1,367 @@
+---
+import { command, names, parse } from "../lib/names";
+import { fields, results, summary } from "../lib/recorded";
+import Command from "./Command.astro";
+import Copy from "./Copy.astro";
+import Icon from "./Icon.astro";
+
+const search = parse(fields);
+const inputs = [
+  { key: "prefixes", label: "Prefixes" },
+  { key: "keywords", label: "Keywords" },
+  { key: "suffixes", label: "Suffixes" },
+  { key: "tlds", label: "TLDs" },
+] as const;
+---
+
+<section class="builder" aria-label="Build a search">
+  <div class="fields">
+    {
+      inputs.map(({ key, label }) => (
+        <label class={key}>
+          <span>{label}</span>
+          <input
+            name={key}
+            value={fields[key]}
+            placeholder={key === "keywords" ? "keyword" : key === "tlds" ? "com" : "none"}
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+          />
+        </label>
+      ))
+    }
+  </div>
+
+  <ul class="names" data-play>
+    {
+      names(search).map(({ base, tld }) => {
+        const { available, ms } = results[`${base}.${tld}`];
+        return (
+          <li class={available ? "free" : "taken"} style={`--at:${ms}ms`}>
+            <span class="mark">
+              <Icon name={available ? "check" : "cross"} />
+            </span>
+            <span class="name">
+              {base}
+              <wbr />.{tld}
+            </span>
+            <span class="sr">{available ? "available" : "taken"}</span>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <div class="status">
+    <p role="status">{summary}</p>
+    <button type="button" class="reset" hidden>Reset</button>
+  </div>
+
+  <div class="command">
+    <code><Command text={command(search)} /></code>
+    <Copy text={command(search)} label="Copy search command" />
+  </div>
+</section>
+
+<style is:global>
+  .builder {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--ground);
+  }
+
+  .builder .fields {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr 1.4fr;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--surface);
+  }
+
+  .builder label span {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .builder input {
+    width: 100%;
+    height: 3rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.5rem;
+    background: var(--field);
+    font: 500 1.125rem/1 var(--mono);
+    caret-color: var(--action);
+    transition: border-color 140ms;
+  }
+
+  .builder input:hover {
+    border-color: var(--ink);
+  }
+
+  .builder input:focus {
+    border-color: var(--action);
+    outline: 2px solid var(--action);
+    outline-offset: -1px;
+  }
+
+  .builder input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .builder .names {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    min-height: 13rem;
+    align-content: start;
+    padding: 1rem 1.25rem;
+  }
+
+  .builder .names li {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    padding: 0.5rem 0;
+    font: 500 1rem/1.75 var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .builder .mark {
+    position: relative;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    align-self: center;
+  }
+
+  .builder .mark svg {
+    display: block;
+  }
+
+  .builder .free .mark {
+    color: var(--free);
+  }
+
+  .builder .taken {
+    color: var(--muted);
+  }
+
+  .builder .new .mark::before,
+  .builder .names[data-play] .mark::before {
+    content: "";
+    position: absolute;
+    inset: 0.3125rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .builder .names[data-play] .mark::before {
+    opacity: 0;
+    animation: pending 1ms var(--at) backwards;
+  }
+
+  .builder .names[data-play] .mark svg {
+    animation: settle 320ms var(--ease) var(--at) backwards;
+  }
+
+  .builder .names[data-play] .taken .name {
+    animation: dim 320ms var(--at) backwards;
+  }
+
+  @keyframes pending {
+    from {
+      opacity: 1;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+
+  @keyframes dim {
+    from {
+      color: var(--ink);
+    }
+  }
+
+  .builder .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0 1.25rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .builder[data-empty] .names {
+    display: none;
+  }
+
+  .builder[data-empty] .status {
+    align-items: baseline;
+    min-height: 16rem;
+    padding-top: 1.25rem;
+  }
+
+  .builder .reset {
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--action);
+    font-weight: 550;
+  }
+
+  .builder .reset:hover {
+    background: var(--surface);
+  }
+
+  .builder .command {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem 0.625rem 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .builder .command code {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 48rem) {
+    .builder .fields {
+      grid-template-columns: 1fr 1fr;
+      padding: 1rem;
+    }
+
+    .builder input {
+      height: 2.75rem;
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .builder .names {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      padding-inline: 1rem;
+    }
+
+    .builder .names li {
+      padding: 0.25rem 0;
+    }
+
+    .builder .status {
+      padding-inline: 1rem;
+    }
+
+    .builder .command {
+      padding-left: 1rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .builder .reset {
+      min-height: 2.75rem;
+    }
+  }
+</style>
+
+<script>
+  import { command, names, parse, words } from "../lib/names";
+  import { fields, summary } from "../lib/recorded";
+
+  const SHOWN = 12;
+  const root = document.querySelector<HTMLElement>(".builder")!;
+  const list = root.querySelector<HTMLElement>(".names")!;
+  const status = root.querySelector<HTMLElement>("[role=status]")!;
+  const reset = root.querySelector<HTMLButtonElement>(".reset")!;
+  const code = root.querySelector<HTMLElement>("code")!;
+  const copy = root.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const inputs = [...root.querySelectorAll<HTMLInputElement>("input")];
+  const recorded = [...list.children];
+
+  const play = () => {
+    delete list.dataset.play;
+    void list.offsetWidth;
+    list.dataset.play = "";
+  };
+
+  function item(base: string, tld: string) {
+    const li = document.createElement("li");
+    li.className = "new";
+    const mark = document.createElement("span");
+    mark.className = "mark";
+    const name = document.createElement("span");
+    name.append(base, document.createElement("wbr"), `.${tld}`);
+    li.append(mark, name);
+    return li;
+  }
+
+  function box(word: string) {
+    if (!word.trim()) return word;
+    const span = document.createElement("span");
+    span.className = "word-box";
+    span.textContent = word;
+    return span;
+  }
+
+  function update() {
+    const values = Object.fromEntries(inputs.map((input) => [input.name, input.value]));
+    const search = parse(values as typeof fields);
+    const line = command(search);
+    const original = line === command(parse(fields));
+    const found = names(search);
+
+    reset.hidden = original;
+    code.replaceChildren(...words(found.length ? line : "tldx").map(box));
+    copy.dataset.copy = line;
+    copy.disabled = !found.length;
+    root.toggleAttribute("data-empty", !found.length);
+
+    if (original) {
+      list.replaceChildren(...recorded);
+      status.textContent = summary;
+      return;
+    }
+
+    delete list.dataset.play;
+    list.replaceChildren(...found.slice(0, SHOWN).map(({ base, tld }) => item(base, tld)));
+    if (!found.length) {
+      status.textContent = "Enter a keyword. Letters, digits and hyphens work.";
+    } else {
+      const count = found.length === 1 ? "1 name" : `${found.length.toLocaleString("en")} names`;
+      const first = found.length > SHOWN ? `, first ${SHOWN} shown` : "";
+      status.textContent = `${count}${first}. Run the command to check ${found.length === 1 ? "it" : "them"}.`;
+    }
+  }
+
+  root.addEventListener("input", update);
+  reset.addEventListener("click", () => {
+    for (const input of inputs) input.value = fields[input.name as keyof typeof fields];
+    update();
+    play();
+    inputs[1].focus();
+  });
+
+  // Browsers restore edited fields on back and reload.
+  update();
+</script>

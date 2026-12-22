@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: "copy" | "check" | "cross" | "lock" | "question";
+}
+
+const paths = {
+  copy: "M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z",
+  check: "m3 8.5 3.25 3.25L13 4.75",
+  cross: "m4 4 8 8M12 4l-8 8",
+  lock: "M4 7.25h8v6H4zM5.5 7.25V5a2.5 2.5 0 0 1 5 0v2.25",
+  question: "M4.75 5.5a3.25 3.25 0 1 1 4.9 2.8C8.5 9 8 9.5 8 10.6M8 13.6v.1",
+};
+---
+
+<svg
+  viewBox="0 0 16 16"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[Astro.props.name]}></path>
+</svg>

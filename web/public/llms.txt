@@ -1,0 +1,35 @@
+# tldx
+
+> tldx is an open source CLI and MCP server that builds domain names from your keywords and checks which ones you can register.
+
+It checks DNS first, then asks the registry over RDAP. It uses WHOIS when RDAP is missing or fails. A name is shown as available only when its registry says it is not registered. An `unknown` status means there was no clear answer. It does not mean the name is free.
+
+## Install
+
+- Homebrew: `brew install tldx`
+- winget: `winget install --id=brandonyoungdev.tldx -e`
+- npm: `npm install -g tldx-cli`
+- pipx: `pipx install tldx-cli`
+- Go: `go install github.com/brandonyoungdev/tldx@latest`
+
+## Search
+
+- `tldx teapot -p get -s hq -t com,dev,io` checks 12 names built from one keyword.
+- `--only-available` hides taken names. `--limit 5` stops after five available names.
+- `--format json-stream` prints one JSON object per result.
+- `--dry-run` prints the names without checking them.
+
+## MCP
+
+`tldx mcp` starts the server over stdio. Both tools are read-only.
+
+- `check_domains` checks the exact names you give it.
+- `generate_and_check` builds names from keywords, prefixes, suffixes and TLDs, then checks them.
+
+Claude Code: `claude mcp add tldx -- tldx mcp`
+
+## Links
+
+- [README](https://github.com/brandonyoungdev/tldx/blob/main/README.md): every flag, preset, config option and output format
+- [MCP reference](https://github.com/brandonyoungdev/tldx#mcp): result shape and call limits
+- [Releases](https://github.com/brandonyoungdev/tldx/releases): binaries for macOS, Linux and Windows

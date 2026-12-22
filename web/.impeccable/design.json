@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T02:59:42+00:00",
+  "title": "Design System: tldx",
+  "extensions": {
+    "colorMeta": {
+      "action": {
+        "role": "primary",
+        "displayName": "Logo Blue",
+        "canonical": "#0069cc",
+        "tonalRamp": [
+          "oklch(15% 0.069 255)",
+          "oklch(27% 0.121 255)",
+          "oklch(38% 0.156 255)",
+          "oklch(50% 0.174 255)",
+          "oklch(61% 0.174 255)",
+          "oklch(73% 0.139 255)",
+          "oklch(84% 0.087 255)",
+          "oklch(95% 0.035 255)"
+        ]
+      },
+      "action-dark": {
+        "role": "primary",
+        "displayName": "Logo Blue (dark)",
+        "canonical": "#5cb8ff",
+        "tonalRamp": [
+          "oklch(15% 0.054 244)",
+          "oklch(27% 0.095 244)",
+          "oklch(38% 0.122 244)",
+          "oklch(50% 0.135 244)",
+          "oklch(61% 0.135 244)",
+          "oklch(73% 0.108 244)",
+          "oklch(84% 0.068 244)",
+          "oklch(95% 0.027 244)"
+        ]
+      },
+      "action-fill": {
+        "role": "primary",
+        "displayName": "Logo Blue Fill",
+        "canonical": "#0069cc",
+        "tonalRamp": [
+          "oklch(15% 0.069 255)",
+          "oklch(27% 0.121 255)",
+          "oklch(38% 0.156 255)",
+          "oklch(50% 0.174 255)",
+          "oklch(61% 0.174 255)",
+          "oklch(73% 0.139 255)",
+          "oklch(84% 0.087 255)",
+          "oklch(95% 0.035 255)"
+        ]
+      },
+      "action-fill-dark": {
+        "role": "primary",
+        "displayName": "Logo Blue Fill (dark)",
+        "canonical": "#0a99ff",
+        "tonalRamp": [
+          "oklch(15% 0.073 249)",
+          "oklch(27% 0.128 249)",
+          "oklch(38% 0.165 249)",
+          "oklch(50% 0.183 249)",
+          "oklch(61% 0.183 249)",
+          "oklch(73% 0.146 249)",
+          "oklch(84% 0.091 249)",
+          "oklch(95% 0.037 249)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Logo Blue Hover",
+        "canonical": "#0059ad",
+        "tonalRamp": [
+          "oklch(15% 0.061 255)",
+          "oklch(27% 0.107 255)",
+          "oklch(38% 0.137 255)",
+          "oklch(50% 0.152 255)",
+          "oklch(61% 0.152 255)",
+          "oklch(73% 0.122 255)",
+          "oklch(84% 0.076 255)",
+          "oklch(95% 0.030 255)"
+        ]
+      },
+      "action-hover-dark": {
+        "role": "primary",
+        "displayName": "Logo Blue Hover (dark)",
+        "canonical": "#3dafff",
+        "tonalRamp": [
+          "oklch(15% 0.061 244)",
+          "oklch(27% 0.107 244)",
+          "oklch(38% 0.138 244)",
+          "oklch(50% 0.154 244)",
+          "oklch(61% 0.154 244)",
+          "oklch(73% 0.123 244)",
+          "oklch(84% 0.077 244)",
+          "oklch(95% 0.031 244)"
+        ]
+      },
+      "on-action": {
+        "role": "neutral",
+        "displayName": "On Action",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "on-action-dark": {
+        "role": "neutral",
+        "displayName": "On Action (dark)",
+        "canonical": "#0b1a28",
+        "tonalRamp": [
+          "oklch(15% 0.014 248)",
+          "oklch(27% 0.024 248)",
+          "oklch(38% 0.031 248)",
+          "oklch(50% 0.035 248)",
+          "oklch(61% 0.035 248)",
+          "oklch(73% 0.028 248)",
+          "oklch(84% 0.017 248)",
+          "oklch(95% 0.007 248)"
+        ]
+      },
+      "free": {
+        "role": "secondary",
+        "displayName": "Available Green",
+        "canonical": "#23791f",
+        "tonalRamp": [
+          "oklch(15% 0.060 142)",
+          "oklch(27% 0.104 142)",
+          "oklch(38% 0.134 142)",
+          "oklch(50% 0.149 142)",
+          "oklch(61% 0.149 142)",
+          "oklch(73% 0.119 142)",
+          "oklch(84% 0.074 142)",
+          "oklch(95% 0.030 142)"
+        ]
+      },
+      "free-dark": {
+        "role": "secondary",
+        "displayName": "Available Green (dark)",
+        "canonical": "#a6f22b",
+        "tonalRamp": [
+          "oklch(15% 0.090 130)",
+          "oklch(27% 0.157 130)",
+          "oklch(38% 0.201 130)",
+          "oklch(50% 0.224 130)",
+          "oklch(61% 0.224 130)",
+          "oklch(73% 0.179 130)",
+          "oklch(84% 0.112 130)",
+          "oklch(95% 0.045 130)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Ground (dark)",
+        "canonical": "#1c1d20",
+        "tonalRamp": [
+          "oklch(15% 0.002 271)",
+          "oklch(27% 0.004 271)",
+          "oklch(38% 0.005 271)",
+          "oklch(50% 0.006 271)",
+          "oklch(61% 0.006 271)",
+          "oklch(73% 0.005 271)",
+          "oklch(84% 0.003 271)",
+          "oklch(95% 0.001 271)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#f5f6f8",
+        "tonalRamp": [
+          "oklch(15% 0.001 265)",
+          "oklch(27% 0.002 265)",
+          "oklch(38% 0.003 265)",
+          "oklch(50% 0.003 265)",
+          "oklch(61% 0.003 265)",
+          "oklch(73% 0.002 265)",
+          "oklch(84% 0.001 265)",
+          "oklch(95% 0.001 265)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "canonical": "#25262a",
+        "tonalRamp": [
+          "oklch(15% 0.003 275)",
+          "oklch(27% 0.005 275)",
+          "oklch(38% 0.007 275)",
+          "oklch(50% 0.008 275)",
+          "oklch(61% 0.008 275)",
+          "oklch(73% 0.006 275)",
+          "oklch(84% 0.004 275)",
+          "oklch(95% 0.002 275)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "field-dark": {
+        "role": "neutral",
+        "displayName": "Field (dark)",
+        "canonical": "#1c1d20",
+        "tonalRamp": [
+          "oklch(15% 0.002 271)",
+          "oklch(27% 0.004 271)",
+          "oklch(38% 0.005 271)",
+          "oklch(50% 0.006 271)",
+          "oklch(61% 0.006 271)",
+          "oklch(73% 0.005 271)",
+          "oklch(84% 0.003 271)",
+          "oklch(95% 0.001 271)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#dfe2e7",
+        "tonalRamp": [
+          "oklch(15% 0.003 261)",
+          "oklch(27% 0.005 261)",
+          "oklch(38% 0.007 261)",
+          "oklch(50% 0.008 261)",
+          "oklch(61% 0.008 261)",
+          "oklch(73% 0.006 261)",
+          "oklch(84% 0.004 261)",
+          "oklch(95% 0.002 261)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Line (dark)",
+        "canonical": "#3a3c42",
+        "tonalRamp": [
+          "oklch(15% 0.004 271)",
+          "oklch(27% 0.007 271)",
+          "oklch(38% 0.010 271)",
+          "oklch(50% 0.011 271)",
+          "oklch(61% 0.011 271)",
+          "oklch(73% 0.009 271)",
+          "oklch(84% 0.005 271)",
+          "oklch(95% 0.002 271)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Line",
+        "canonical": "#858c98",
+        "tonalRamp": [
+          "oklch(15% 0.008 261)",
+          "oklch(27% 0.014 261)",
+          "oklch(38% 0.018 261)",
+          "oklch(50% 0.020 261)",
+          "oklch(61% 0.020 261)",
+          "oklch(73% 0.016 261)",
+          "oklch(84% 0.010 261)",
+          "oklch(95% 0.004 261)"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Line (dark)",
+        "canonical": "#7b808b",
+        "tonalRamp": [
+          "oklch(15% 0.007 266)",
+          "oklch(27% 0.012 266)",
+          "oklch(38% 0.016 266)",
+          "oklch(50% 0.018 266)",
+          "oklch(61% 0.018 266)",
+          "oklch(73% 0.014 266)",
+          "oklch(84% 0.009 266)",
+          "oklch(95% 0.004 266)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#17191d",
+        "tonalRamp": [
+          "oklch(15% 0.003 264)",
+          "oklch(27% 0.006 264)",
+          "oklch(38% 0.008 264)",
+          "oklch(50% 0.008 264)",
+          "oklch(61% 0.008 264)",
+          "oklch(73% 0.007 264)",
+          "oklch(84% 0.004 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#f1f2f4",
+        "tonalRamp": [
+          "oklch(15% 0.001 265)",
+          "oklch(27% 0.002 265)",
+          "oklch(38% 0.003 265)",
+          "oklch(50% 0.003 265)",
+          "oklch(61% 0.003 265)",
+          "oklch(73% 0.002 265)",
+          "oklch(84% 0.001 265)",
+          "oklch(95% 0.001 265)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#59606c",
+        "tonalRamp": [
+          "oklch(15% 0.008 261)",
+          "oklch(27% 0.015 261)",
+          "oklch(38% 0.019 261)",
+          "oklch(50% 0.021 261)",
+          "oklch(61% 0.021 261)",
+          "oklch(73% 0.017 261)",
+          "oklch(84% 0.011 261)",
+          "oklch(95% 0.004 261)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark)",
+        "canonical": "#a9aeb8",
+        "tonalRamp": [
+          "oklch(15% 0.006 264)",
+          "oklch(27% 0.011 264)",
+          "oklch(38% 0.014 264)",
+          "oklch(50% 0.015 264)",
+          "oklch(61% 0.015 264)",
+          "oklch(73% 0.012 264)",
+          "oklch(84% 0.008 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsection headings and row labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and ledes."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Nav, status and footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Commands, output and flags."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "Generated domain names."
+      },
+      "field": {
+        "displayName": "Field",
+        "purpose": "Text typed in the builder."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Shared easing for transforms."
+      },
+      {
+        "name": "hover",
+        "value": "140ms",
+        "purpose": "Hover color changes and button press."
+      },
+      {
+        "name": "icon-swap",
+        "value": "200ms",
+        "purpose": "Copy icon scale to check or cross."
+      },
+      {
+        "name": "settle",
+        "value": "320ms",
+        "purpose": "A recorded result resolving in the builder."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-tight",
+        "value": "24rem"
+      },
+      {
+        "name": "stack",
+        "value": "48rem"
+      },
+      {
+        "name": "code-wrap",
+        "value": "56rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy-solid",
+      "description": "Copies the hero install command.",
+      "html": "<button type=\"button\" class=\"ds-solid\" aria-label=\"Copy install command\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z\"/></svg><span>Copy</span></button>",
+      "css": ".ds-solid { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 0.5rem 0 0.875rem; border: 0; border-radius: 0.5rem; background: var(--action-fill); color: var(--on-action); font: 600 0.9375rem/1.55 var(--sans); cursor: pointer; transition: background-color 140ms, transform 140ms var(--ease); } .ds-solid span { min-width: 3.25rem; text-align: left; } .ds-solid:hover { background: var(--action-hover); } .ds-solid:active { transform: scale(0.96); } .ds-solid:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } @media (pointer: coarse) { .ds-solid { height: 2.75rem; } }"
+    },
+    {
+      "name": "Icon Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Copies the command it sits beside.",
+      "html": "<button type=\"button\" class=\"ds-copy\" aria-label=\"Copy command\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z\"/></svg></button>",
+      "css": ".ds-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 2.25rem; padding: 0 0.5rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--muted); cursor: pointer; transition: background-color 140ms, color 140ms, transform 140ms var(--ease); } .ds-copy:hover { background: light-dark(#e6e9ee, #34363c); color: var(--ink); } .ds-copy:active { transform: scale(0.96); } .ds-copy:disabled { opacity: 0.4; pointer-events: none; } .ds-copy:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } @media (pointer: coarse) { .ds-copy { min-width: 2.75rem; height: 2.75rem; } }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Mono text input with a label above.",
+      "html": "<label class=\"ds-field\"><span>Keywords</span><input value=\"teapot\"></label>",
+      "css": ".ds-field { display: block; font-family: var(--sans); } .ds-field span { display: block; margin-bottom: 0.375rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; line-height: 1.3; } .ds-field input { box-sizing: border-box; width: 100%; height: 3rem; padding: 0 0.875rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--field); color: var(--ink); font: 500 1.125rem/1 var(--mono); caret-color: var(--action); transition: border-color 140ms; } .ds-field input:hover { border-color: var(--ink); } .ds-field input:focus { border-color: var(--action); outline: 2px solid var(--action); outline-offset: -1px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Muted text links in the header and footer.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#mcp\">MCP</a><a href=\"#install\">Install</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.25rem; } .ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; color: var(--muted); font: 500 0.9375rem/1.55 var(--sans); text-decoration: none; transition: color 140ms; } .ds-nav a:hover { color: var(--ink); } .ds-nav a:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "A command and its output.",
+      "html": "<pre class=\"ds-code\" tabindex=\"0\" aria-label=\"Pattern example\"><code>tldx '[a-z]{2}[0-9]' --regex -t dev -a --limit 3\n<span>ae0.dev is available</span></code></pre>",
+      "css": ".ds-code { margin: 0; overflow-x: auto; padding: 1rem 1.125rem; border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 400 0.875rem/1.7 var(--mono); font-variant-ligatures: none; } .ds-code code { font: inherit; } .ds-code span { color: var(--free); } .ds-code:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } @media (max-width: 56rem) { .ds-code { white-space: pre-wrap; overflow-wrap: anywhere; } }"
+    },
+    {
+      "name": "Hairline Table",
+      "kind": "custom",
+      "description": "Label and command rows split by 1px lines.",
+      "html": "<dl class=\"ds-table\"><div><dt>Homebrew</dt><dd><code>brew install tldx</code><button type=\"button\" class=\"ds-copy\" aria-label=\"Copy Homebrew command\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z\"/></svg></button></dd></div><div><dt>npm</dt><dd><code>npm install -g tldx-cli</code><button type=\"button\" class=\"ds-copy\" aria-label=\"Copy npm command\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z\"/></svg></button></dd></div></dl>",
+      "css": ".ds-table { margin: 0; border-top: 1px solid var(--line); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); } .ds-table div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: center; gap: 0 2rem; padding: 0.625rem 0; border-bottom: 1px solid var(--line); } .ds-table dt { font-weight: 620; } .ds-table dd { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; } .ds-table code { font: 400 0.875rem/1.55 var(--mono); overflow-wrap: anywhere; } @media (max-width: 48rem) { .ds-table div { grid-template-columns: minmax(0, 1fr); padding-block: 0.875rem 0.5rem; } } .ds-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 2.25rem; padding: 0 0.5rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--muted); cursor: pointer; transition: background-color 140ms, color 140ms, transform 140ms var(--ease); } .ds-copy:hover { background: light-dark(#e6e9ee, #34363c); color: var(--ink); } .ds-copy:active { transform: scale(0.96); } .ds-copy:disabled { opacity: 0.4; pointer-events: none; } .ds-copy:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } @media (pointer: coarse) { .ds-copy { min-width: 2.75rem; height: 2.75rem; } }"
+    },
+    {
+      "name": "Name Builder",
+      "kind": "custom",
+      "refersTo": "builder-panel",
+      "description": "Fields, checked names and the command that makes them. Static sample.",
+      "html": "<section class=\"ds-builder\" aria-label=\"Build a search\"><div class=\"ds-fields\"><label class=\"ds-field\"><span>Prefixes</span><input value=\"get\"></label><label class=\"ds-field\"><span>Keywords</span><input value=\"teapot\"></label><label class=\"ds-field\"><span>Suffixes</span><input value=\"hq\"></label><label class=\"ds-field\"><span>TLDs</span><input value=\"com, dev, io\"></label></div><ul><li class=\"ds-taken\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 4 8 8M12 4l-8 8\"/></svg><span>teapot.com</span><span class=\"ds-sr\">taken</span></li><li class=\"ds-free\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 8.5 3.25 3.25L13 4.75\"/></svg><span>teapot.dev</span><span class=\"ds-sr\">available</span></li><li class=\"ds-taken\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 4 8 8M12 4l-8 8\"/></svg><span>teapot.io</span><span class=\"ds-sr\">taken</span></li></ul><div class=\"ds-command\"><code>tldx teapot -p get -s hq -t com,dev,io</code><button type=\"button\" class=\"ds-copy\" aria-label=\"Copy search command\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z\"/></svg></button></div></section>",
+      "css": ".ds-builder { overflow: hidden; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--ground); color: var(--ink); } .ds-fields { display: grid; grid-template-columns: 1fr 1.4fr 1fr 1.4fr; gap: 0.75rem; padding: 1.25rem; background: var(--surface); } .ds-builder ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; margin: 0; padding: 1rem 1.25rem; list-style: none; } .ds-builder li { position: relative; display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0; font: 500 1rem/1.75 var(--mono); overflow-wrap: anywhere; } .ds-builder li svg { flex: none; } .ds-free svg { color: var(--free); } .ds-taken { color: var(--muted); } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ds-command { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem 0.625rem 1.25rem; border-top: 1px solid var(--line); } .ds-command code { flex: 1; min-width: 0; font: 400 0.9375rem/1.55 var(--mono); overflow-wrap: anywhere; } @media (max-width: 48rem) { .ds-fields { grid-template-columns: 1fr 1fr; padding: 1rem; } .ds-builder ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); padding-inline: 1rem; } } .ds-field { display: block; font-family: var(--sans); } .ds-field span { display: block; margin-bottom: 0.375rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; line-height: 1.3; } .ds-field input { box-sizing: border-box; width: 100%; height: 3rem; padding: 0 0.875rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--field); color: var(--ink); font: 500 1.125rem/1 var(--mono); caret-color: var(--action); transition: border-color 140ms; } .ds-field input:hover { border-color: var(--ink); } .ds-field input:focus { border-color: var(--action); outline: 2px solid var(--action); outline-offset: -1px; } .ds-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 2.25rem; padding: 0 0.5rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--muted); cursor: pointer; transition: background-color 140ms, color 140ms, transform 140ms var(--ease); } .ds-copy:hover { background: light-dark(#e6e9ee, #34363c); color: var(--ink); } .ds-copy:active { transform: scale(0.96); } .ds-copy:disabled { opacity: 0.4; pointer-events: none; } .ds-copy:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } @media (pointer: coarse) { .ds-copy { min-width: 2.75rem; height: 2.75rem; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Clean devtool, straight",
+    "overview": "This is a familiar devtool page. The ground is white or charcoal, following the system theme. Headings are slightly wide Mona Sans, and domain names and commands are Geist Mono.\n\nThe working name builder is the main visual. Everything below it is text, hairline tables and flat code blocks. The page has no illustration or photography.",
+    "keyCharacteristics": [
+      "One blue for actions and focus",
+      "Green reserved for available names",
+      "Flat surfaces divided by 1px lines",
+      "Light and dark values for every color, set with `light-dark()`"
+    ],
+    "rules": [
+      {
+        "name": "The Green Rule",
+        "body": "Green means a name is available. Copy confirmation, buttons and headings do not use it. The logo mark keeps its own green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Rule",
+        "body": "Every status has an icon and a text label, visible or for screen readers. Only available has a color; the others use muted ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Rule",
+        "body": "Mono is for text that a person types or tldx prints: names, commands, flags, config and output. Labels, status text and headings are sans.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do give every new color a light and a dark value.",
+      "Do put a copy button beside any command that is meant to be run as is.",
+      "Do keep buttons, fields and nav links at least 2.75rem tall on coarse pointers.",
+      "Do break commands between words, using the shared command component."
+    ],
+    "donts": [
+      "Don't use green for success messages or decoration.",
+      "Don't put code in a fake terminal window.",
+      "Don't add shadows. Use the surface tone or a 1px line.",
+      "Don't show a check or cross beside a name that has no recorded result."
+    ]
+  }
+}
