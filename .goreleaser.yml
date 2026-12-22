@@ -52,6 +52,7 @@ changelog:
 brews:
   - name: tldx
 
+    homepage: "https://tldx.brandonyoung.dev"
     description: "Check domain availability across many TLDs, with prefix, suffix and regex permutations"
 
     directory: Formula

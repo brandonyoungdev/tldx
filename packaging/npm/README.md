@@ -25,4 +25,5 @@ npm install -g tldx-cli
 }
 ```
 
-https://github.com/brandonyoungdev/tldx
+- Website: https://tldx.brandonyoung.dev
+- Source: https://github.com/brandonyoungdev/tldx
