@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SITE = "https://tldx.brandonyoung.dev"
 REPO = "https://github.com/brandonyoungdev/tldx"
 DESCRIPTION = "Check domain availability across many TLDs, with prefix, suffix and regex permutations"
 KEYWORDS = ["domain", "domains", "tld", "rdap", "whois", "cli", "mcp"]
@@ -57,7 +58,7 @@ def npm_manifest(name, version, **extra):
         "version": version,
         "description": DESCRIPTION,
         "license": "Apache-2.0",
-        "homepage": f"{REPO}#readme",
+        "homepage": SITE,
         "bugs": {"url": f"{REPO}/issues"},
         "repository": {"type": "git", "url": f"git+{REPO}.git"},
         **extra,
@@ -113,7 +114,8 @@ def build_wheel(out, version, tag, goos, binary, license_text):
             "License-Expression: Apache-2.0",
             "License-File: LICENSE",
             f"Keywords: {','.join(KEYWORDS)}",
-            f"Project-URL: Homepage, {REPO}",
+            f"Project-URL: Homepage, {SITE}",
+            f"Project-URL: Source, {REPO}",
             f"Project-URL: Issues, {REPO}/issues",
             "Requires-Python: >=3.8",
             "Description-Content-Type: text/markdown",

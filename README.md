@@ -12,6 +12,8 @@
 
 `tldx` helps you brainstorm available domain names fast.
 
+Website: [tldx.brandonyoung.dev](https://tldx.brandonyoung.dev)
+
 ```sh
 tldx openai -p get,use -s ly,hub -t com,io,ai --only-available
 ✅ getopenaily.com is available
